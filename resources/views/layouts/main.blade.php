@@ -233,6 +233,7 @@
             <li><a href="{{ url('/') }}" class="hover:text-white">Beranda</a></li>
             <li><a href="{{ url('/booking') }}" class="hover:text-white">Formulir Reservasi</a></li>
             <li><a href="{{ url('/user-panel') }}" class="hover:text-white">Portal Pelanggan</a></li>
+            <li><a href="{{ url('/demo') }}" class="hover:text-white">Demo Alur Lengkap</a></li>
             <li><a href="{{ url('/teknisi/login') }}" class="hover:text-white">Portal Staf Workshop</a></li>
           </ul>
         </div>

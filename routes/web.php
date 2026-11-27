@@ -23,6 +23,26 @@ Route::get('/', function () {
     return view('landing');
 })->name('landing');
 
+Route::get('/demo', function () {
+    $orders = \App\Models\ServiceOrder::with(['customer', 'technician', 'invoice'])
+        ->latest()
+        ->take(8)
+        ->get();
+
+    $staff = \App\Models\User::whereIn('role', ['admin', 'teknisi'])
+        ->orderBy('role')
+        ->get(['id', 'name', 'email', 'role']);
+
+    $stats = [
+        'orders' => \App\Models\ServiceOrder::count(),
+        'branches' => \App\Models\Branch::count(),
+        'addons' => \App\Models\ServiceAddon::count(),
+        'spareparts' => \App\Models\Sparepart::count(),
+    ];
+
+    return view('demo', compact('orders', 'staff', 'stats'));
+})->name('demo');
+
 Route::get('/booking', [BookingController::class, 'create'])->name('booking');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 

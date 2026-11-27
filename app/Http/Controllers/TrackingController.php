@@ -24,8 +24,8 @@ class TrackingController extends Controller
                 ->first();
         } else {
             $ticket = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'invoice.payments'])
-                ->where('ticket_no', 'SC-2026-9042')
-                ->first() ?? ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'invoice.payments'])->latest()->first();
+                ->latest()
+                ->first();
         }
 
         $isVerified = $ticket ? ($request->session()->get('verified_ticket_'.$ticket->ticket_no) === true) : false;

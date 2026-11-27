@@ -35,6 +35,7 @@
           </button>
         </form>
         <a href="{{ url('/') }}" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">Beranda</a>
+        <a href="{{ url('/demo') }}" class="hidden rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 sm:inline-flex">Demo Alur</a>
         <a href="{{ url('/booking') }}" class="rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-brand-600">+ Reservasi</a>
       </div>
     </div>
@@ -84,16 +85,16 @@
         <div>
           <div class="mb-1.5 flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">Nomor Tiket:</span>
-            <span id="displayTicketNo" class="font-mono text-2xl font-extrabold text-brand-600">#SC-2026-9042</span>
+            <span id="displayTicketNo" class="font-mono text-2xl font-extrabold text-brand-600">-</span>
             <button type="button" onclick="copyCurrentTicket()" class="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50">
               <span id="textCopyUserPanel">Salin</span>
             </button>
             <span id="badgeStatus" class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
-              Menunggu Pemeriksaan
+              -
             </span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>Perangkat: <strong id="displayDevice" class="text-slate-900">Laptop Asus ROG Strix G15</strong></span>
+            <span>Perangkat: <strong id="displayDevice" class="text-slate-900">-</strong></span>
             <span>&bull;</span>
             <span>Pelanggan: <strong id="displayCustomer" class="text-slate-900">-</strong></span>
           </div>
@@ -225,12 +226,12 @@
               <tr id="rowCleaning">
                 <td class="px-4 py-3 font-semibold text-slate-800">Add-on: Deep Cleaning &amp; Dust Removal</td>
                 <td class="px-4 py-3 text-slate-500">Perawatan Tambahan</td>
-                <td id="costCleaning" class="px-4 py-3 text-right font-mono">Rp 50.000</td>
+                <td id="costCleaning" class="px-4 py-3 text-right font-mono">Rp 0</td>
               </tr>
               <tr id="rowRepasta">
                 <td class="px-4 py-3 font-semibold text-slate-800">Add-on: Repasta Thermal Arctic MX-4</td>
                 <td class="px-4 py-3 text-slate-500">Perawatan Tambahan</td>
-                <td id="costRepasta" class="px-4 py-3 text-right font-mono">Rp 75.000</td>
+                <td id="costRepasta" class="px-4 py-3 text-right font-mono">Rp 0</td>
               </tr>
             </tbody>
             <tfoot class="border-t-2 border-slate-200 bg-slate-50">
@@ -332,7 +333,7 @@
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
             <span class="block text-[10px] font-bold text-slate-400 uppercase">Kode e-Warranty</span>
-            <strong id="displayWarrantyCode" class="mt-1 block font-mono text-base text-brand-600">#WAR-2026-9042</strong>
+            <strong id="displayWarrantyCode" class="mt-1 block font-mono text-base text-brand-600">-</strong>
           </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
             <span class="block text-[10px] font-bold text-slate-400 uppercase">Masa Berlaku</span>
@@ -366,13 +367,15 @@
       <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-2">
         <button type="button" onclick="openEvidenceLightbox('imgLaptopFixed', '1. Running Test Unit Menyala Normal')" class="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-center transition hover:border-brand-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-brand-500">
           <span class="mb-2 block text-[11px] font-bold text-slate-500 uppercase group-hover:text-brand-600">1. Running Test Unit Menyala Normal</span>
-          <img id="imgLaptopFixed" src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80" class="mx-auto max-h-52 rounded-lg border border-slate-200 object-cover" alt="Running Test">
-          <span class="mt-2 inline-block text-[11px] font-semibold text-brand-600">Perbesar foto</span>
+          <img id="imgLaptopFixed" src="" class="mx-auto hidden max-h-52 rounded-lg border border-slate-200 object-cover" alt="Running Test">
+          <p id="emptyLaptopFixed" class="py-8 text-xs text-slate-400">Belum ada foto running test dari teknisi.</p>
+          <span id="zoomLaptopFixed" class="mt-2 hidden text-[11px] font-semibold text-brand-600">Perbesar foto</span>
         </button>
         <button type="button" onclick="openEvidenceLightbox('imgPartOld', '2. Suku Cadang Lama Yang Diganti')" class="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-center transition hover:border-brand-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-brand-500">
           <span class="mb-2 block text-[11px] font-bold text-slate-500 uppercase group-hover:text-brand-600">2. Suku Cadang Lama Yang Diganti</span>
-          <img id="imgPartOld" src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&auto=format&fit=crop&q=80" class="mx-auto max-h-52 rounded-lg border border-slate-200 object-cover" alt="Part Lama">
-          <span class="mt-2 inline-block text-[11px] font-semibold text-brand-600">Perbesar foto</span>
+          <img id="imgPartOld" src="" class="mx-auto hidden max-h-52 rounded-lg border border-slate-200 object-cover" alt="Part Lama">
+          <p id="emptyPartOld" class="py-8 text-xs text-slate-400">Belum ada foto suku cadang lama dari teknisi.</p>
+          <span id="zoomPartOld" class="mt-2 hidden text-[11px] font-semibold text-brand-600">Perbesar foto</span>
         </button>
       </div>
     </div>
@@ -381,7 +384,7 @@
     <div id="invoiceAccessCard" class="hidden flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs md:flex-row md:items-center">
       <div>
         <h5 class="text-base font-bold text-slate-900">Faktur Invoice Resmi Telah Diterbitkan</h5>
-        <p class="text-xs text-slate-500">Nomor Invoice: <strong id="invAccessNo" class="font-mono text-brand-600">INV-SC-2026-9042</strong></p>
+        <p class="text-xs text-slate-500">Nomor Invoice: <strong id="invAccessNo" class="font-mono text-brand-600">-</strong></p>
       </div>
       <div class="flex flex-wrap gap-2">
         <a id="btnOpenInvoice" href="{{ url('/invoice') }}" target="_blank" class="rounded-xl bg-brand-500 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-600">Buka &amp; Cetak Invoice A4</a>
@@ -524,15 +527,21 @@
       if (!serverTicket) {
         document.getElementById('displayTicketNo').innerText = "Belum Ada Tiket";
         document.getElementById('badgeStatus').innerText = "Menunggu Input Nomor Tiket";
+        ['tahapanSection', 'paymentHistoryCard', 'warrantyCard', 'evidenceSection', 'invoiceAccessCard'].forEach((id) => {
+          document.getElementById(id)?.classList.add('hidden');
+        });
         document.getElementById('approvalSection').innerHTML = `
           <div class="p-10 text-center">
             <h5 class="text-base font-bold text-slate-900">Belum Ada Tiket yang Dilacak</h5>
             <p class="mt-1 mb-4 text-xs text-slate-500">Masukkan nomor resi tiket servis Anda atau buat reservasi baru.</p>
             <form action="{{ url('/user-panel') }}" method="GET" class="mx-auto mb-3 flex max-w-md gap-2">
-              <input type="text" name="ticket" placeholder="Cth: SC-2026-9042" required class="h-10 flex-1 rounded-xl border border-slate-300 px-3 font-mono text-xs" />
+              <input type="text" name="ticket" placeholder="Masukkan nomor resi tiket" required class="h-10 flex-1 rounded-xl border border-slate-300 px-3 font-mono text-xs" />
               <button type="submit" class="rounded-xl bg-brand-500 px-4 text-xs font-bold text-white">Lacak Tiket</button>
             </form>
-            <a href="{{ url('/booking') }}" class="text-xs font-semibold text-brand-600 hover:underline">+ Buat Reservasi Servis Baru</a>
+            <div class="flex items-center justify-center gap-4 text-xs">
+              <a href="{{ url('/booking') }}" class="font-semibold text-brand-600 hover:underline">+ Buat Reservasi Servis Baru</a>
+              <a href="{{ url('/demo') }}" class="font-semibold text-slate-600 hover:underline">Buka Halaman Demo Alur</a>
+            </div>
           </div>`;
         return;
       }
@@ -593,14 +602,16 @@
       document.getElementById('displayActionPlan').innerText = currentOrder.actionPlan;
       document.getElementById('displayNote').innerText = currentOrder.technicianNote;
 
-      document.getElementById('costLabor').innerText = currentOrder.costLabor > 0 ? ("Rp " + currentOrder.costLabor.toLocaleString('id-ID')) : "Menunggu Cek Fisik";
-      document.getElementById('costParts').innerText = currentOrder.costParts > 0 ? ("Rp " + currentOrder.costParts.toLocaleString('id-ID')) : "Menunggu Cek Fisik";
+      document.getElementById('costLabor').innerText = currentOrder.costLabor > 0 ? ("Rp " + Number(currentOrder.costLabor).toLocaleString('id-ID')) : "Menunggu Cek Fisik";
+      document.getElementById('costParts').innerText = currentOrder.costParts > 0 ? ("Rp " + Number(currentOrder.costParts).toLocaleString('id-ID')) : "Menunggu Cek Fisik";
       document.getElementById('rowCleaning').style.display = currentOrder.addonCleaning ? '' : 'none';
       document.getElementById('rowRepasta').style.display = currentOrder.addonRepasta ? '' : 'none';
+      document.getElementById('costCleaning').innerText = "Rp " + Number(currentOrder.costCleaning || 0).toLocaleString('id-ID');
+      document.getElementById('costRepasta').innerText = "Rp " + Number(currentOrder.costRepasta || 0).toLocaleString('id-ID');
 
-      const total = (currentOrder.costLabor || 0) + (currentOrder.costParts || 0) +
-                    (currentOrder.addonCleaning ? (currentOrder.costCleaning || 50000) : 0) +
-                    (currentOrder.addonRepasta ? (currentOrder.costRepasta || 75000) : 0);
+      const total = Number(currentOrder.costLabor || 0) + Number(currentOrder.costParts || 0) +
+                    (currentOrder.addonCleaning ? Number(currentOrder.costCleaning || 0) : 0) +
+                    (currentOrder.addonRepasta ? Number(currentOrder.costRepasta || 0) : 0);
       const totalStr = "Rp " + total.toLocaleString('id-ID');
       document.getElementById('costTotal').innerText = totalStr;
 
@@ -614,8 +625,8 @@
             <td class="px-4 py-3 font-mono text-slate-500">${item.sparepart ? item.sparepart.part_code : 'ADDON'}</td>
             <td class="px-4 py-3 text-center font-semibold">${item.quantity || 1} pcs</td>
             <td class="px-4 py-3"><span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">90 Hari</span></td>
-            <td class="px-4 py-3 text-right font-mono">Rp ${(item.unit_price || 0).toLocaleString('id-ID')}</td>
-            <td class="px-4 py-3 text-right font-mono font-bold">Rp ${(item.subtotal || item.unit_price || 0).toLocaleString('id-ID')}</td>
+            <td class="px-4 py-3 text-right font-mono">Rp ${Number(item.unit_price || 0).toLocaleString('id-ID')}</td>
+            <td class="px-4 py-3 text-right font-mono font-bold">Rp ${Number(item.subtotal || item.unit_price || 0).toLocaleString('id-ID')}</td>
           </tr>`).join('');
       } else {
         spBody.innerHTML = `<tr><td colspan="7" class="px-4 py-4 text-center text-slate-400">Tidak ada penggantian suku cadang.</td></tr>`;
@@ -711,8 +722,20 @@
         document.getElementById('invAccessNo').innerText = currentOrder.invoiceNo || ('INV-' + currentOrder.ticketNo);
         document.getElementById('btnOpenInvoice').href = "{{ url('/invoice') }}?ticket=" + encodeURIComponent(currentOrder.ticketNo);
         document.getElementById('btnOpenTransactionHistory').href = "{{ url('/riwayat-transaksi') }}?ticket=" + encodeURIComponent(currentOrder.ticketNo);
-        if (currentOrder.evidenceRunningPhoto) document.getElementById('imgLaptopFixed').src = currentOrder.evidenceRunningPhoto;
-        if (currentOrder.evidenceReplacedPhoto) document.getElementById('imgPartOld').src = currentOrder.evidenceReplacedPhoto;
+        if (currentOrder.evidenceRunningPhoto) {
+          const img = document.getElementById('imgLaptopFixed');
+          img.src = currentOrder.evidenceRunningPhoto;
+          img.classList.remove('hidden');
+          document.getElementById('emptyLaptopFixed')?.classList.add('hidden');
+          document.getElementById('zoomLaptopFixed')?.classList.remove('hidden');
+        }
+        if (currentOrder.evidenceReplacedPhoto) {
+          const img = document.getElementById('imgPartOld');
+          img.src = currentOrder.evidenceReplacedPhoto;
+          img.classList.remove('hidden');
+          document.getElementById('emptyPartOld')?.classList.add('hidden');
+          document.getElementById('zoomPartOld')?.classList.remove('hidden');
+        }
       }
 
       // Nego Notice
@@ -908,8 +931,9 @@
     }
 
     function openEvidenceLightbox(imgId, caption) {
-      const src = document.getElementById(imgId)?.src;
-      if (!src) return;
+      const img = document.getElementById(imgId);
+      const src = img?.getAttribute('src');
+      if (!src || img.classList.contains('hidden')) return;
       document.getElementById('evidenceLightboxImg').src = src;
       document.getElementById('evidenceLightboxCaption').innerText = caption;
       const lb = document.getElementById('evidenceLightbox');
