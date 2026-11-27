@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Resmi #INV-SC-2026-8812 - SerComp</title>
+  
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Font Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- SerComp Theme -->
+  <style id="sercomp-prod-theme">
+/* Hallmark: modern-minimal | blueprint | blueprint: whiteprint */
+/* critique: High-precision tech workshop interface, strict token-bound colors in OKLCH, crisp keylines, no stock AI gradients or all-transitions */
+
+:root {
+  /* Blueprint Modern Minimal - Precision Tech Tokens */
+  --sc-paper: oklch(98.5% 0.005 240);
+  --sc-paper-subtle: oklch(96.5% 0.01 240);
+  --sc-surface: oklch(99.5% 0.003 240);
+  --sc-surface-raised: oklch(99% 0.005 240);
+  --sc-surface-highlight: oklch(95.5% 0.02 245);
+  
+  --sc-ink: oklch(22% 0.04 255);
+  --sc-ink-muted: oklch(46% 0.04 250);
+  --sc-ink-subtle: oklch(62% 0.03 248);
+
+  --sc-brand: oklch(48% 0.17 252);
+  --sc-brand-hover: oklch(42% 0.18 252);
+  --sc-brand-active: oklch(36% 0.19 252);
+  --sc-brand-contrast: oklch(99% 0.005 240);
+  --sc-brand-subtle: oklch(96% 0.025 245);
+  --sc-brand-border: oklch(86% 0.06 245);
+
+  --sc-border: oklch(89% 0.015 245);
+  --sc-border-strong: oklch(78% 0.025 245);
+  --sc-border-focus: oklch(48% 0.17 252);
+
+  /* Status Accents (WCAG AA 4.5:1+) */
+  --sc-emerald-ink: oklch(38% 0.12 155);
+  --sc-emerald-bg: oklch(96.5% 0.03 155);
+  --sc-emerald-border: oklch(84% 0.08 155);
+
+  --sc-amber-ink: oklch(40% 0.13 75);
+  --sc-amber-bg: oklch(96.8% 0.04 80);
+  --sc-amber-border: oklch(86% 0.09 80);
+
+  --sc-rose-ink: oklch(42% 0.17 25);
+  --sc-rose-bg: oklch(97% 0.03 25);
+  --sc-rose-border: oklch(86% 0.09 25);
+
+  /* Dark Elements (Brand Box / Floats) */
+  --sc-dark-bg: oklch(18% 0.03 255);
+  --sc-dark-border: oklch(30% 0.03 255);
+  --sc-dark-ink: oklch(95% 0.01 240);
+  --sc-dark-cyan: oklch(78% 0.12 220);
+
+  /* Shadows & Radius */
+  --sc-shadow-subtle: 0 1px 2px oklch(20% 0.03 255 / 0.05);
+  --sc-shadow-card: 0 4px 14px oklch(20% 0.03 255 / 0.06);
+  --sc-shadow-lift: 0 10px 24px oklch(20% 0.03 255 / 0.09);
+  --sc-shadow-btn: 0 3px 8px oklch(48% 0.17 252 / 0.28);
+  --sc-shadow-glow: 0 0 0 3px oklch(48% 0.17 252 / 0.15);
+
+  /* Fonts */
+  --bs-body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bs-body-bg: var(--sc-paper);
+  --bs-body-color: var(--sc-ink);
+  --bs-border-color: var(--sc-border);
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--sc-ink);
+  background-color: var(--sc-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 2px solid var(--sc-border-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Reduced Motion Fallback - Preserve State Hierarchy gracefully */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbars & Browser Surface Polishing */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sc-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-ink-subtle);
+}
+
+::selection {
+  background-color: var(--sc-brand-subtle);
+  color: var(--sc-brand);
+}
+
+/* Brand Logo Box */
+.brand-box {
+  width: 38px;
+  height: 38px;
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-cyan);
+  font-weight: 800;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-dark-border);
+  letter-spacing: -0.5px;
+}
+
+/* Hero Precision Surface */
+.hero-surface {
+  background: var(--sc-surface);
+  position: relative;
+}
+
+.hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--sc-brand-border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Dark Accent Hero */
+.bg-gradient-hero {
+  background-color: var(--sc-dark-bg) !important;
+  color: var(--sc-dark-ink) !important;
+  border-bottom: 1px solid var(--sc-dark-border);
+}
+
+/* Bento Cards with Precision Micro-Depth */
+.card-bento {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.card-bento:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-lift);
+  border-color: var(--sc-border-strong);
+}
+
+.card-bento:active {
+  transform: translateY(0);
+}
+
+.card-kpi {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--sc-shadow-subtle);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-card);
+}
+
+.card-kpi:active {
+  transform: translateY(0);
+}
+
+.card-bento-featured {
+  background: var(--sc-surface-highlight);
+  border: 1px solid var(--sc-brand-border);
+  box-shadow: var(--sc-shadow-card);
+}
+
+/* Purposeful Icon Containers */
+.icon-box-primary {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-brand-subtle);
+  color: var(--sc-brand-hover);
+  border: 1px solid var(--sc-brand-border);
+  font-size: 1.25rem;
+}
+
+.icon-box-success {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-emerald-bg);
+  color: var(--sc-emerald-ink);
+  border: 1px solid var(--sc-emerald-border);
+  font-size: 1.25rem;
+}
+
+.icon-box-dark {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-cyan);
+  font-size: 1.25rem;
+}
+
+/* Accessible High-Contrast Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: 0.01em;
+}
+
+.badge-status-neutral {
+  background-color: var(--sc-paper-subtle);
+  color: var(--sc-ink-muted);
+  border: 1px solid var(--sc-border);
+}
+
+.badge-status-info, .badge-info-accessible {
+  background-color: var(--sc-brand-subtle) !important;
+  color: var(--sc-brand-hover) !important;
+  border: 1px solid var(--sc-brand-border) !important;
+  font-weight: 600;
+}
+
+.badge-status-success, .badge-success-accessible {
+  background-color: var(--sc-emerald-bg) !important;
+  color: var(--sc-emerald-ink) !important;
+  border: 1px solid var(--sc-emerald-border) !important;
+  font-weight: 600;
+}
+
+.badge-status-warning, .badge-warning-accessible {
+  background-color: var(--sc-amber-bg) !important;
+  color: var(--sc-amber-ink) !important;
+  border: 1px solid var(--sc-amber-border) !important;
+  font-weight: 600;
+}
+
+/* Explicit Transition on Buttons (No transition: all) */
+.btn-primary {
+  background-color: var(--sc-brand) !important;
+  border-color: var(--sc-brand) !important;
+  color: var(--sc-brand-contrast) !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--sc-brand-hover) !important;
+  border-color: var(--sc-brand-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--sc-shadow-btn);
+}
+
+.btn-primary:active {
+  background-color: var(--sc-brand-active) !important;
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--sc-brand) !important;
+  border-color: var(--sc-border-strong) !important;
+  font-weight: 600;
+  background-color: var(--sc-surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sc-brand-subtle) !important;
+  border-color: var(--sc-brand) !important;
+  color: var(--sc-brand-hover) !important;
+}
+
+.btn-outline-primary:active {
+  background-color: var(--sc-surface-highlight) !important;
+}
+
+/* Device Selection Cards in Booking Form */
+.device-select-grid .device-card-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.device-select-grid .device-card-label {
+  display: block;
+  padding: 1.25rem;
+  border: 1.5px solid var(--sc-border);
+  border-radius: 0.875rem;
+  background: var(--sc-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.device-select-grid .device-card-label:hover {
+  border-color: var(--sc-brand-border);
+  background-color: var(--sc-paper-subtle);
+}
+
+.device-select-grid .device-card-input:checked + .device-card-label {
+  border-color: var(--sc-brand) !important;
+  background-color: var(--sc-brand-subtle) !important;
+  box-shadow: var(--sc-shadow-glow) !important;
+}
+
+/* Modern Workflow Stepper */
+.workflow-step-track {
+  position: relative;
+}
+
+.workflow-step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sc-paper-subtle);
+  color: var(--sc-ink-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-border);
+}
+
+.workflow-step-num.active {
+  background: var(--sc-brand);
+  color: var(--sc-brand-contrast);
+  border-color: var(--sc-brand);
+  box-shadow: var(--sc-shadow-glow);
+}
+
+/* Floating Review Tool */
+.sc-dev-float {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1080;
+}
+
+.sc-dev-float .dev-toggle-btn {
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-ink);
+  border: 1px solid var(--sc-dark-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+}
+
+.sc-dev-float .dev-toggle-btn:hover {
+  background-color: var(--sc-dark-border);
+  border-color: var(--sc-dark-cyan);
+  color: var(--sc-dark-ink);
+}
+
+.sc-dev-float .dev-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.sc-demo-bar {
+  display: none !important;
+}
+
+@media print {
+  .no-print, .sc-dev-float {
+    display: none !important;
+  }
+}
+
+</style>
+  
+  <style>
+    :root {
+      --inv-border: #e2e8f0;
+      --inv-bg-subtle: #f8fafc;
+      --inv-text-main: #0f172a;
+      --inv-text-muted: #64748b;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--inv-text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
+
+    /* A4 Paper Proportion & Clean Shadow */
+    .invoice-sheet {
+      max-width: 860px;
+      margin: 32px auto 60px auto;
+      background: #ffffff;
+      border: 1px solid var(--inv-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 0 1px rgba(15, 23, 42, 0.1);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle Technical Blueprint Top Border */
+    .invoice-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sc-brand) 0%, #38bdf8 100%);
+    }
+
+    /* Elegant Stamp Paid */
+    .stamp-paid-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .meta-box {
+      background: var(--inv-bg-subtle);
+      border: 1px solid var(--inv-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .invoice-table thead th {
+      background-color: var(--inv-bg-subtle);
+      color: #475569;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--inv-border);
+      padding: 12px 16px;
+    }
+
+    .invoice-table tbody td {
+      padding: 16px;
+      border-bottom: 1px solid var(--inv-border);
+      vertical-align: middle;
+    }
+
+    .invoice-table tfoot td {
+      padding: 14px 16px;
+      border: none;
+    }
+
+    .qr-box {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+      border: 1px solid var(--inv-border);
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .invoice-sheet {
+        margin: 0 !important;
+        padding: 24px 30px !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+      }
+      .invoice-sheet::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar (Screen Only) -->
+  <div class="container no-print mt-4 mb-2" style="max-width: 860px;">
+    <div class="d-flex flex-wrap justify-content-between align-items-center bg-white px-4 py-3 rounded-4 border shadow-sm gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <a href="http://localhost:8000/user-panel" class="btn btn-outline-secondary btn-sm fw-semibold d-inline-flex align-items-center gap-1 px-3 py-1.5">
+          <i class="bi bi-arrow-left"></i>
+          <span>Kembali ke Portal</span>
+        </a>
+        <div class="d-none d-sm-flex align-items-center text-success small fw-bold px-2 py-1 bg-success-subtle rounded-3">
+          <i class="bi bi-shield-fill-check me-1"></i> Transaksi Terverifikasi Lunas
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button onclick="window.print()" class="btn btn-primary btn-sm fw-semibold d-inline-flex align-items-center gap-2 px-3.5 py-1.5 shadow-sm">
+          <i class="bi bi-printer-fill"></i>
+          <span>Cetak / Unduh PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVOICE SHEET -->
+  <main class="invoice-sheet">
+    
+    <!-- Top Header: Brand & Document Meta -->
+    <div class="row align-items-start justify-content-between g-4 pb-4 mb-4 border-bottom">
+      <div class="col-sm-7">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <div class="brand-box" style="width: 44px; height: 44px; font-size: 1.25rem;">SC</div>
+          <div>
+            <h3 class="fw-bold mb-0 text-dark tracking-tight" style="letter-spacing: -0.03em;">
+              Ser<span class="text-primary">Comp</span>
+            </h3>
+            <span class="text-secondary small fw-bold text-uppercase" style="font-size: 10px; letter-spacing: 0.05em;">
+              PT SerComp Digital Solusindo
+            </span>
+          </div>
+        </div>
+        <p class="text-secondary small mb-0 lh-base" style="max-width: 420px; font-size: 12px;">
+          Sentra Hardware & Workshop Reparasi Laptop &bull; Jakarta Barat<br>
+          WhatsApp: <span class="fw-semibold text-dark">0812-9876-5432</span> &bull; Surel: <span class="fw-semibold text-dark">billing@sercomp.id</span>
+        </p>
+      </div>
+
+      <div class="col-sm-5 text-sm-end">
+        <div class="d-inline-block text-start text-sm-end">
+          <div class="stamp-paid-badge mb-2">
+            <i class="bi bi-check-circle-fill"></i> LUNAS (PAID)
+          </div>
+          <h4 class="fw-bold text-primary font-mono mb-1" id="invNo" style="letter-spacing: -0.02em;">
+            INV-SC-2026-8812
+          </h4>
+          <div class="text-secondary small" style="font-size: 12px;">
+            Tanggal: <strong class="text-dark" id="invDate">27 Oktober 2026</strong>
+          </div>
+          <div class="text-secondary small" style="font-size: 12px;">
+            No. Tiket: <strong class="text-dark font-mono" id="invTicket">#SC-2026-8812</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Informasi Pelanggan & Perangkat Servis (Bento Grid) -->
+    <div class="meta-box mb-4">
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <span class="text-muted d-block text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 0.05em;">Pelanggan:</span>
+          <span class="fw-bold text-dark d-block" id="invCustomer">Rina Kartika</span>
+                  </div>
+        <div class="col-6 col-md-3">
+          <span class="text-muted d-block text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 0.05em;">Kontak WhatsApp:</span>
+          <span class="fw-bold text-dark font-mono" id="invPhone">081399881122</span>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="text-muted d-block text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 0.05em;">Unit Perangkat:</span>
+          <span class="fw-bold text-dark" id="invDevice">Laptop Asus ROG Strix G15</span>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="text-muted d-block text-uppercase fw-bold" style="font-size: 10px; letter-spacing: 0.05em;">Metode Penyerahan:</span>
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 fw-bold" id="invDelivery">
+            Diantar Sendiri
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Rincian Biaya Servis & Part -->
+    <div class="table-responsive mb-4">
+      <table class="table invoice-table mb-0">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 5%;">No</th>
+            <th scope="col" style="width: 50%;">Deskripsi Pekerjaan & Suku Cadang</th>
+            <th scope="col" class="text-center" style="width: 10%;">Kode SKU</th>
+            <th scope="col" class="text-center" style="width: 7%;">Qty</th>
+            <th scope="col" class="text-end" style="width: 14%;">Biaya Satuan</th>
+            <th scope="col" class="text-end" style="width: 14%;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody class="small" id="invTableBody">
+          <tr>
+            <td class="text-center fw-bold text-secondary">1</td>
+            <td>
+              <div class="fw-bold text-dark">Jasa Diagnosa & Reparasi Hardware Meja Kerja</div>
+              <div class="text-secondary" style="font-size: 11px;">Bongkar pasang modul, thermal stress test 24h, dan sertifikasi teknisi SerComp</div>
+            </td>
+            <td class="text-center"><span class="badge bg-light text-secondary border font-mono" style="font-size: 10px;">SRV-LABOR</span></td>
+            <td class="text-center fw-semibold text-secondary">1</td>
+            <td class="text-end font-mono" id="invLaborCost">Rp 150.000</td>
+            <td class="text-end font-mono fw-bold text-dark" id="invLaborSubtotal">Rp 150.000</td>
+          </tr>
+                                  <tr>
+              <td class="text-center fw-bold text-secondary">2</td>
+              <td>
+                <div class="fw-bold text-dark">Panel Layar LCD 14.0 Inch IPS FHD 60Hz Slim 30-Pin</div>
+                <div class="text-success" style="font-size: 11px;"><i class="bi bi-shield-check me-1"></i>Garansi Resmi 90 Hari (1-to-1 Replacement)</div>
+              </td>
+              <td class="text-center"><span class="badge bg-light text-secondary border font-mono" style="font-size: 10px;">LCD-140-FHD</span></td>
+              <td class="text-center fw-semibold text-secondary">1</td>
+              <td class="text-end font-mono">Rp 720.000</td>
+              <td class="text-end font-mono fw-bold text-dark">Rp 720.000</td>
+            </tr>
+                                <tr id="invCleaningRow">
+            <td class="text-center fw-bold text-secondary" id="invCleaningNo">3</td>
+            <td>
+              <div class="fw-bold text-dark">Deep Cleaning & Dust Heatsink Removal</div>
+              <div class="text-secondary" style="font-size: 11px;">Pembersihan total residu debu kisi-kisi exhaust & motherboard</div>
+            </td>
+            <td class="text-center"><span class="badge bg-light text-secondary border font-mono" style="font-size: 10px;">ADDON-CLN</span></td>
+            <td class="text-center fw-semibold text-secondary">1</td>
+            <td class="text-end font-mono" id="invCleaningCost">Rp 50.000</td>
+            <td class="text-end font-mono fw-bold text-dark" id="invCleaningSubtotal">Rp 50.000</td>
+          </tr>
+          <tr id="invRepastaRow">
+            <td class="text-center fw-bold text-secondary" id="invRepastaNo">4</td>
+            <td>
+              <div class="fw-bold text-dark">Repasta Thermal Arctic MX-4 Premium Grade</div>
+              <div class="text-secondary" style="font-size: 11px;">Penggantian pasta konduksi panas CPU & GPU micro-level</div>
+            </td>
+            <td class="text-center"><span class="badge bg-light text-secondary border font-mono" style="font-size: 10px;">ADDON-PST</span></td>
+            <td class="text-center fw-semibold text-secondary">1</td>
+            <td class="text-end font-mono" id="invRepastaCost">Rp 75.000</td>
+            <td class="text-end font-mono fw-bold text-dark" id="invRepastaSubtotal">Rp 75.000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" class="border-0"></td>
+            <td class="text-end text-secondary small fw-bold text-uppercase border-top">Subtotal:</td>
+            <td class="text-end font-mono fw-semibold border-top text-dark" id="invSummarySubtotal">Rp 495.000</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="border-0"></td>
+            <td class="text-end text-secondary small fw-bold text-uppercase">Pajak / PPN (0%):</td>
+            <td class="text-end font-mono text-secondary">Rp 0</td>
+          </tr>
+          <tr class="bg-light rounded-3">
+            <td colspan="4" class="border-0"></td>
+            <td class="text-end fw-bold text-dark text-uppercase fs-6">Total Tagihan:</td>
+            <td class="text-end fw-bold text-primary fs-5 font-mono" id="invGrandTotal">Rp 495.000</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Garansi & Verifikasi Pembayaran (Bento Two Columns) -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="p-3 bg-white border rounded-3 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-2 pb-1 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-shield-check text-success fs-5"></i>
+              <strong class="text-dark small">Riwayat Transaksi QRIS Dinamis</strong>
+            </div>
+            <span class="badge bg-success-subtle text-success border border-success-subtle" id="invSettlementBadge">SETTLED (LUNAS)</span>
+          </div>
+          <div class="small text-secondary lh-base">
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span>Waktu Transaksi:</span>
+              <strong class="text-dark" id="invPaidAt">19 Nov 2026, 21:01 WIB</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span>Nomor RRN / Bukti:</span>
+              <span class="font-mono text-dark fw-bold" id="invRrnRef">TRX-SC-2026-8812-1</span>
+            </div>
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span>Metode Pembayaran:</span>
+              <span class="text-dark"><i class="bi bi-qr-code text-primary me-1"></i>QRIS Dinamis ASPI</span>
+            </div>
+            <div class="d-flex justify-content-between pt-1">
+              <span>Total Pelunasan:</span>
+              <strong class="font-mono text-success" id="invPaidAmount">Rp 845.000</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="p-3 bg-white border rounded-3 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-2 pb-1 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-patch-check-fill text-primary fs-5"></i>
+              <strong class="text-dark small">Sertifikat e-Warranty Resmi (90 Hari)</strong>
+            </div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">90 HARI KALENDER</span>
+          </div>
+          <div class="small text-secondary lh-base">
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span>Kode Garansi Digital:</span>
+              <strong class="text-primary font-mono" id="invWarrantyCode">WAR-SC-2026-8812</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span>Masa Berlaku Garansi:</span>
+              <strong class="text-dark" id="invWarrantyPeriod">Hingga 18 Feb 2027</strong>
+            </div>
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span>Masa Uji Kepuasan (SLA):</span>
+              <strong class="text-success"><i class="bi bi-clock-history me-1"></i>24 Jam Bebas Evaluasi</strong>
+            </div>
+            <div class="d-flex justify-content-between pt-1">
+              <span>Metode Klaim:</span>
+              <span class="text-dark">Paperless via Portal SerComp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catatan & Pengesahan Digital -->
+    <div class="border-top pt-4">
+      <div class="row align-items-end g-4">
+        <div class="col-sm-7 small text-secondary">
+          <strong class="d-block text-dark mb-1">Ketentuan Layanan & Purnajual:</strong>
+          <ol class="ps-3 mb-0" style="font-size: 11px; line-height: 1.6;">
+            <li>Suku cadang lama yang telah diganti wajib disertakan kembali ke pelanggan saat unit diserahkan.</li>
+            <li>Masa uji kepuasan 24 jam berlaku sejak serah terima. Bila tidak ada keluhan, status tiket otomatis tertutup (Closed).</li>
+            <li>Faktur ini sah dan diterbitkan secara digital oleh sistem verifikasi transaksi SerComp.</li>
+          </ol>
+        </div>
+
+        <div class="col-sm-5 text-sm-end">
+          <div class="d-inline-flex align-items-center gap-3 text-start">
+            <div class="qr-box">
+              <i class="bi bi-qr-code text-dark fs-2"></i>
+            </div>
+            <div>
+              <span class="d-block text-muted text-uppercase" style="font-size: 10px; font-weight: 700;">Pengesahan Digital:</span>
+              <strong class="d-block text-dark small">Finance Workshop SerComp</strong>
+              <span class="badge bg-success-subtle text-success border border-success-subtle mt-1" style="font-size: 10px;">
+                <i class="bi bi-patch-check-fill me-1"></i> Digitally Signed & Sealed
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function loadInvoiceData() {
+      const serverTicket = {"id":2,"customer_id":6,"technician_id":3,"ticket_no":"SC-2026-8812","security_pin":"R9*L","device_type":"Laptop","device_brand":"Lenovo","device_model":"Ideapad Slim 3 14ALC6","issue_chronology":"Layar bergaris vertikal ungu-hijau setelah laptop tertindih buku tebal di ransel.","issue_photo_url":null,"addon_cleaning":false,"addon_repasta":false,"delivery_method":"Diantar Sendiri","pickup_address":null,"order_status":"Closed","unit_handed_over":true,"handed_over_at":"2026-11-20T14:01:08.000000Z","sla_auto_close_at":null,"created_at":"2026-11-17T14:01:08.000000Z","updated_at":"2026-11-17T14:01:08.000000Z","negotiation_status":"None","negotiation_notes":null,"negotiation_budget":null,"courier_name":"Staf Workshop SerComp","receiver_name":"Rina Kartika","signature_data":"data:image\/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==","customer_type":"Personal","company_name":null,"serial_number":"SN-LEN-IP3-77210","branch_code":"JKT-PST-01","lead_source":"Instagram Ads","handover_method":"Pickup Counter","crm_segment_snapshot":"Setia \/ High Value","rating_score":5,"feedback_comments":"Pengerjaan cepat sekali dan layar LCD jernih seperti baru!","parent_service_order_id":null,"status_step":7,"status":"Closed","customer_name":"Rina Kartika","customer_phone":"081399881122","customer_phone_masked":"0813-****-1122","customer_email":"rina.kartika@yahoo.com","diagnosis":"Panel IPS mengalami crack internal pada substrate kaca driver gate COF kanan.","action_plan":"Penggantian modul panel layar LCD 14.0 FHD IPS slim original.","cost_labor":125000,"cost_parts":720000,"cost_cleaning":0,"cost_repasta":0,"total_cost":845000,"is_approved":true,"payment_status":"Paid","invoice_no":"INV-SC-2026-8812","total_paid":845000,"outstanding":0,"derived_payment_status":"Paid","is_completed":true,"is_closed":true,"unit_handed_over_at":"2026-11-20T14:01:08.000000Z","customer":{"id":6,"name":"Rina Kartika","email":"rina.kartika@yahoo.com","phone":"081399881122","role":"customer","tech_code":null,"specialization":null,"is_active":true,"email_verified_at":null,"created_at":"2026-11-24T14:01:07.000000Z","updated_at":"2026-11-24T14:01:07.000000Z","customer_type":"Personal","company_name":null},"technician":{"id":3,"name":"Agus Prasetyo","email":"agus@sercomp.id","phone":"081377889900","role":"technician","tech_code":"TEK-2026-02","specialization":"Micro-Soldering \u0026 Power IC","is_active":true,"email_verified_at":null,"created_at":"2026-11-24T14:01:07.000000Z","updated_at":"2026-11-24T14:01:07.000000Z","customer_type":"Personal","company_name":null},"diagnostic":{"id":2,"service_order_id":2,"physical_damage_analysis":"Panel IPS mengalami crack internal pada substrate kaca driver gate COF kanan.","action_plan":"Penggantian modul panel layar LCD 14.0 FHD IPS slim original.","labor_cost":"125000.00","parts_cost":"720000.00","addon_cleaning_cost":"0.00","addon_repasta_cost":"0.00","net_total_cost":"845000.00","evidence_running_test_photo":null,"evidence_replaced_part_photo":null,"is_approved_by_user":true,"approved_at":"2026-11-18T14:01:08.000000Z","created_at":"2026-11-17T14:01:08.000000Z","updated_at":"2026-11-17T14:01:08.000000Z","estimated_by":null,"admin_notes":null,"is_price_locked":0,"symptom_category":"Display Artifact \/ Glitch","fault_category":"LCD Panel Internal Crack"},"items":[{"id":2,"service_order_id":2,"sparepart_id":11,"item_name":"Panel Layar LCD 14.0 Inch IPS FHD 60Hz Slim 30-Pin","quantity":1,"unit_price":"720000.00","subtotal":"720000.00","created_at":"2026-11-17T14:01:08.000000Z","updated_at":"2026-11-17T14:01:08.000000Z","cost_price":"490000.00","margin_total":"230000.00","sparepart":{"id":11,"part_code":"LCD-140-FHD","part_name":"Panel Layar LCD 14.0 Inch IPS FHD 60Hz Slim 30-Pin","category":"Screen","stock_qty":3,"unit_price":"720000.00","created_at":"2026-11-24T14:01:08.000000Z","updated_at":"2026-11-24T14:01:08.000000Z","category_id":4,"cost_price":540000}}],"invoice":{"id":2,"service_order_id":2,"invoice_no":"INV-SC-2026-8812","amount_total":"845000.00","payment_method":"QRIS Dinamis","payment_status":"Paid","qris_transaction_id":"PAY-228791320D","paid_at":"2026-11-19T14:01:08.000000Z","created_at":"2026-11-17T14:01:08.000000Z","updated_at":"2026-11-17T14:01:08.000000Z","due_date":null,"initial_estimate":"845000.00","revised_estimate":null,"warranty":{"id":1,"invoice_id":2,"warranty_code":"WAR-SC-2026-8812","warranty_duration_days":90,"starts_at":"2026-11-19T17:00:00.000000Z","expires_at":"2027-02-17T17:00:00.000000Z","warranty_status":"Active","created_at":"2026-11-24T14:01:08.000000Z","updated_at":"2026-11-24T14:01:08.000000Z"},"payments":[{"id":1,"invoice_id":2,"payment_reference":"TRX-SC-2026-8812-1","payment_type":"Full Payment","amount":"845000.00","payment_method":"QRIS Dinamis","status":"Success","paid_at":"2026-11-19T14:01:08.000000Z","received_by":1,"notes":"Pembayaran terverifikasi sistem.","created_at":"2026-11-19T14:01:08.000000Z","updated_at":"2026-11-19T14:01:08.000000Z"}]}};
+      let order = null;
+
+      if (serverTicket) {
+        order = {
+          invoiceNo: serverTicket.invoice_no,
+          ticketNo: serverTicket.ticket_no,
+          customerName: serverTicket.customer_name,
+          customerPhone: serverTicket.customer_phone,
+          deviceType: serverTicket.device_type,
+          deviceBrand: serverTicket.device_brand,
+          deviceModel: serverTicket.device_model || '',
+          deliveryMethod: serverTicket.delivery_method,
+          costLabor: serverTicket.cost_labor || 150000,
+          costParts: serverTicket.cost_parts || 220000,
+          addonCleaning: serverTicket.cost_cleaning > 0,
+          costCleaning: serverTicket.cost_cleaning || 0,
+          addonRepasta: serverTicket.cost_repasta > 0,
+          costRepasta: serverTicket.cost_repasta || 0
+        };
+      } else {
+        const stored = localStorage.getItem('sercomp_active_order');
+        if (stored) {
+          order = JSON.parse(stored);
+        }
+      }
+
+      if (order) {
+        if (order.invoiceNo) document.getElementById('invNo').innerText = order.invoiceNo;
+        if (order.ticketNo) document.getElementById('invTicket').innerText = '#' + order.ticketNo;
+        if (order.customerName) document.getElementById('invCustomer').innerText = order.customerName;
+        if (order.customerPhone) document.getElementById('invPhone').innerText = order.customerPhone;
+        if (order.deviceType && order.deviceBrand) {
+          document.getElementById('invDevice').innerText = `${order.deviceType} ${order.deviceBrand} ${order.deviceModel}`;
+        }
+        if (order.deliveryMethod) document.getElementById('invDelivery').innerText = order.deliveryMethod;
+
+        const labor = order.costLabor || 150000;
+        const parts = order.costParts || 220000;
+        const clean = order.addonCleaning ? (order.costCleaning || 50000) : 0;
+        const repasta = order.addonRepasta ? (order.costRepasta || 75000) : 0;
+
+        document.getElementById('invLaborCost').innerText = "Rp " + labor.toLocaleString('id-ID');
+        document.getElementById('invLaborSubtotal').innerText = "Rp " + labor.toLocaleString('id-ID');
+        document.getElementById('invPartsCost').innerText = "Rp " + parts.toLocaleString('id-ID');
+        document.getElementById('invPartsSubtotal').innerText = "Rp " + parts.toLocaleString('id-ID');
+
+        if (!order.addonCleaning) {
+          document.getElementById('invCleaningRow').style.display = 'none';
+        } else {
+          document.getElementById('invCleaningCost').innerText = "Rp " + clean.toLocaleString('id-ID');
+          document.getElementById('invCleaningSubtotal').innerText = "Rp " + clean.toLocaleString('id-ID');
+        }
+
+        if (!order.addonRepasta) {
+          document.getElementById('invRepastaRow').style.display = 'none';
+        } else {
+          document.getElementById('invRepastaCost').innerText = "Rp " + repasta.toLocaleString('id-ID');
+          document.getElementById('invRepastaSubtotal').innerText = "Rp " + repasta.toLocaleString('id-ID');
+        }
+
+        const grand = labor + parts + clean + repasta;
+        document.getElementById('invSummarySubtotal').innerText = "Rp " + grand.toLocaleString('id-ID');
+        document.getElementById('invGrandTotal').innerText = "Rp " + grand.toLocaleString('id-ID');
+        if (document.getElementById('invPaidAmount')) {
+          document.getElementById('invPaidAmount').innerText = "Rp " + grand.toLocaleString('id-ID');
+        }
+
+        if (serverTicket && serverTicket.invoice) {
+          if (serverTicket.invoice.paid_at && document.getElementById('invPaidAt')) {
+            const pDate = new Date(serverTicket.invoice.paid_at);
+            document.getElementById('invPaidAt').innerText = pDate.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+          }
+          if (serverTicket.invoice.payments && serverTicket.invoice.payments.length > 0 && document.getElementById('invRrnRef')) {
+            document.getElementById('invRrnRef').innerText = serverTicket.invoice.payments[0].payment_reference;
+          } else if (serverTicket.invoice.qris_transaction_id && document.getElementById('invRrnRef')) {
+            document.getElementById('invRrnRef').innerText = serverTicket.invoice.qris_transaction_id;
+          }
+          if (serverTicket.invoice.warranty) {
+            if (document.getElementById('invWarrantyCode')) {
+              document.getElementById('invWarrantyCode').innerText = serverTicket.invoice.warranty.warranty_code;
+            }
+            if (serverTicket.invoice.warranty.expires_at && document.getElementById('invWarrantyPeriod')) {
+              const expDate = new Date(serverTicket.invoice.warranty.expires_at);
+              document.getElementById('invWarrantyPeriod').innerText = "Hingga " + expDate.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + " (90 Hari)";
+            }
+          }
+        }
+      }
+    }
+    window.onload = loadInvoiceData;
+  </script>
+</body>
+</html>

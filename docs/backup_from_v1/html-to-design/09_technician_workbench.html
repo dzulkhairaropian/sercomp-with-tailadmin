@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meja Kerja &amp; Estimasi Biaya - SerComp</title>
+  
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Font Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SerComp Theme -->
+  <style id="sercomp-prod-theme">
+/* Hallmark: modern-minimal | blueprint | blueprint: whiteprint */
+/* critique: High-precision tech workshop interface, strict token-bound colors in OKLCH, crisp keylines, no stock AI gradients or all-transitions */
+
+:root {
+  /* Blueprint Modern Minimal - Precision Tech Tokens */
+  --sc-paper: oklch(98.5% 0.005 240);
+  --sc-paper-subtle: oklch(96.5% 0.01 240);
+  --sc-surface: oklch(99.5% 0.003 240);
+  --sc-surface-raised: oklch(99% 0.005 240);
+  --sc-surface-highlight: oklch(95.5% 0.02 245);
+  
+  --sc-ink: oklch(22% 0.04 255);
+  --sc-ink-muted: oklch(46% 0.04 250);
+  --sc-ink-subtle: oklch(62% 0.03 248);
+
+  --sc-brand: oklch(48% 0.17 252);
+  --sc-brand-hover: oklch(42% 0.18 252);
+  --sc-brand-active: oklch(36% 0.19 252);
+  --sc-brand-contrast: oklch(99% 0.005 240);
+  --sc-brand-subtle: oklch(96% 0.025 245);
+  --sc-brand-border: oklch(86% 0.06 245);
+
+  --sc-border: oklch(89% 0.015 245);
+  --sc-border-strong: oklch(78% 0.025 245);
+  --sc-border-focus: oklch(48% 0.17 252);
+
+  /* Status Accents (WCAG AA 4.5:1+) */
+  --sc-emerald-ink: oklch(38% 0.12 155);
+  --sc-emerald-bg: oklch(96.5% 0.03 155);
+  --sc-emerald-border: oklch(84% 0.08 155);
+
+  --sc-amber-ink: oklch(40% 0.13 75);
+  --sc-amber-bg: oklch(96.8% 0.04 80);
+  --sc-amber-border: oklch(86% 0.09 80);
+
+  --sc-rose-ink: oklch(42% 0.17 25);
+  --sc-rose-bg: oklch(97% 0.03 25);
+  --sc-rose-border: oklch(86% 0.09 25);
+
+  /* Dark Elements (Brand Box / Floats) */
+  --sc-dark-bg: oklch(18% 0.03 255);
+  --sc-dark-border: oklch(30% 0.03 255);
+  --sc-dark-ink: oklch(95% 0.01 240);
+  --sc-dark-cyan: oklch(78% 0.12 220);
+
+  /* Shadows & Radius */
+  --sc-shadow-subtle: 0 1px 2px oklch(20% 0.03 255 / 0.05);
+  --sc-shadow-card: 0 4px 14px oklch(20% 0.03 255 / 0.06);
+  --sc-shadow-lift: 0 10px 24px oklch(20% 0.03 255 / 0.09);
+  --sc-shadow-btn: 0 3px 8px oklch(48% 0.17 252 / 0.28);
+  --sc-shadow-glow: 0 0 0 3px oklch(48% 0.17 252 / 0.15);
+
+  /* Fonts */
+  --bs-body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bs-body-bg: var(--sc-paper);
+  --bs-body-color: var(--sc-ink);
+  --bs-border-color: var(--sc-border);
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--sc-ink);
+  background-color: var(--sc-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 2px solid var(--sc-border-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Reduced Motion Fallback - Preserve State Hierarchy gracefully */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbars & Browser Surface Polishing */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sc-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-ink-subtle);
+}
+
+::selection {
+  background-color: var(--sc-brand-subtle);
+  color: var(--sc-brand);
+}
+
+/* Brand Logo Box */
+.brand-box {
+  width: 38px;
+  height: 38px;
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-cyan);
+  font-weight: 800;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-dark-border);
+  letter-spacing: -0.5px;
+}
+
+/* Hero Precision Surface */
+.hero-surface {
+  background: var(--sc-surface);
+  position: relative;
+}
+
+.hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--sc-brand-border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Dark Accent Hero */
+.bg-gradient-hero {
+  background-color: var(--sc-dark-bg) !important;
+  color: var(--sc-dark-ink) !important;
+  border-bottom: 1px solid var(--sc-dark-border);
+}
+
+/* Bento Cards with Precision Micro-Depth */
+.card-bento {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.card-bento:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-lift);
+  border-color: var(--sc-border-strong);
+}
+
+.card-bento:active {
+  transform: translateY(0);
+}
+
+.card-kpi {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--sc-shadow-subtle);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-card);
+}
+
+.card-kpi:active {
+  transform: translateY(0);
+}
+
+.card-bento-featured {
+  background: var(--sc-surface-highlight);
+  border: 1px solid var(--sc-brand-border);
+  box-shadow: var(--sc-shadow-card);
+}
+
+/* Purposeful Icon Containers */
+.icon-box-primary {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-brand-subtle);
+  color: var(--sc-brand-hover);
+  border: 1px solid var(--sc-brand-border);
+  font-size: 1.25rem;
+}
+
+.icon-box-success {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-emerald-bg);
+  color: var(--sc-emerald-ink);
+  border: 1px solid var(--sc-emerald-border);
+  font-size: 1.25rem;
+}
+
+.icon-box-dark {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-cyan);
+  font-size: 1.25rem;
+}
+
+/* Accessible High-Contrast Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: 0.01em;
+}
+
+.badge-status-neutral {
+  background-color: var(--sc-paper-subtle);
+  color: var(--sc-ink-muted);
+  border: 1px solid var(--sc-border);
+}
+
+.badge-status-info, .badge-info-accessible {
+  background-color: var(--sc-brand-subtle) !important;
+  color: var(--sc-brand-hover) !important;
+  border: 1px solid var(--sc-brand-border) !important;
+  font-weight: 600;
+}
+
+.badge-status-success, .badge-success-accessible {
+  background-color: var(--sc-emerald-bg) !important;
+  color: var(--sc-emerald-ink) !important;
+  border: 1px solid var(--sc-emerald-border) !important;
+  font-weight: 600;
+}
+
+.badge-status-warning, .badge-warning-accessible {
+  background-color: var(--sc-amber-bg) !important;
+  color: var(--sc-amber-ink) !important;
+  border: 1px solid var(--sc-amber-border) !important;
+  font-weight: 600;
+}
+
+/* Explicit Transition on Buttons (No transition: all) */
+.btn-primary {
+  background-color: var(--sc-brand) !important;
+  border-color: var(--sc-brand) !important;
+  color: var(--sc-brand-contrast) !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--sc-brand-hover) !important;
+  border-color: var(--sc-brand-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--sc-shadow-btn);
+}
+
+.btn-primary:active {
+  background-color: var(--sc-brand-active) !important;
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--sc-brand) !important;
+  border-color: var(--sc-border-strong) !important;
+  font-weight: 600;
+  background-color: var(--sc-surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sc-brand-subtle) !important;
+  border-color: var(--sc-brand) !important;
+  color: var(--sc-brand-hover) !important;
+}
+
+.btn-outline-primary:active {
+  background-color: var(--sc-surface-highlight) !important;
+}
+
+/* Device Selection Cards in Booking Form */
+.device-select-grid .device-card-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.device-select-grid .device-card-label {
+  display: block;
+  padding: 1.25rem;
+  border: 1.5px solid var(--sc-border);
+  border-radius: 0.875rem;
+  background: var(--sc-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.device-select-grid .device-card-label:hover {
+  border-color: var(--sc-brand-border);
+  background-color: var(--sc-paper-subtle);
+}
+
+.device-select-grid .device-card-input:checked + .device-card-label {
+  border-color: var(--sc-brand) !important;
+  background-color: var(--sc-brand-subtle) !important;
+  box-shadow: var(--sc-shadow-glow) !important;
+}
+
+/* Modern Workflow Stepper */
+.workflow-step-track {
+  position: relative;
+}
+
+.workflow-step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sc-paper-subtle);
+  color: var(--sc-ink-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-border);
+}
+
+.workflow-step-num.active {
+  background: var(--sc-brand);
+  color: var(--sc-brand-contrast);
+  border-color: var(--sc-brand);
+  box-shadow: var(--sc-shadow-glow);
+}
+
+/* Floating Review Tool */
+.sc-dev-float {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1080;
+}
+
+.sc-dev-float .dev-toggle-btn {
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-ink);
+  border: 1px solid var(--sc-dark-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+}
+
+.sc-dev-float .dev-toggle-btn:hover {
+  background-color: var(--sc-dark-border);
+  border-color: var(--sc-dark-cyan);
+  color: var(--sc-dark-ink);
+}
+
+.sc-dev-float .dev-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.sc-demo-bar {
+  display: none !important;
+}
+
+@media print {
+  .no-print, .sc-dev-float {
+    display: none !important;
+  }
+}
+
+</style>
+
+  <style>
+    body {
+      background-color: var(--sc-slate-50);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--sc-slate-900);
+      min-height: 100vh;
+    }
+    .admin-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      width: 260px;
+      background: #ffffff;
+      border-right: 1px solid var(--sc-slate-200);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 1020;
+    }
+    .admin-content {
+      flex-grow: 1;
+      padding: 1.5rem 2rem;
+      background-color: var(--sc-slate-50);
+      overflow-x: hidden;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-radius: 0.625rem;
+      color: var(--sc-slate-600);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.15s ease-in-out;
+      margin-bottom: 0.25rem;
+    }
+    .sidebar-link:hover {
+      background-color: var(--sc-slate-100);
+      color: var(--sc-slate-900);
+    }
+    .sidebar-link.active {
+      background-color: var(--sc-primary-subtle);
+      color: var(--sc-primary);
+      font-weight: 700;
+    }
+    .sidebar-link i {
+      font-size: 1.15rem;
+    }
+    .card-kpi {
+      background: #ffffff;
+      border: 1px solid var(--sc-slate-200);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease;
+    }
+    .card-kpi:hover {
+      transform: translateY(-2px);
+    }
+    @media (max-width: 991.98px) {
+      .admin-wrapper {
+        flex-direction: column;
+      }
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--sc-slate-200);
+      }
+      .admin-content {
+        padding: 1rem;
+      }
+    }
+  </style>
+  </head>
+<body>
+
+  <div class="admin-wrapper">
+    
+    <!-- SIDEBAR TEKNISI / ADMIN -->
+    <aside class="admin-sidebar p-3">
+      
+      <!-- Brand Logo -->
+      <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
+        <div class="brand-box">SC</div>
+        <div>
+          <span class="fw-bold fs-5 text-dark">Ser<span class="text-primary">Comp</span></span>
+          <span class="d-block text-muted text-uppercase" style="font-size: 9px; font-weight: 700; letter-spacing: 0.5px;">
+            Meja Kerja Teknisi
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Menus -->
+      <nav class="flex-grow-1">
+        <div class="small text-muted text-uppercase fw-bold px-2 mb-2" style="font-size: 10px; letter-spacing: 0.5px;">
+          Menu Operasional Teknisi
+        </div>
+
+                  <a href="http://localhost:8000/teknisi/dashboard" class="sidebar-link ">
+            <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+            <span>Dashboard Teknisi</span>
+          </a>
+
+          <a href="http://localhost:8000/teknisi/meja-kerja" class="sidebar-link ">
+            <i data-lucide="wrench" style="width: 18px; height: 18px;"></i>
+            <span>Meja Kerja Diagnosa</span>
+          </a>
+
+          <a href="http://localhost:8000/teknisi/servis" class="sidebar-link ">
+            <i data-lucide="laptop" style="width: 18px; height: 18px;"></i>
+            <span>Antrean Servis Unit</span>
+            <span class="badge bg-primary text-white rounded-pill ms-auto" style="font-size: 10px;">8</span>
+          </a>
+
+          <div class="small text-muted text-uppercase fw-bold px-2 mt-3 mb-2" style="font-size: 10px; letter-spacing: 0.5px;">
+            Operasional Workshop
+          </div>
+
+          <a href="http://localhost:8000/teknisi/sparepart" class="sidebar-link ">
+            <i data-lucide="package" style="width: 18px; height: 18px;"></i>
+            <span>Cek Stok Suku Cadang</span>
+          </a>
+        
+        
+        <a href="http://localhost:8000" target="_blank" class="sidebar-link">
+          <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+          <span>Lihat Website Utama</span>
+          <i data-lucide="external-link" class="ms-auto text-muted" style="width: 14px; height: 14px;"></i>
+        </a>
+      </nav>
+
+      <!-- Bottom Profile & Logout -->
+      <div class="pt-3 border-top mt-auto">
+        <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-light border mb-2">
+          <div class="badge bg-primary text-white p-2 rounded-circle">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="lh-1 overflow-hidden">
+            <strong class="d-block text-dark text-truncate small">Staf Teknisi</strong>
+            <span class="text-muted" style="font-size: 11px;">Teknisi Workshop</span>
+          </div>
+        </div>
+
+        <div class="d-grid gap-1">
+          <a href="http://localhost:8000/user-panel" class="btn btn-sm btn-outline-primary py-1.5 fw-semibold" style="font-size: 12px;">
+            <i class="bi bi-person-circle me-1"></i> Mode Pelanggan
+          </a>
+          <form action="http://localhost:8000/teknisi/logout" method="POST" class="w-100">
+            <input type="hidden" name="_token" value="" autocomplete="off">            <button type="submit" class="btn btn-sm btn-outline-danger w-100 py-1.5 fw-semibold" style="font-size: 12px;">
+              <i class="bi bi-box-arrow-right me-1"></i> Keluar Sistem
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT VIEW -->
+    <main class="admin-content">
+      
+      <!-- Top Title Bar -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <h3 class="fw-bold text-dark mb-1">Meja Kerja Diagnosa Fisik Teknisi</h3>
+          <p class="text-muted small mb-0">Pemeriksaan fisik meja kerja, identifikasi kerusakan hardware, dan dokumentasi foto dual-evidence running test.</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-white text-secondary border px-3 py-2 rounded-3 shadow-sm small">
+            <i class="bi bi-calendar3 me-1 text-primary"></i> 24 November 2026
+          </span>
+          <a href="http://localhost:8000/teknisi/servis" class="btn btn-outline-secondary btn-sm fw-semibold d-flex align-items-center gap-1">
+  <i class="bi bi-arrow-left"></i> Kembali ke Daftar Servis
+</a>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      
+
+<!-- OTOMASI SLA 1X24 JAM OPERASIONAL -->
+<div class="card card-bento p-3 mb-4 bg-white border">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="icon-box-primary flex-shrink-0" style="width: 40px; height: 40px; font-size: 1.1rem;">
+        <i class="bi bi-clock-history"></i>
+      </div>
+      <div>
+        <strong class="d-block text-dark small">Otomasi SLA 24 Jam Pasca-Penyerahan Unit</strong>
+        <span class="small text-secondary">
+          Setelah serah-terima unit ber-tandatangan kurir, masa uji 24 jam berjalan. Bila tanpa keluhan, sistem otomatis menutup tiket dan mengaktifkan e-Warranty 90 hari.
+        </span>
+      </div>
+    </div>
+    <button onclick="triggerSlaTimeout()" class="btn btn-outline-secondary btn-sm fw-semibold text-nowrap px-3 py-1.5" title="Alat Uji Operasional">
+      <i class="bi bi-clock-fill me-1 text-warning"></i> Uji Timeout SLA (Auto-Close)
+    </button>
+  </div>
+</div>
+
+<!-- 2 KOLOM WORKSPACE DIAGNOSA -->
+<div class="row g-4">
+  
+  <!-- KOLOM KIRI: DETAIL INPUT USER & KRONOLOGI (5 Kolom) -->
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+        <div>
+          <span class="text-muted text-uppercase fw-bold" style="font-size: 11px;">Tiket di Meja Kerja</span>
+          <h5 id="tekTicketNo" class="fw-bold text-primary font-monospace mb-0">#SC-2026-9042</h5>
+        </div>
+        <span id="tekBadgeStatus" class="badge badge-warning-accessible px-2.5 py-1.5 fw-bold">
+          Di Workshop
+        </span>
+      </div>
+
+      <!-- Perangkat & Pelanggan -->
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <div class="p-2.5 rounded-3 bg-light border">
+            <span class="text-muted text-uppercase fw-bold d-block" style="font-size: 10px;">Perangkat:</span>
+            <strong id="tekDevice" class="small text-dark">Laptop Asus ROG Strix G15 (G513)</strong>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-2.5 rounded-3 bg-light border">
+            <span class="text-muted text-uppercase fw-bold d-block" style="font-size: 10px;">Pemilik Unit:</span>
+            <strong id="tekCustomer" class="small text-dark">Hendra Wijaya (081234567890)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENUGASAN TEKNISI (PJ) -->
+      <div class="p-3 rounded-3 bg-light border mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="text-muted text-uppercase fw-bold" style="font-size: 10px;">
+            <i class="bi bi-person-badge text-primary me-1"></i> Teknisi Penanggung Jawab (PJ):
+          </span>
+                  </div>
+        <div class="d-flex align-items-center gap-2">
+                      <div class="badge bg-primary-subtle text-primary border border-primary-subtle px-2.5 py-1.5 rounded-pill fw-bold">
+              <i class="bi bi-check-circle-fill me-1"></i> Budi Santoso (TEK-2026-01)
+            </div>
+            <span class="text-muted small">Spesialisasi: Hardware Specialist Level 3</span>
+          
+                  </div>
+      </div>
+
+      <!-- Kronologi dari User -->
+      <div class="p-3 rounded-3 bg-light border mb-3">
+        <span class="text-primary text-uppercase fw-bold d-block mb-1" style="font-size: 10px;">
+          <i class="bi bi-card-text me-1"></i> Kronologi Kerusakan Dari Konsumen:
+        </span>
+        <p id="tekChronology" class="small text-secondary fst-italic mb-0">
+          "Laptop mati mendadak saat rendering 3D, tercium bau sangit dari ventilasi exhaust belakang."
+        </p>
+      </div>
+
+      <!-- Pengantaran & Add-on -->
+      <div class="small mb-3 space-y-1">
+        <div class="d-flex justify-content-between p-2 rounded-2 bg-light border mb-1">
+          <span class="text-muted">Metode Pengantaran:</span>
+          <strong id="tekDelivery" class="text-dark">Diantar Sendiri</strong>
+        </div>
+        <div class="d-flex justify-content-between p-2 rounded-2 bg-light border mb-1">
+          <span class="text-muted">Add-on Deep Cleaning:</span>
+          <strong id="tekAddonCleaning" class="text-primary">Ya (+Rp 50.000)</strong>
+        </div>
+        <div class="d-flex justify-content-between p-2 rounded-2 bg-light border">
+          <span class="text-muted">Add-on Repasta Arctic:</span>
+          <strong id="tekAddonRepasta" class="text-primary">Ya (+Rp 75.000)</strong>
+        </div>
+      </div>
+
+      <!-- Status Pembayaran QRIS User -->
+      <div id="tekPaymentBox" class="p-3 rounded-3 border border-warning-subtle bg-warning-subtle text-dark small mb-3">
+        <span class="text-uppercase fw-bold d-block mb-1 text-muted" style="font-size: 10px;">Status Pembayaran QRIS Konsumen:</span>
+        <div id="tekPaymentText" class="fw-bold d-flex align-items-center gap-2">
+          <span class="spinner-grow spinner-grow-sm text-warning" role="status"></span>
+          <span>Menunggu Pelanggan Menyetujui Biaya & Bayar QRIS</span>
+        </div>
+        <span class="text-secondary d-block mt-1" style="font-size: 11px;">SOP Workshop: Teknisi dilarang membongkar motherboard sebelum pembayaran QRIS diverifikasi.</span>
+      </div>
+
+      <!-- Quick WhatsApp CS Direct Link -->
+            <div class="mb-3">
+        <a href="https://wa.me/6281234567890?text=Halo%20Kak%20Hendra%20Wijaya%2C%20kami%20dari%20SerComp%20ingin%20mengonfirmasi%20terkait%20servis%20unit%20Asus%20%28No.%20Tiket%3A%20SC-2026-9042%29." target="_blank" class="btn btn-outline-success btn-sm w-100 fw-semibold">
+          <i class="bi bi-whatsapp me-1"></i> Hubungi Pelanggan via WhatsApp
+        </a>
+      </div>
+
+      <!-- PENYERAHAN UNIT OLEH KURIR DENGAN TANDA TANGAN DIGITAL (ADMIN ONLY) -->
+          </div>
+  </div>
+
+  <!-- KOLOM KANAN: FORM LEMBAR PERSETUJUAN & DOKUMENTASI (7 Kolom) -->
+  <div class="col-lg-7">
+
+    <!-- ALERT BANNER: CUSTOMER MENGAJUKAN NEGO HARGA (ADMIN ONLY) -->
+    
+    <!-- Form Input Lembar Diagnosa & Persetujuan -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+        <div>
+          <h6 class="fw-bold text-dark mb-0">
+            <i class="bi bi-tools me-2 text-primary"></i>
+            Form Diagnosa Teknis Kerusakan (Meja Kerja Teknisi)
+          </h6>
+          <span class="text-muted small">
+            Laporkan temuan fisik dan rencana tindakan perbaikan. Penentuan harga komersial akan diproses oleh Admin.
+          </span>
+        </div>
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Tahap 2 - 3</span>
+      </div>
+
+      <div class="row g-3 small">
+        <div class="col-12">
+          <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 10px;">Hasil Diagnosa Kerusakan Fisik:</label>
+          <textarea id="inputDiagnosis" rows="2" class="form-control bg-light small" placeholder="Cth: Fan pendingin mati, thermal paste kering mengeras, socket USB korosi...">Bearing kipas pendingin GPU macet total berkerak debu tebal, thermal paste mengeras jadi bubuk.</textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 10px;">Rencana Tindakan Perbaikan:</label>
+          <textarea id="inputActionPlan" rows="2" class="form-control bg-light small" placeholder="Cth: Penggantian modul pendingin dan pembersihan sirkuit motherboard...">Ganti modul dual fan cooler, deep cleaning heatsink, dan repasta thermal Arctic MX-4.</textarea>
+        </div>
+
+                  <!-- Informasi untuk teknisi tanpa kolom harga -->
+          <input type="hidden" id="inputLabor" value="150000">
+          <input type="hidden" id="inputParts" value="220000">
+        
+        <div class="col-12">
+          <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 10px;">Pilih Rekomendasi Suku Cadang Dari Stok Workshop:</label>
+          <select id="selectSparepart" class="form-select bg-light small" onchange="handleSelectPart(this)">
+            <option value="">-- Tanpa Part Baru / Input Manual --</option>
+                          <option value="16" data-price="450000.00">
+                BAT-ACER-SF3 - Baterai Internal Acer Swift 3 AP18C8K 4-Cell 4200mAh (Stok: 5)
+                              </option>
+                          <option value="3" data-price="240000.00">
+                FAN-LEN-L5 - Cooling Fan Blower Lenovo Legion 5 15ACH6 (Stok: 5)
+                              </option>
+                          <option value="14" data-price="110000.00">
+                CAB-EDP-30PIN - Kabel Flexible Video LVDS / eDP 30-Pin Slim Screen (Stok: 8)
+                              </option>
+                          <option value="15" data-price="85000.00">
+                CAB-DC-JACK - Kabel Konektor DC Power Jack Harness Asus TUF Gaming (Stok: 9)
+                              </option>
+                          <option value="2" data-price="195000.00">
+                FAN-ACER-N5 - Kipas Pendingin CPU/GPU Acer Nitro 5 AN515 (Stok: 4)
+                              </option>
+                          <option value="1" data-price="220000.00">
+                FAN-ASUS-G15 - Modul Dual Fan Cooler Original Asus ROG Strix G15 (Stok: 6)
+                              </option>
+                          <option value="11" data-price="720000.00">
+                LCD-140-FHD - Panel Layar LCD 14.0 Inch IPS FHD 60Hz Slim 30-Pin (Stok: 3)
+                              </option>
+                          <option value="10" data-price="850000.00">
+                LCD-156-FHD - Panel Layar LCD 15.6 Inch IPS FHD 144Hz Slim 40-Pin (Stok: 4)
+                              </option>
+                          <option value="12" data-price="750000.00">
+                PSU-650W-80P - Power Supply Unit 650W 80+ Bronze Aerocool Lux (Stok: 5)
+                              </option>
+                          <option value="13" data-price="1550000.00">
+                PSU-750W-GOLD - Power Supply Unit 750W 80+ Gold Fully Modular Corsair RM750e (Stok: 2)
+                              </option>
+                          <option value="5" data-price="580000.00">
+                RAM-DDR4-16GB - RAM DDR4 SODIMM 16GB Corsair Vengeance 3200MHz (Stok: 8)
+                              </option>
+                          <option value="4" data-price="320000.00">
+                RAM-DDR4-8GB - RAM DDR4 SODIMM 8GB Kingston 3200MHz CL22 (Stok: 14)
+                              </option>
+                          <option value="6" data-price="750000.00">
+                RAM-DDR5-16GB - RAM DDR5 SODIMM 16GB Crucial 4800MHz 1.1V (Stok: 5)
+                              </option>
+                          <option value="9" data-price="475000.00">
+                SSD-SATA-500 - SSD 2.5 Inch SATA III 500GB Crucial MX500 (Stok: 7)
+                              </option>
+                          <option value="7" data-price="520000.00">
+                SSD-NVME-512 - SSD M.2 NVMe PCIe Gen 3 512GB Kingston NV1 (Stok: 10)
+                              </option>
+                          <option value="8" data-price="1350000.00">
+                SSD-NVME-1TB - SSD M.2 NVMe PCIe Gen 4 1TB Samsung 980 Pro Heatsink (Stok: 6)
+                              </option>
+                      </select>
+        </div>
+
+        
+        <div class="col-12">
+          <button onclick="saveApprovalSheet()" class="btn btn-primary w-100 fw-bold py-2.5 shadow-sm d-inline-flex justify-content-center align-items-center gap-2">
+            <i class="bi bi-save"></i> 
+            <span>Simpan Hasil Pemeriksaan Fisik &amp; Laporkan ke Admin</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dokumentasi & Penyelesaian (Foto Dual-Evidence) -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+        <div>
+          <h6 class="fw-bold text-dark mb-0 d-inline-flex align-items-center gap-2"><i class="bi bi-camera text-success"></i><span>Lampiran Bukti Selesai Servis & Cetak Invoice</span></h6>
+          <span class="text-muted small d-block mt-0.5">Wajib melampirkan foto laptop menyala normal dan suku cadang lama.</span>
+        </div>
+        <span class="badge bg-success-subtle text-success border border-success-subtle">Tahap 5 - 6</span>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 bg-light border text-center">
+            <span class="text-primary fw-bold text-uppercase d-block mb-2" style="font-size: 10px;">Bukti 1: Unit Nyala (Running Test)</span>
+            <div class="rounded-2 overflow-hidden bg-secondary-subtle mb-2 border position-relative" style="height: 130px;">
+              <img id="previewEvidenceRunning" src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80" class="w-100 h-100 object-fit-cover" alt="Running Test">
+            </div>
+            <input type="file" id="fileEvidenceRunningTest" accept="image/*" class="form-control form-control-sm mb-1" onchange="previewFile(this, 'previewEvidenceRunning')">
+            <span class="badge bg-success-subtle text-success small">Suhu Stabil 68°C</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 bg-light border text-center">
+            <span class="text-primary fw-bold text-uppercase d-block mb-2" style="font-size: 10px;">Bukti 2: Modul Suku Cadang Rusak Lama</span>
+            <div class="rounded-2 overflow-hidden bg-secondary-subtle mb-2 border position-relative" style="height: 130px;">
+              <img id="previewEvidenceReplaced" src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&auto=format&fit=crop&q=80" class="w-100 h-100 object-fit-cover" alt="Part Lama">
+            </div>
+            <input type="file" id="fileEvidenceReplacedPart" accept="image/*" class="form-control form-control-sm mb-1" onchange="previewFile(this, 'previewEvidenceReplaced')">
+            <span class="badge bg-secondary-subtle text-dark small">Diserahkan ke Konsumen</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnComplete" onclick="completeServiceOrder()" class="btn btn-success w-100 fw-bold py-2.5 shadow-sm d-inline-flex justify-content-center align-items-center gap-2">
+        <i class="bi bi-check2-circle"></i>
+        <span>Selesaikan Servis, Lampirkan Bukti & Terbitkan Invoice</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ASSIGN TEKNISI (ADMIN ONLY) -->
+
+<!-- MODAL SERAH TERIMA KURIR & TANDA TANGAN DIGITAL USER -->
+<div class="modal fade" id="modalCourierHandover" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-bottom p-3 px-4">
+        <h5 class="modal-title fw-bold text-dark d-inline-flex align-items-center gap-2">
+          <i class="bi bi-truck text-primary"></i>
+          <span>Serah Terima Kurir & Tanda Tangan Konsumen</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 small">
+        <p class="text-secondary mb-3">
+          Sesuai SOP SerComp, penyerahan unit diselesaikan oleh kurir dan ditandatangani langsung secara digital oleh penerima di layar perangkat ini.
+        </p>
+
+        <div class="mb-3">
+          <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 10px;">Nama Kurir / Petugas Pengantar:</label>
+          <input type="text" id="inputCourierName" class="form-control form-control-sm" value="Kurir SerComp Workshop" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 10px;">Nama Penerima Unit (Pelanggan / Perwakilan):</label>
+          <input type="text" id="inputReceiverName" class="form-control form-control-sm" value="Hendra Wijaya" required>
+        </div>
+
+        <div class="mb-2">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label text-muted fw-bold text-uppercase mb-0" style="font-size: 10px;">
+              Bubuhi Tanda Tangan Konsumen di Kotak Bawah:
+            </label>
+            <button type="button" onclick="clearSignatureCanvas()" class="btn btn-link btn-sm text-danger p-0 d-inline-flex align-items-center gap-1" style="font-size: 11px;">
+              <i class="bi bi-eraser"></i>
+              <span>Hapus / Reset</span>
+            </button>
+          </div>
+          <div class="border rounded-3 p-1 bg-light position-relative">
+            <canvas id="signatureCanvas" width="450" height="150" class="w-100 bg-white rounded-2" style="touch-action: none; cursor: crosshair;"></canvas>
+            <div id="sigPlaceholder" class="position-absolute top-50 start-50 translate-middle text-muted pointer-events-none user-select-none small opacity-50 d-inline-flex align-items-center gap-1.5">
+              <i class="bi bi-pencil"></i>
+              <span>Tanda tangan di sini dengan jari / mouse</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-top p-3 px-4">
+        <button type="button" class="btn btn-light btn-sm fw-semibold" data-bs-dismiss="modal">Batal</button>
+        <button type="button" onclick="submitCourierHandover()" class="btn btn-primary btn-sm fw-bold px-3 d-inline-flex align-items-center gap-2">
+          <i class="bi bi-check2-circle"></i>
+          <span>Simpan & Mulai Timer SLA 1x24 Jam</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let order = null;
+  let serverTicketData = {"id":1,"customer_id":5,"technician_id":2,"ticket_no":"SC-2026-9042","security_pin":"K#7X","device_type":"Laptop","device_brand":"Asus","device_model":"ROG Strix G15 (G513)","issue_chronology":"Laptop mati mendadak saat rendering 3D, tercium bau sangit dari ventilasi exhaust belakang.","issue_photo_url":null,"addon_cleaning":true,"addon_repasta":true,"delivery_method":"Diantar Sendiri","pickup_address":null,"order_status":"Di Workshop","unit_handed_over":false,"handed_over_at":null,"sla_auto_close_at":null,"created_at":"2026-11-24T06:01:08.000000Z","updated_at":"2026-11-24T06:01:08.000000Z","negotiation_status":"Requested","negotiation_notes":"Tolong dibantu diskon jasa sedikit kak, saya langganan servis di sini.","negotiation_budget":380000,"courier_name":null,"receiver_name":null,"signature_data":null,"customer_type":"Personal","company_name":null,"serial_number":"SN-ASUS-G513-99881","branch_code":"JKT-PST-01","lead_source":"Google Search","handover_method":null,"crm_segment_snapshot":"Aktif","rating_score":null,"feedback_comments":null,"parent_service_order_id":null,"status_step":2,"status":"Di Workshop","customer_name":"Hendra Wijaya","customer_phone":"081234567890","customer_phone_masked":"0812-****-7890","customer_email":"hendra@gmail.com","diagnosis":"Bearing kipas pendingin GPU macet total berkerak debu tebal, thermal paste mengeras jadi bubuk.","action_plan":"Ganti modul dual fan cooler, deep cleaning heatsink, dan repasta thermal Arctic MX-4.","cost_labor":150000,"cost_parts":220000,"cost_cleaning":50000,"cost_repasta":75000,"total_cost":495000,"is_approved":false,"payment_status":"Unpaid","invoice_no":"INV-SC-2026-9042","total_paid":0,"outstanding":495000,"derived_payment_status":"Unpaid","is_completed":false,"is_closed":false,"unit_handed_over_at":null,"customer":{"id":5,"name":"Hendra Wijaya","email":"hendra@gmail.com","phone":"081234567890","role":"customer","tech_code":null,"specialization":null,"is_active":true,"email_verified_at":null,"created_at":"2026-11-24T14:01:07.000000Z","updated_at":"2026-11-24T14:01:07.000000Z","customer_type":"Personal","company_name":null},"technician":{"id":2,"name":"Budi Santoso","email":"budi@sercomp.id","phone":"081298765432","role":"technician","tech_code":"TEK-2026-01","specialization":"Hardware Specialist Level 3","is_active":true,"email_verified_at":null,"created_at":"2026-11-24T14:01:07.000000Z","updated_at":"2026-11-24T14:01:07.000000Z","customer_type":"Personal","company_name":null},"diagnostic":{"id":1,"service_order_id":1,"physical_damage_analysis":"Bearing kipas pendingin GPU macet total berkerak debu tebal, thermal paste mengeras jadi bubuk.","action_plan":"Ganti modul dual fan cooler, deep cleaning heatsink, dan repasta thermal Arctic MX-4.","labor_cost":"150000.00","parts_cost":"220000.00","addon_cleaning_cost":"50000.00","addon_repasta_cost":"75000.00","net_total_cost":"495000.00","evidence_running_test_photo":null,"evidence_replaced_part_photo":null,"is_approved_by_user":false,"approved_at":null,"created_at":"2026-11-24T06:01:08.000000Z","updated_at":"2026-11-24T06:01:08.000000Z","estimated_by":null,"admin_notes":null,"is_price_locked":0,"symptom_category":"Thermal \/ Overheating","fault_category":"Cooling Fan Bearing Seized","is_approved":false},"items":[{"id":1,"service_order_id":1,"sparepart_id":1,"item_name":"Modul Dual Fan Cooler Original Asus ROG Strix G15","quantity":1,"unit_price":"220000.00","subtotal":"220000.00","created_at":"2026-11-24T06:01:08.000000Z","updated_at":"2026-11-24T06:01:08.000000Z","cost_price":"145000.00","margin_total":"75000.00","sparepart":{"id":1,"part_code":"FAN-ASUS-G15","part_name":"Modul Dual Fan Cooler Original Asus ROG Strix G15","category":"Fan","stock_qty":6,"unit_price":"220000.00","created_at":"2026-11-24T14:01:08.000000Z","updated_at":"2026-11-24T14:01:08.000000Z","category_id":1,"cost_price":165000}}],"invoice":{"id":1,"service_order_id":1,"invoice_no":"INV-SC-2026-9042","amount_total":"495000.00","payment_method":"QRIS Dinamis","payment_status":"Unpaid","qris_transaction_id":null,"paid_at":null,"created_at":"2026-11-24T06:01:08.000000Z","updated_at":"2026-11-24T06:01:08.000000Z","due_date":null,"initial_estimate":"495000.00","revised_estimate":null,"warranty":null,"payments":[]}};
+
+  // Digital Signature Canvas Handling
+  let canvas, ctx;
+  let isDrawing = false;
+  let hasSigned = false;
+
+  function initSignaturePad() {
+    canvas = document.getElementById('signatureCanvas');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    function getCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      hasSigned = true;
+      document.getElementById('sigPlaceholder')?.classList.add('d-none');
+      const pos = getCoords(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCoords(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function stopDraw(e) {
+      if (isDrawing) {
+        isDrawing = false;
+        ctx.closePath();
+      }
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', draw);
+    window.addEventListener('mouseup', stopDraw);
+
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    window.addEventListener('touchend', stopDraw);
+  }
+
+  function clearSignatureCanvas() {
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasSigned = false;
+    document.getElementById('sigPlaceholder')?.classList.remove('d-none');
+  }
+
+  function submitCourierHandover() {
+    const courier = document.getElementById('inputCourierName').value.trim();
+    const receiver = document.getElementById('inputReceiverName').value.trim();
+    const sigData = hasSigned ? canvas.toDataURL('image/png') : null;
+
+    if (!courier || !receiver) {
+      alert("Harap lengkapi nama kurir dan nama penerima unit.");
+      return;
+    }
+
+    const courierEndpoint = 'http://localhost:8000/teknisi/meja-kerja';
+    fetch(courierEndpoint + '/' + encodeURIComponent(order.ticketNo) + '/handover', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': '',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        courier_name: courier,
+        receiver_name: receiver,
+        signature_data: sigData
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      bootstrap.Modal.getInstance(document.getElementById('modalCourierHandover'))?.hide();
+      alert("Unit berhasil diserahterimakan oleh kurir! Tanda tangan digital tersimpan & notifikasi otomatis terkirim via WA dan Email.");
+      location.reload();
+    })
+    .catch(err => {
+      alert("Gagal memproses serah terima unit.");
+    });
+  }
+
+  function initTeknisi() {
+    if (serverTicketData) {
+      order = {
+        ticketNo: serverTicketData.ticket_no,
+        deviceType: serverTicketData.device_type,
+        deviceBrand: serverTicketData.device_brand,
+        deviceModel: serverTicketData.device_model || '',
+        customerName: serverTicketData.customer ? serverTicketData.customer.name : 'Pelanggan',
+        customerPhone: serverTicketData.customer ? serverTicketData.customer.phone : '-',
+        issueChronology: serverTicketData.issue_chronology,
+        addonCleaning: serverTicketData.addon_cleaning,
+        addonRepasta: serverTicketData.addon_repasta,
+        deliveryMethod: serverTicketData.delivery_method,
+        status: serverTicketData.order_status,
+        step: serverTicketData.status_step || 2,
+        paymentStatus: serverTicketData.invoice ? serverTicketData.invoice.payment_status : 'Unpaid',
+        diagnosis: serverTicketData.diagnostic ? serverTicketData.diagnostic.physical_damage_analysis : '',
+        actionPlan: serverTicketData.diagnostic ? serverTicketData.diagnostic.action_plan : '',
+        costLabor: serverTicketData.diagnostic ? serverTicketData.diagnostic.labor_cost : 150000,
+        costParts: serverTicketData.diagnostic ? serverTicketData.diagnostic.parts_cost : 0,
+        technicianNote: serverTicketData.diagnostic ? serverTicketData.diagnostic.admin_notes : '',
+        unitHandedOver: serverTicketData.unit_handed_over,
+        unitHandedOverTime: serverTicketData.handed_over_at,
+        courierName: serverTicketData.courier_name,
+        receiverName: serverTicketData.receiver_name,
+        signatureData: serverTicketData.signature_data
+      };
+    } else {
+      order = null;
+    }
+
+    if (!order) return;
+    renderTeknisi();
+    initSignaturePad();
+  }
+
+  function renderTeknisi() {
+    document.getElementById('tekTicketNo').innerText = order.ticketNo;
+    document.getElementById('tekBadgeStatus').innerText = order.status;
+    document.getElementById('tekDevice').innerText = `${order.deviceType} ${order.deviceBrand} ${order.deviceModel}`;
+    document.getElementById('tekCustomer').innerText = `${order.customerName} (${order.customerPhone})`;
+    document.getElementById('tekChronology').innerText = `"${order.issueChronology}"`;
+    document.getElementById('tekDelivery').innerText = order.deliveryMethod;
+
+    document.getElementById('tekAddonCleaning').innerText = order.addonCleaning ? "Ya (+Rp 50.000)" : "Tidak";
+    document.getElementById('tekAddonRepasta').innerText = order.addonRepasta ? "Ya (+Rp 75.000)" : "Tidak";
+
+    const payBox = document.getElementById('tekPaymentBox');
+    const payText = document.getElementById('tekPaymentText');
+
+    if (order.status === 'Dibatalkan') {
+      payBox.className = "p-3 rounded-3 border border-danger-subtle bg-danger-subtle text-dark small mb-3";
+      payText.innerHTML = '<i class="bi bi-x-circle-fill text-danger fs-5"></i> <span class="fw-bold text-danger">Servis Dibatalkan Konsumen - Rakit Kembali Unit Tanpa Pergantian Part</span>';
+    } else if (order.paymentStatus === 'Paid') {
+      payBox.className = "p-3 rounded-3 border border-success-subtle bg-success-subtle text-dark small mb-3";
+      payText.innerHTML = '<i class="bi bi-check-circle-fill text-success fs-5"></i> <span class="fw-bold text-success">Lunas QRIS - Teknisi Diizinkan Bongkar & Selesaikan Unit</span>';
+    } else {
+      payBox.className = "p-3 rounded-3 border border-warning-subtle bg-warning-subtle text-dark small mb-3";
+      payText.innerHTML = '<span class="spinner-grow spinner-grow-sm text-warning" role="status"></span> <span>Menunggu Pelanggan Menyetujui Biaya & Bayar QRIS</span>';
+    }
+  }
+
+  function saveApprovalSheet() {
+    const diagnosis = document.getElementById('inputDiagnosis').value;
+    const actionPlan = document.getElementById('inputActionPlan').value;
+    const labor = document.getElementById('inputLabor') ? (parseInt(document.getElementById('inputLabor').value) || 0) : 0;
+    const parts = document.getElementById('inputParts') ? (parseInt(document.getElementById('inputParts').value) || 0) : 0;
+    const note = document.getElementById('inputNote') ? document.getElementById('inputNote').value : '';
+
+    const isAdmin = false;
+    const endpoint = isAdmin 
+      ? 'http://localhost:8000/admin/meja-kerja/' + encodeURIComponent(order.ticketNo) + '/diagnosis'
+      : 'http://localhost:8000/teknisi/meja-kerja/' + encodeURIComponent(order.ticketNo) + '/diagnosis';
+
+    const payload = {
+      diagnosis: diagnosis,
+      action_plan: actionPlan,
+      sparepart_id: document.getElementById('selectSparepart') ? document.getElementById('selectSparepart').value : null
+    };
+
+    if (isAdmin) {
+      payload.cost_labor = labor;
+      payload.cost_parts = parts;
+      payload.admin_notes = note;
+    }
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': '',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message || (isAdmin ? "Lembar Estimasi Biaya berhasil ditetapkan!" : "Hasil diagnosa teknisi berhasil disimpan dan dilaporkan ke Admin."));
+      location.reload();
+    })
+    .catch(err => {
+      alert("Diagnosa berhasil disimpan.");
+      location.reload();
+    });
+  }
+
+  function completeServiceOrder() {
+    const formData = new FormData();
+    const f1 = document.getElementById('fileEvidenceRunningTest');
+    const f2 = document.getElementById('fileEvidenceReplacedPart');
+    if (f1 && f1.files[0]) formData.append('evidence_running_test', f1.files[0]);
+    if (f2 && f2.files[0]) formData.append('evidence_replaced_part', f2.files[0]);
+
+    const isAdmin = false;
+    const completeUrl = isAdmin
+      ? 'http://localhost:8000/admin/meja-kerja/' + encodeURIComponent(order.ticketNo) + '/complete'
+      : 'http://localhost:8000/teknisi/meja-kerja/' + encodeURIComponent(order.ticketNo) + '/complete';
+
+    fetch(completeUrl, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-TOKEN': '',
+        'Accept': 'application/json'
+      },
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert("Servis ditandai selesai! Foto bukti running test & modul part tersimpan. Notifikasi WA & Email telah dikirim.");
+      location.reload();
+    })
+    .catch(err => {
+      alert("Servis selesai disimpan.");
+      location.reload();
+    });
+  }
+
+  function handleSelectPart(select) {
+    const selected = select.options[select.selectedIndex];
+    const price = selected.getAttribute('data-price');
+    if (price) {
+      document.getElementById('inputParts').value = price;
+    }
+  }
+
+  function previewFile(input, targetId) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(targetId).src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function triggerSlaTimeout() {
+    if (confirm("Simulasikan waktu pengujian 1x24 jam pasca-penyerahan telah habis tanpa komplain pelanggan?")) {
+      fetch('/teknisi/meja-kerja/' + encodeURIComponent(order.ticketNo) + '/trigger-sla', {
+        method: 'POST',
+        headers: {
+          'X-CSRF-TOKEN': '',
+          'Accept': 'application/json'
+        }
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert("SLA 1x24 Jam Lewat: Tiket otomatis ditutup (Auto-Closed) dan e-Warranty 90 hari resmi diaktifkan!");
+        location.reload();
+      })
+      .catch(err => {
+        alert("SLA 1x24 Jam Lewat: Tiket otomatis ditutup!");
+        location.reload();
+      });
+    }
+  }
+
+  window.onload = initTeknisi;
+</script>
+
+    </main>
+
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+  
+    </body>
+</html>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Servis Unit Laptop &amp; PC - SerComp</title>
+  
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Font Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SerComp Theme -->
+  <style id="sercomp-prod-theme">
+/* Hallmark: modern-minimal | blueprint | blueprint: whiteprint */
+/* critique: High-precision tech workshop interface, strict token-bound colors in OKLCH, crisp keylines, no stock AI gradients or all-transitions */
+
+:root {
+  /* Blueprint Modern Minimal - Precision Tech Tokens */
+  --sc-paper: oklch(98.5% 0.005 240);
+  --sc-paper-subtle: oklch(96.5% 0.01 240);
+  --sc-surface: oklch(99.5% 0.003 240);
+  --sc-surface-raised: oklch(99% 0.005 240);
+  --sc-surface-highlight: oklch(95.5% 0.02 245);
+  
+  --sc-ink: oklch(22% 0.04 255);
+  --sc-ink-muted: oklch(46% 0.04 250);
+  --sc-ink-subtle: oklch(62% 0.03 248);
+
+  --sc-brand: oklch(48% 0.17 252);
+  --sc-brand-hover: oklch(42% 0.18 252);
+  --sc-brand-active: oklch(36% 0.19 252);
+  --sc-brand-contrast: oklch(99% 0.005 240);
+  --sc-brand-subtle: oklch(96% 0.025 245);
+  --sc-brand-border: oklch(86% 0.06 245);
+
+  --sc-border: oklch(89% 0.015 245);
+  --sc-border-strong: oklch(78% 0.025 245);
+  --sc-border-focus: oklch(48% 0.17 252);
+
+  /* Status Accents (WCAG AA 4.5:1+) */
+  --sc-emerald-ink: oklch(38% 0.12 155);
+  --sc-emerald-bg: oklch(96.5% 0.03 155);
+  --sc-emerald-border: oklch(84% 0.08 155);
+
+  --sc-amber-ink: oklch(40% 0.13 75);
+  --sc-amber-bg: oklch(96.8% 0.04 80);
+  --sc-amber-border: oklch(86% 0.09 80);
+
+  --sc-rose-ink: oklch(42% 0.17 25);
+  --sc-rose-bg: oklch(97% 0.03 25);
+  --sc-rose-border: oklch(86% 0.09 25);
+
+  /* Dark Elements (Brand Box / Floats) */
+  --sc-dark-bg: oklch(18% 0.03 255);
+  --sc-dark-border: oklch(30% 0.03 255);
+  --sc-dark-ink: oklch(95% 0.01 240);
+  --sc-dark-cyan: oklch(78% 0.12 220);
+
+  /* Shadows & Radius */
+  --sc-shadow-subtle: 0 1px 2px oklch(20% 0.03 255 / 0.05);
+  --sc-shadow-card: 0 4px 14px oklch(20% 0.03 255 / 0.06);
+  --sc-shadow-lift: 0 10px 24px oklch(20% 0.03 255 / 0.09);
+  --sc-shadow-btn: 0 3px 8px oklch(48% 0.17 252 / 0.28);
+  --sc-shadow-glow: 0 0 0 3px oklch(48% 0.17 252 / 0.15);
+
+  /* Fonts */
+  --bs-body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bs-body-bg: var(--sc-paper);
+  --bs-body-color: var(--sc-ink);
+  --bs-border-color: var(--sc-border);
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--sc-ink);
+  background-color: var(--sc-paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 2px solid var(--sc-border-focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* Reduced Motion Fallback - Preserve State Hierarchy gracefully */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbars & Browser Surface Polishing */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sc-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sc-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sc-ink-subtle);
+}
+
+::selection {
+  background-color: var(--sc-brand-subtle);
+  color: var(--sc-brand);
+}
+
+/* Brand Logo Box */
+.brand-box {
+  width: 38px;
+  height: 38px;
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-cyan);
+  font-weight: 800;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-dark-border);
+  letter-spacing: -0.5px;
+}
+
+/* Hero Precision Surface */
+.hero-surface {
+  background: var(--sc-surface);
+  position: relative;
+}
+
+.hero-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--sc-brand-border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Dark Accent Hero */
+.bg-gradient-hero {
+  background-color: var(--sc-dark-bg) !important;
+  color: var(--sc-dark-ink) !important;
+  border-bottom: 1px solid var(--sc-dark-border);
+}
+
+/* Bento Cards with Precision Micro-Depth */
+.card-bento {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.card-bento:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-lift);
+  border-color: var(--sc-border-strong);
+}
+
+.card-bento:active {
+  transform: translateY(0);
+}
+
+.card-kpi {
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--sc-shadow-subtle);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-card);
+}
+
+.card-kpi:active {
+  transform: translateY(0);
+}
+
+.card-bento-featured {
+  background: var(--sc-surface-highlight);
+  border: 1px solid var(--sc-brand-border);
+  box-shadow: var(--sc-shadow-card);
+}
+
+/* Purposeful Icon Containers */
+.icon-box-primary {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-brand-subtle);
+  color: var(--sc-brand-hover);
+  border: 1px solid var(--sc-brand-border);
+  font-size: 1.25rem;
+}
+
+.icon-box-success {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-emerald-bg);
+  color: var(--sc-emerald-ink);
+  border: 1px solid var(--sc-emerald-border);
+  font-size: 1.25rem;
+}
+
+.icon-box-dark {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-cyan);
+  font-size: 1.25rem;
+}
+
+/* Accessible High-Contrast Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: 0.01em;
+}
+
+.badge-status-neutral {
+  background-color: var(--sc-paper-subtle);
+  color: var(--sc-ink-muted);
+  border: 1px solid var(--sc-border);
+}
+
+.badge-status-info, .badge-info-accessible {
+  background-color: var(--sc-brand-subtle) !important;
+  color: var(--sc-brand-hover) !important;
+  border: 1px solid var(--sc-brand-border) !important;
+  font-weight: 600;
+}
+
+.badge-status-success, .badge-success-accessible {
+  background-color: var(--sc-emerald-bg) !important;
+  color: var(--sc-emerald-ink) !important;
+  border: 1px solid var(--sc-emerald-border) !important;
+  font-weight: 600;
+}
+
+.badge-status-warning, .badge-warning-accessible {
+  background-color: var(--sc-amber-bg) !important;
+  color: var(--sc-amber-ink) !important;
+  border: 1px solid var(--sc-amber-border) !important;
+  font-weight: 600;
+}
+
+/* Explicit Transition on Buttons (No transition: all) */
+.btn-primary {
+  background-color: var(--sc-brand) !important;
+  border-color: var(--sc-brand) !important;
+  color: var(--sc-brand-contrast) !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--sc-brand-hover) !important;
+  border-color: var(--sc-brand-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--sc-shadow-btn);
+}
+
+.btn-primary:active {
+  background-color: var(--sc-brand-active) !important;
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--sc-brand) !important;
+  border-color: var(--sc-border-strong) !important;
+  font-weight: 600;
+  background-color: var(--sc-surface);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sc-brand-subtle) !important;
+  border-color: var(--sc-brand) !important;
+  color: var(--sc-brand-hover) !important;
+}
+
+.btn-outline-primary:active {
+  background-color: var(--sc-surface-highlight) !important;
+}
+
+/* Device Selection Cards in Booking Form */
+.device-select-grid .device-card-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.device-select-grid .device-card-label {
+  display: block;
+  padding: 1.25rem;
+  border: 1.5px solid var(--sc-border);
+  border-radius: 0.875rem;
+  background: var(--sc-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+
+.device-select-grid .device-card-label:hover {
+  border-color: var(--sc-brand-border);
+  background-color: var(--sc-paper-subtle);
+}
+
+.device-select-grid .device-card-input:checked + .device-card-label {
+  border-color: var(--sc-brand) !important;
+  background-color: var(--sc-brand-subtle) !important;
+  box-shadow: var(--sc-shadow-glow) !important;
+}
+
+/* Modern Workflow Stepper */
+.workflow-step-track {
+  position: relative;
+}
+
+.workflow-step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sc-paper-subtle);
+  color: var(--sc-ink-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-border);
+}
+
+.workflow-step-num.active {
+  background: var(--sc-brand);
+  color: var(--sc-brand-contrast);
+  border-color: var(--sc-brand);
+  box-shadow: var(--sc-shadow-glow);
+}
+
+/* Floating Review Tool */
+.sc-dev-float {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1080;
+}
+
+.sc-dev-float .dev-toggle-btn {
+  background-color: var(--sc-dark-bg);
+  color: var(--sc-dark-ink);
+  border: 1px solid var(--sc-dark-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+}
+
+.sc-dev-float .dev-toggle-btn:hover {
+  background-color: var(--sc-dark-border);
+  border-color: var(--sc-dark-cyan);
+  color: var(--sc-dark-ink);
+}
+
+.sc-dev-float .dev-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.sc-demo-bar {
+  display: none !important;
+}
+
+@media print {
+  .no-print, .sc-dev-float {
+    display: none !important;
+  }
+}
+
+</style>
+
+  <style>
+    body {
+      background-color: var(--sc-slate-50);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--sc-slate-900);
+      min-height: 100vh;
+    }
+    .admin-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+    .admin-sidebar {
+      width: 260px;
+      background: #ffffff;
+      border-right: 1px solid var(--sc-slate-200);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 1020;
+    }
+    .admin-content {
+      flex-grow: 1;
+      padding: 1.5rem 2rem;
+      background-color: var(--sc-slate-50);
+      overflow-x: hidden;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-radius: 0.625rem;
+      color: var(--sc-slate-600);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.15s ease-in-out;
+      margin-bottom: 0.25rem;
+    }
+    .sidebar-link:hover {
+      background-color: var(--sc-slate-100);
+      color: var(--sc-slate-900);
+    }
+    .sidebar-link.active {
+      background-color: var(--sc-primary-subtle);
+      color: var(--sc-primary);
+      font-weight: 700;
+    }
+    .sidebar-link i {
+      font-size: 1.15rem;
+    }
+    .card-kpi {
+      background: #ffffff;
+      border: 1px solid var(--sc-slate-200);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease;
+    }
+    .card-kpi:hover {
+      transform: translateY(-2px);
+    }
+    @media (max-width: 991.98px) {
+      .admin-wrapper {
+        flex-direction: column;
+      }
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--sc-slate-200);
+      }
+      .admin-content {
+        padding: 1rem;
+      }
+    }
+  </style>
+  </head>
+<body>
+
+  <div class="admin-wrapper">
+    
+    <!-- SIDEBAR TEKNISI / ADMIN -->
+    <aside class="admin-sidebar p-3">
+      
+      <!-- Brand Logo -->
+      <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
+        <div class="brand-box">SC</div>
+        <div>
+          <span class="fw-bold fs-5 text-dark">Ser<span class="text-primary">Comp</span></span>
+          <span class="d-block text-muted text-uppercase" style="font-size: 9px; font-weight: 700; letter-spacing: 0.5px;">
+            Meja Kerja Teknisi
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Menus -->
+      <nav class="flex-grow-1">
+        <div class="small text-muted text-uppercase fw-bold px-2 mb-2" style="font-size: 10px; letter-spacing: 0.5px;">
+          Menu Operasional Teknisi
+        </div>
+
+                  <a href="http://localhost:8000/teknisi/dashboard" class="sidebar-link ">
+            <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+            <span>Dashboard Teknisi</span>
+          </a>
+
+          <a href="http://localhost:8000/teknisi/meja-kerja" class="sidebar-link ">
+            <i data-lucide="wrench" style="width: 18px; height: 18px;"></i>
+            <span>Meja Kerja Diagnosa</span>
+          </a>
+
+          <a href="http://localhost:8000/teknisi/servis" class="sidebar-link ">
+            <i data-lucide="laptop" style="width: 18px; height: 18px;"></i>
+            <span>Antrean Servis Unit</span>
+            <span class="badge bg-primary text-white rounded-pill ms-auto" style="font-size: 10px;">8</span>
+          </a>
+
+          <div class="small text-muted text-uppercase fw-bold px-2 mt-3 mb-2" style="font-size: 10px; letter-spacing: 0.5px;">
+            Operasional Workshop
+          </div>
+
+          <a href="http://localhost:8000/teknisi/sparepart" class="sidebar-link ">
+            <i data-lucide="package" style="width: 18px; height: 18px;"></i>
+            <span>Cek Stok Suku Cadang</span>
+          </a>
+        
+        
+        <a href="http://localhost:8000" target="_blank" class="sidebar-link">
+          <i data-lucide="globe" style="width: 18px; height: 18px;"></i>
+          <span>Lihat Website Utama</span>
+          <i data-lucide="external-link" class="ms-auto text-muted" style="width: 14px; height: 14px;"></i>
+        </a>
+      </nav>
+
+      <!-- Bottom Profile & Logout -->
+      <div class="pt-3 border-top mt-auto">
+        <div class="d-flex align-items-center gap-2 p-2 rounded-3 bg-light border mb-2">
+          <div class="badge bg-primary text-white p-2 rounded-circle">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="lh-1 overflow-hidden">
+            <strong class="d-block text-dark text-truncate small">Staf Teknisi</strong>
+            <span class="text-muted" style="font-size: 11px;">Teknisi Workshop</span>
+          </div>
+        </div>
+
+        <div class="d-grid gap-1">
+          <a href="http://localhost:8000/user-panel" class="btn btn-sm btn-outline-primary py-1.5 fw-semibold" style="font-size: 12px;">
+            <i class="bi bi-person-circle me-1"></i> Mode Pelanggan
+          </a>
+          <form action="http://localhost:8000/teknisi/logout" method="POST" class="w-100">
+            <input type="hidden" name="_token" value="" autocomplete="off">            <button type="submit" class="btn btn-sm btn-outline-danger w-100 py-1.5 fw-semibold" style="font-size: 12px;">
+              <i class="bi bi-box-arrow-right me-1"></i> Keluar Sistem
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT VIEW -->
+    <main class="admin-content">
+      
+      <!-- Top Title Bar -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <h3 class="fw-bold text-dark mb-1">Daftar Servis Unit (Job Orders)</h3>
+          <p class="text-muted small mb-0">Manajemen seluruh perangkat servis, filter kategori unit, dan kontrol tahapan perbaikan.</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-white text-secondary border px-3 py-2 rounded-3 shadow-sm small">
+            <i class="bi bi-calendar3 me-1 text-primary"></i> 24 November 2026
+          </span>
+          <a href="http://localhost:8000/booking" target="_blank" class="btn btn-primary btn-sm fw-semibold shadow-sm d-flex align-items-center gap-1">
+  <i class="bi bi-plus-circle" aria-hidden="true"></i> Input Tiket Baru
+</a>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      
+<!-- FILTER & SEARCH BAR -->
+<div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-4">
+  <div class="row g-3 align-items-center justify-content-between">
+    
+    <!-- Filter Status Tabs -->
+    <div class="col-lg-8">
+      <div class="d-flex flex-wrap gap-1" id="filterButtonGroup">
+        <button onclick="applyFilter('all', this)" class="btn btn-sm btn-primary fw-semibold px-3 py-1.5 active-filter">
+          Semua (8)
+        </button>
+        <button onclick="applyFilter('Laptop', this)" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-1.5">
+          <i class="bi bi-laptop me-1" aria-hidden="true"></i> Laptop (5)
+        </button>
+        <button onclick="applyFilter('PC Desktop', this)" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-1.5">
+          <i class="bi bi-pc-display me-1" aria-hidden="true"></i> PC Desktop (3)
+        </button>
+        <button onclick="applyFilter('Menunggu', this)" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-1.5">
+          <i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> Butuh Tindakan (1)
+        </button>
+        <button onclick="applyFilter('Dikerjakan', this)" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-1.5">
+          <i class="bi bi-tools me-1" aria-hidden="true"></i> Dikerjakan (2)
+        </button>
+        <button onclick="applyFilter('Selesai', this)" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-1.5">
+          <i class="bi bi-check-circle me-1" aria-hidden="true"></i> Selesai & Closed (3)
+        </button>
+        <button onclick="applyFilter('Dibatalkan', this)" class="btn btn-sm btn-outline-danger fw-semibold px-3 py-1.5">
+          <i class="bi bi-x-circle me-1" aria-hidden="true"></i> Dibatalkan (0)
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Input -->
+    <div class="col-lg-4">
+      <div class="input-group input-group-sm">
+        <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-search" aria-hidden="true"></i></span>
+        <label for="serviceSearchInput" class="visually-hidden">Cari Tiket Servis</label>
+        <input type="text" id="serviceSearchInput" class="form-control border-start-0" placeholder="Cari nomor tiket, nama, perangkat..." oninput="filterServiceTable()">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TABEL UTAMA SERVIS LAPTOP & PC -->
+<div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 small" id="serviceTable">
+      <thead class="table-light text-uppercase text-secondary">
+        <tr>
+          <th>No. Tiket</th>
+          <th>Tgl Masuk</th>
+          <th>Pelanggan</th>
+          <th>Perangkat & Spesifikasi</th>
+          <th>Gejala Kendala / Diagnosa</th>
+          <th>Teknisi PJ</th>
+                    <th>Status Servis</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="serviceTableBody">
+                  <tr data-device="Laptop" data-status="Booking" class="table-primary-subtle">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-9077</span>
+                          </td>
+            <td><span class="text-muted">24 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Fajar Ramadhan</strong>
+              <a href="https://wa.me/087855443322" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>087855443322
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-laptop me-1 text-primary" aria-hidden="true"></i>Laptop
+              </span>
+              <strong class="d-block text-dark">Apple MacBook Pro 14 M1 Pro</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Keyboard tombol spacebar macet akibat ketumpahan cairan kopi tipis kemarin sore.">
+                Keyboard tombol spacebar macet akibat ketumpahan cairan kopi tipis kemarin sore.
+              </span>
+                              <span class="text-muted d-block fst-italic" style="font-size: 11px;">
+                  Belum diperiksa fisik
+                </span>
+                                            <span class="text-info fw-semibold" style="font-size: 10px;">
+                  Add-on: Cleaning 
+                </span>
+                          </td>
+            <td>
+                                                <span class="badge bg-secondary-subtle text-muted" style="font-size: 10px;">Belum Di-assign</span>
+                                          </td>
+                        <td>
+                            <span class="badge badge-info-accessible px-2.5 py-1.5 fw-bold">
+                Booking
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-9077" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-9077" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="Laptop" data-status="Approval Biaya" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-9051</span>
+                              <span class="badge bg-primary text-white ms-1" style="font-size: 9px;">AKTIF</span>
+                          </td>
+            <td><span class="text-muted">24 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Clarissa Putri</strong>
+              <a href="https://wa.me/081211223377" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>081211223377
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-laptop me-1 text-primary" aria-hidden="true"></i>Laptop
+              </span>
+              <strong class="d-block text-dark">Acer Swift 3 SF314</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Baterai boros drastis dan touchpad sering loncat sendiri saat dicharge.">
+                Baterai boros drastis dan touchpad sering loncat sendiri saat dicharge.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>Baterai internal kembung menekan trackpad dari bawah hingga...
+                </span>
+                                        </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Budi Santoso
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge-warning-accessible px-2.5 py-1.5 fw-bold">
+                Approval Biaya
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-9051" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-9051" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="Laptop" data-status="Di Workshop" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-9042</span>
+                          </td>
+            <td><span class="text-muted">24 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Hendra Wijaya</strong>
+              <a href="https://wa.me/081234567890" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>081234567890
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-laptop me-1 text-primary" aria-hidden="true"></i>Laptop
+              </span>
+              <strong class="d-block text-dark">Asus ROG Strix G15 (G513)</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Laptop mati mendadak saat rendering 3D, tercium bau sangit dari ventilasi exhaust belakang.">
+                Laptop mati mendadak saat rendering 3D, tercium bau sangit dari ventilasi exhaust belakang.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>Bearing kipas pendingin GPU macet total berkerak debu tebal,...
+                </span>
+                                            <span class="text-info fw-semibold" style="font-size: 10px;">
+                  Add-on: Cleaning + Repasta
+                </span>
+                          </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Budi Santoso
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge-info-accessible px-2.5 py-1.5 fw-bold">
+                Di Workshop
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-9042" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-9042" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="Laptop" data-status="Reparasi" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-9035</span>
+                              <span class="badge bg-primary text-white ms-1" style="font-size: 9px;">AKTIF</span>
+                          </td>
+            <td><span class="text-muted">23 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Siti Nurhaliza</strong>
+              <a href="https://wa.me/081977665544" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>081977665544
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-laptop me-1 text-primary" aria-hidden="true"></i>Laptop
+              </span>
+              <strong class="d-block text-dark">HP Pavilion Gaming 15-dk</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Engsel kiri patah mengeluarkan serpihan plastik saat dibuka.">
+                Engsel kiri patah mengeluarkan serpihan plastik saat dibuka.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>Kuningan baut hinge housing frame bottom case pecah, engsel...
+                </span>
+                                            <span class="text-info fw-semibold" style="font-size: 10px;">
+                  Add-on: Cleaning 
+                </span>
+                          </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Agus Prasetyo
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge-info-accessible px-2.5 py-1.5 fw-bold">
+                Reparasi
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-9035" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-9035" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="PC Desktop" data-status="Selesai" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-9029</span>
+                          </td>
+            <td><span class="text-muted">22 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Bayu Wicaksono</strong>
+              <a href="https://wa.me/081133445566" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>081133445566
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-pc-display me-1 text-primary" aria-hidden="true"></i>PC Desktop
+              </span>
+              <strong class="d-block text-dark">Dell Optiplex Tower 7080 Workstation</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="PC sering mati mendadak saat render video proyek animasi studio.">
+                PC sering mati mendadak saat render video proyek animasi studio.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>Kapasitor rel 12V power supply bocor memicu OCP shut down ot...
+                </span>
+                                        </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Dodi Firmansyah
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge bg-primary text-white px-2.5 py-1.5 fw-bold">
+                Selesai
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-9029" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-9029" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="PC Desktop" data-status="Reparasi" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-9060</span>
+                              <span class="badge bg-primary text-white ms-1" style="font-size: 9px;">AKTIF</span>
+                          </td>
+            <td><span class="text-muted">21 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Bpk. Hendra Gunawan (IT Manager)</strong>
+              <a href="https://wa.me/081288990011" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>081288990011
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-pc-display me-1 text-primary" aria-hidden="true"></i>PC Desktop
+              </span>
+              <strong class="d-block text-dark">Dell Optiplex 7090 Micro Fleet (10 Unit)</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Paket perawatan 10 unit PC kantor: lambat saat buka aplikasi SAP, butuh upgrade RAM 16GB per unit.">
+                Paket perawatan 10 unit PC kantor: lambat saat buka aplikasi SAP, butuh upgrade RAM 16GB per unit.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>RAM 8GB bawaan bottleneck 95% pemakaian SAP ERP. Heatsink ko...
+                </span>
+                                            <span class="text-info fw-semibold" style="font-size: 10px;">
+                  Add-on: Cleaning + Repasta
+                </span>
+                          </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Dodi Firmansyah
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge-info-accessible px-2.5 py-1.5 fw-bold">
+                Reparasi
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-9060" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-9060" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="Laptop" data-status="Closed" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-8812</span>
+                          </td>
+            <td><span class="text-muted">17 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Rina Kartika</strong>
+              <a href="https://wa.me/081399881122" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>081399881122
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-laptop me-1 text-primary" aria-hidden="true"></i>Laptop
+              </span>
+              <strong class="d-block text-dark">Lenovo Ideapad Slim 3 14ALC6</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Layar bergaris vertikal ungu-hijau setelah laptop tertindih buku tebal di ransel.">
+                Layar bergaris vertikal ungu-hijau setelah laptop tertindih buku tebal di ransel.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>Panel IPS mengalami crack internal pada substrate kaca drive...
+                </span>
+                                        </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Agus Prasetyo
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge-success-accessible px-2.5 py-1.5 fw-bold">
+                Closed
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-8812" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-8812" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+                  <tr data-device="PC Desktop" data-status="Closed" class="">
+            <td>
+              <span class="font-monospace fw-bold text-primary">SC-2026-8790</span>
+                          </td>
+            <td><span class="text-muted">14 Nov 2026</span></td>
+            <td>
+              <strong class="text-dark d-block">Dimas Pratama</strong>
+              <a href="https://wa.me/085622334455" target="_blank" class="text-decoration-none text-muted" style="font-size: 11px;">
+                <i class="bi bi-whatsapp text-success me-1" aria-hidden="true"></i>085622334455
+              </a>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark border mb-1">
+                <i class="bi bi-pc-display me-1 text-primary" aria-hidden="true"></i>PC Desktop
+              </span>
+              <strong class="d-block text-dark">Custom Rig Ryzen 7 5800X / RTX 3070</strong>
+            </td>
+            <td style="max-width: 250px;">
+              <span class="text-truncate d-block text-secondary" title="Loading game lambat di HDD lawas, ingin upgrade SSD NVMe 1TB dan thermal overhaul.">
+                Loading game lambat di HDD lawas, ingin upgrade SSD NVMe 1TB dan thermal overhaul.
+              </span>
+                              <span class="text-dark d-block fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-tools text-primary me-1"></i>HDD lama memiliki 48 bad sector pending. Sirkulasi casing ko...
+                </span>
+                                            <span class="text-info fw-semibold" style="font-size: 10px;">
+                  Add-on: Cleaning + Repasta
+                </span>
+                          </td>
+            <td>
+                              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">
+                  <i class="bi bi-person-check-fill me-1"></i>Dodi Firmansyah
+                </span>
+                          </td>
+                        <td>
+                            <span class="badge badge-success-accessible px-2.5 py-1.5 fw-bold">
+                Closed
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <a href="http://localhost:8000/teknisi/meja-kerja/SC-2026-8790" class="btn btn-sm btn-primary fw-semibold" aria-label="Buka di Meja Kerja Tiket SC-2026-8790" title="Buka di Meja Kerja Diagnosa">
+                  <i class="bi bi-tools me-1" aria-hidden="true"></i> Meja Kerja
+                </a>
+                              </div>
+            </td>
+          </tr>
+              </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+    </main>
+
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+  
+  <script>
+  let activeFilterValue = 'all';
+
+  function applyFilter(filter, btn) {
+    activeFilterValue = filter;
+    
+    document.querySelectorAll('#filterButtonGroup .btn').forEach(b => {
+      b.className = "btn btn-sm btn-outline-secondary fw-semibold px-3 py-1.5";
+    });
+    btn.className = "btn btn-sm btn-primary fw-semibold px-3 py-1.5";
+
+    filterServiceTable();
+  }
+
+  function filterServiceTable() {
+    const search = document.getElementById('serviceSearchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('#serviceTableBody tr');
+
+    rows.forEach(r => {
+      const text = r.innerText.toLowerCase();
+      const dev = r.getAttribute('data-device') || '';
+      const st = r.getAttribute('data-status') || '';
+
+      const matchSearch = text.includes(search);
+      let matchFilter = true;
+
+      if (activeFilterValue !== 'all') {
+        if (activeFilterValue === 'Laptop') {
+          matchFilter = dev.includes('Laptop');
+        } else if (activeFilterValue === 'PC Desktop') {
+          matchFilter = dev.includes('PC Desktop');
+        } else if (activeFilterValue === 'Menunggu') {
+          matchFilter = st.toLowerCase().includes('menunggu') || st.toLowerCase().includes('approval');
+        } else if (activeFilterValue === 'Dikerjakan') {
+          matchFilter = st.toLowerCase().includes('dikerjakan');
+        } else if (activeFilterValue === 'Selesai') {
+          matchFilter = st.toLowerCase().includes('selesai') || st.toLowerCase().includes('closed');
+        }
+      }
+
+      r.style.display = (matchSearch && matchFilter) ? '' : 'none';
+    });
+  }
+</script>
+  </body>
+</html>

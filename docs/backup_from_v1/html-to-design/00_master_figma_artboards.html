@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SerComp - Master Figma Artboards (100% Production Real UI)</title>
+  
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons & Google Fonts & Lucide Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- SerComp Production Theme CSS -->
+  <style>
+/* Hallmark: modern-minimal | blueprint | blueprint: whiteprint */
+:root {
+  --sc-paper: oklch(98.5% 0.005 240);
+  --sc-paper-subtle: oklch(96.5% 0.01 240);
+  --sc-surface: oklch(99.5% 0.003 240);
+  --sc-surface-raised: oklch(99% 0.005 240);
+  --sc-surface-highlight: oklch(95.5% 0.02 245);
+  
+  --sc-ink: oklch(22% 0.04 255);
+  --sc-ink-muted: oklch(46% 0.04 250);
+  --sc-ink-subtle: oklch(62% 0.03 248);
+
+  --sc-brand: oklch(48% 0.17 252);
+  --sc-brand-hover: oklch(42% 0.18 252);
+  --sc-brand-active: oklch(36% 0.19 252);
+  --sc-brand-contrast: oklch(99% 0.005 240);
+  --sc-brand-subtle: oklch(96% 0.025 245);
+  --sc-brand-border: oklch(86% 0.06 245);
+
+  --sc-border: oklch(89% 0.015 245);
+  --sc-border-strong: oklch(78% 0.025 245);
+  --sc-border-focus: oklch(48% 0.17 252);
+
+  --sc-emerald-ink: oklch(38% 0.12 155);
+  --sc-emerald-bg: oklch(96.5% 0.03 155);
+  --sc-emerald-border: oklch(84% 0.08 155);
+
+  --sc-amber-ink: oklch(40% 0.13 75);
+  --sc-amber-bg: oklch(96.8% 0.04 80);
+  --sc-amber-border: oklch(86% 0.09 80);
+
+  --sc-rose-ink: oklch(42% 0.17 25);
+  --sc-rose-bg: oklch(97% 0.03 25);
+  --sc-rose-border: oklch(86% 0.09 25);
+
+  --sc-dark-bg: #090d16;
+  --sc-dark-border: #1e293b;
+  --sc-dark-ink: #f8fafc;
+
+  --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+  --bs-body-bg: var(--sc-paper);
+  --bs-body-color: var(--sc-ink);
+  --bs-primary: #0284c7;
+  --bs-primary-rgb: 2, 132, 199;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  background-color: #121620;
+  color: #f1f5f9;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+}
+
+/* Figma Canvas Dot Grid */
+.figma-canvas-workspace {
+  background-color: #121620;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Brand Box in Production */
+.brand-box {
+  width: 38px;
+  height: 38px;
+  background: #0d233a;
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 1.1rem;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(13, 35, 58, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Bento Card Style in Production */
+.card-bento {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+/* Badge Status in Production */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badge-status-info { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.badge-status-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.badge-status-warning { background: #fef3c7; color: #78350f; border: 1px solid #fde68a; }
+.badge-status-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.badge-status-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+/* Stepper Node in Production */
+.step-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 12px;
+  margin: 0 auto;
+}
+.step-line { height: 3px; flex-grow: 1; background: #e2e8f0; margin-top: 15px; }
+.step-active { background: #0284c7; color: #fff; box-shadow: 0 0 10px rgba(2, 132, 199, 0.4); }
+.step-done { background: #059669; color: #fff; }
+.step-idle { background: #e2e8f0; color: #64748b; }
+
+/* Figma Artboard Frame Shell */
+.figma-artboard-frame {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0f172a;
+  transform-origin: top left;
+  transition: box-shadow 0.2s ease;
+}
+.figma-artboard-frame:hover {
+  box-shadow: 0 0 0 2px #0d99ff, 0 30px 60px -15px rgba(0, 0, 0, 0.95);
+}
+
+/* Device Card Label in Booking */
+.device-card-label {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1rem;
+  cursor: pointer;
+  background: #ffffff;
+  display: block;
+  transition: all 0.2s ease;
+}
+.device-card-label.active {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #090d16; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+  </style>
+</head>
+<body class="min-h-screen d-flex flex-column">
+
+  <!-- TOP STICKY BAR: ACADEMIC & FIGMA CONTROLLER -->
+  <header class="sticky-top z-3 bg-dark border-bottom border-secondary-subtle shadow-lg py-2">
+    <!-- Academic Ribbon -->
+    <div class="px-4 py-1 border-bottom border-dark-subtle text-white-50 d-flex flex-wrap justify-content-between align-items-center" style="font-size: 11px; background: #080c14;">
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace fw-bold">RBD-2026</span>
+        <span>Mata Kuliah: <strong class="text-white">Rintisan Bisnis Digital</strong> &bull; Universitas Nusa Mandiri</span>
+        <span class="text-secondary">|</span>
+        <span>Dosen: <strong class="text-white-50">Ibu Ani Oktarini Sari, S.Kom, MMSI</strong></span>
+      </div>
+      <div class="font-monospace text-secondary">
+        Kelompok 9: <strong class="text-info">Dzul Khair Aropian (11260329)</strong>, Septian Syah, Adi Suryana
+      </div>
+    </div>
+
+    <!-- Main Controller Navigation -->
+    <div class="px-4 py-2 d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2.5">
+        <div class="brand-box">SC</div>
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-bold fs-6 text-white">Ser<span class="text-info">Comp</span> Master Artboards</span>
+            <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 10px;">
+              <i class="bi bi-check2-circle me-1"></i>100% Sesuai Produksi (Real Blueprint UI)
+            </span>
+          </div>
+          <span class="text-secondary small d-block" style="font-size: 11px;">
+            15 Artboards &bull; Bootstrap 5.3 + Lucide Icons + SerComp Theme OKLCH Tokens
+          </span>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="btn-group btn-group-sm bg-black p-1 rounded-3 border border-secondary" role="group">
+        <button type="button" onclick="filterArtboard('all')" id="btn-f-all" class="btn btn-primary fw-bold">Semua Artboard (15)</button>
+        <button type="button" onclick="filterArtboard('tokens')" id="btn-f-tokens" class="btn btn-dark text-white-50">Design Tokens</button>
+        <button type="button" onclick="filterArtboard('consumer')" id="btn-f-consumer" class="btn btn-dark text-white-50">Alur Konsumen (1-5)</button>
+        <button type="button" onclick="filterArtboard('workshop')" id="btn-f-workshop" class="btn btn-dark text-white-50">Alur Workshop (6-11)</button>
+        <button type="button" onclick="filterArtboard('mobile')" id="btn-f-mobile" class="btn btn-dark text-white-50">Mobile iPhone (M1-M4)</button>
+      </div>
+
+      <!-- Zoom Controls & Figma Actions -->
+      <div class="d-flex align-items-center gap-2">
+        <div class="btn-group btn-group-sm bg-black border border-secondary rounded-2">
+          <button onclick="zoomDelta(-0.1)" class="btn btn-dark text-white-50 py-1 px-2" title="Zoom Out"><i class="bi bi-dash"></i></button>
+          <span id="zoom-text" class="btn btn-dark text-info fw-bold font-monospace py-1 px-2.5 disabled" style="opacity: 1;">80%</span>
+          <button onclick="zoomDelta(0.1)" class="btn btn-dark text-white-50 py-1 px-2" title="Zoom In"><i class="bi bi-plus"></i></button>
+          <button onclick="zoomSet(1)" class="btn btn-dark text-white-50 py-1 px-2">100%</button>
+          <button onclick="zoomSet(0.55)" class="btn btn-dark text-white-50 py-1 px-2">Overview</button>
+        </div>
+
+        <a href="figcraft_prototype.html" class="btn btn-sm btn-info text-dark fw-bold d-inline-flex align-items-center gap-1.5 shadow-sm">
+          <i class="bi bi-diagram-3-fill"></i>
+          <span>FigCraft Prototype Studio (Connected Wires)</span>
+        </a>
+        <a href="index.html" class="btn btn-sm btn-outline-light d-inline-flex align-items-center gap-1.5">
+          <i class="bi bi-grid-fill text-info"></i>
+          <span>Hub Berkas Mandiri</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CANVAS WORKSPACE -->
+  <main class="flex-grow-1 figma-canvas-workspace p-5 overflow-auto">
+    <div id="artboard-stage" class="d-flex flex-column gap-5" style="transform: scale(0.8); transform-origin: top left; width: max-content;">
+
+      <!-- ========================================================
+           ARTBOARD 00: DESIGN TOKENS (PROD BLUEPRINT MINIMAL)
+           ======================================================== -->
+      <div class="artboard-item" data-category="tokens">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary text-white font-monospace">FRAME: 00_Design_System_Production_Tokens</span>
+            <span class="text-white-50 small font-monospace">1440 × 680 px</span>
+          </div>
+          <span class="text-white-50 small font-monospace">Standard: Blueprint Modern-Minimal OKLCH &bull; WCAG 2.2 AA</span>
+        </div>
+
+        <div class="figma-artboard-frame p-4" style="width: 1440px; background: #ffffff;">
+          <div class="border-bottom pb-3 mb-4 d-flex justify-content-between align-items-center">
+            <div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary-subtle text-primary fw-bold">PRODUCTION DESIGN TOKENS</span>
+                <h4 class="fw-bold text-dark mb-0">SerComp Unified Precision Tech Tokens</h4>
+              </div>
+              <p class="text-secondary small mb-0 mt-1">Token CSS asli dari <code class="text-primary font-monospace">public/css/sercomp-theme.css</code> yang dipakai langsung di live app.</p>
+            </div>
+            <span class="badge-status badge-status-success">100% Sinkron dengan Blade</span>
+          </div>
+
+          <div class="row g-4">
+            <!-- Colors -->
+            <div class="col-4">
+              <h6 class="fw-bold text-dark small text-uppercase mb-3 font-monospace">1. Warna Token Produksi (OKLCH)</h6>
+              <div class="d-flex flex-column gap-2 small">
+                <div class="p-2.5 rounded-3 border d-flex justify-content-between align-items-center" style="background: #f8fafc;">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="d-inline-block rounded-2 border" style="width: 28px; height: 28px; background: #0284c7;"></span>
+                    <div>
+                      <strong class="text-dark d-block">--sc-brand</strong>
+                      <span class="text-muted" style="font-size: 10px;">Primary Sapphire Tech</span>
+                    </div>
+                  </div>
+                  <span class="font-monospace text-primary fw-bold">#0284c7</span>
+                </div>
+
+                <div class="p-2.5 rounded-3 border d-flex justify-content-between align-items-center" style="background: #f8fafc;">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="d-inline-block rounded-2 border" style="width: 28px; height: 28px; background: #0d233a;"></span>
+                    <div>
+                      <strong class="text-dark d-block">--sc-navy (Brand Box)</strong>
+                      <span class="text-muted" style="font-size: 10px;">Deep Workshop Navy</span>
+                    </div>
+                  </div>
+                  <span class="font-monospace text-dark fw-bold">#0d233a</span>
+                </div>
+
+                <div class="p-2.5 rounded-3 border d-flex justify-content-between align-items-center" style="background: #f8fafc;">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="d-inline-block rounded-2 border" style="width: 28px; height: 28px; background: #059669;"></span>
+                    <div>
+                      <strong class="text-dark d-block">--sc-emerald</strong>
+                      <span class="text-muted" style="font-size: 10px;">Warranty & QRIS Lunas</span>
+                    </div>
+                  </div>
+                  <span class="font-monospace text-success fw-bold">#059669</span>
+                </div>
+
+                <div class="p-2.5 rounded-3 border d-flex justify-content-between align-items-center" style="background: #f8fafc;">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="d-inline-block rounded-2 border" style="width: 28px; height: 28px; background: #d97706;"></span>
+                    <div>
+                      <strong class="text-dark d-block">--sc-amber</strong>
+                      <span class="text-muted" style="font-size: 10px;">Peringatan SLA & Triage</span>
+                    </div>
+                  </div>
+                  <span class="font-monospace text-warning fw-bold">#d97706</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Typography & Components -->
+            <div class="col-8">
+              <h6 class="fw-bold text-dark small text-uppercase mb-3 font-monospace">2. Master Components: Badges, Steppers, & Buttons</h6>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="card p-3 border rounded-3 bg-light h-100">
+                    <span class="text-muted small fw-bold text-uppercase d-block mb-2" style="font-size: 11px;">Status Badges (.badge-status):</span>
+                    <div class="d-flex flex-wrap gap-1.5 mb-3">
+                      <span class="badge-status badge-status-info"><i class="bi bi-clock"></i> Estimasi Terkunci</span>
+                      <span class="badge-status badge-status-success"><i class="bi bi-check-circle"></i> Garansi 90 Hari</span>
+                      <span class="badge-status badge-status-warning"><i class="bi bi-hourglass-split"></i> SLA 24 Jam</span>
+                      <span class="badge-status badge-status-danger"><i class="bi bi-x-circle"></i> Batal Servis</span>
+                    </div>
+
+                    <span class="text-muted small fw-bold text-uppercase d-block mb-2" style="font-size: 11px;">Production Buttons:</span>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button class="btn btn-primary btn-sm px-3 py-1.5 shadow-sm fw-bold">Reservasi Servis</button>
+                      <button class="btn btn-outline-primary btn-sm px-3 py-1.5 fw-semibold">Lacak Tiket</button>
+                      <button class="btn btn-outline-secondary btn-sm px-3 py-1.5">Batal</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="card p-3 border rounded-3 bg-light h-100">
+                    <span class="text-muted small fw-bold text-uppercase d-block mb-2" style="font-size: 11px;">7-Stage Lifecycle Stepper Nodes:</span>
+                    <div class="d-flex align-items-center justify-content-between gap-1 mb-3">
+                      <div class="step-node step-done small">✓</div>
+                      <div class="step-line" style="background: #059669;"></div>
+                      <div class="step-node step-active small">2</div>
+                      <div class="step-line"></div>
+                      <div class="step-node step-idle small">3</div>
+                      <div class="step-line"></div>
+                      <div class="step-node step-idle small">4</div>
+                    </div>
+                    <span class="text-muted small d-block" style="font-size: 11px;">
+                      Format node dan garis koneksi persis sama dengan yang dipakai di <code class="text-primary">user-panel.blade.php</code>.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 01: REAL PRODUCTION LANDING PAGE
+           ======================================================== -->
+      <div class="artboard-item" data-category="consumer">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary text-white font-monospace">FRAME: 01_Landing_Page</span>
+            <span class="text-white-50 small font-monospace">1440 × 1080 px &bull; Sesuai landing.blade.php</span>
+          </div>
+          <a href="01_landing_page.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame" style="width: 1440px;">
+          <!-- Real Production Navbar -->
+          <header class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-2.5 px-4">
+            <div class="container-fluid">
+              <a class="navbar-brand d-flex align-items-center gap-2.5" href="#">
+                <div class="brand-box">SC</div>
+                <div>
+                  <span class="fw-bold fs-5 text-dark">Ser<span class="text-primary">Comp</span></span>
+                  <span class="d-block text-muted text-uppercase" style="font-size: 9px; font-weight: 700; letter-spacing: 0.05em; margin-top: -2px;">Hardware & Service Hub</span>
+                </div>
+              </a>
+              <div class="d-flex align-items-center gap-3">
+                <span class="text-dark small fw-semibold">Beranda</span>
+                <span class="text-secondary small">Layanan & Estimasi</span>
+                <span class="text-secondary small">Alur Transparan</span>
+                <span class="text-secondary small">Garansi 90 Hari</span>
+                <button class="btn btn-outline-primary btn-sm px-3 py-1.5 d-inline-flex align-items-center gap-1.5 font-monospace">
+                  <i class="bi bi-search"></i> Lacak Tiket
+                </button>
+                <button class="btn btn-primary btn-sm px-3.5 py-1.5 d-inline-flex align-items-center gap-1.5 shadow-sm">
+                  <i class="bi bi-calendar-plus"></i> Reservasi Servis
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Real Production Hero Section -->
+          <section class="pt-5 pb-5 border-bottom position-relative" style="background: var(--sc-paper);">
+            <div class="container text-center pt-2">
+              <div class="d-inline-flex align-items-center gap-2 px-3.5 py-1.5 rounded-pill bg-white border shadow-sm text-secondary small fw-semibold mb-3">
+                <i class="bi bi-shield-check text-primary"></i>
+                <span>Standar Servis Teruji &bull; Estimasi di Muka &bull; Garansi 90 Hari</span>
+              </div>
+              <h1 class="display-6 fw-bold text-dark mb-3 mx-auto lh-sm" style="max-width: 820px; letter-spacing: -0.03em;">
+                Servis Laptop & PC Desktop Transparan.<br>
+                <span class="text-primary">Estimasi Terkunci Sebelum Dibongkar.</span>
+              </h1>
+              <p class="text-secondary mb-4 mx-auto small" style="max-width: 660px; font-size: 0.95rem; line-height: 1.6;">
+                Pemeriksaan fisik langsung di meja kerja workshop. Konsumen menyetujui rincian biaya di muka sebelum suku cadang diganti, lengkap dengan dokumentasi foto purnajual dan masa uji kepuasan 24 jam.
+              </p>
+              <div class="d-flex justify-content-center gap-3 mb-4">
+                <button class="btn btn-primary px-4 py-2.5 shadow-sm fw-bold d-inline-flex align-items-center gap-2">
+                  <i class="bi bi-calendar-plus"></i> Reservasi Servis Baru
+                </button>
+                <button class="btn btn-outline-secondary px-4 py-2.5 bg-white d-inline-flex align-items-center gap-2">
+                  <i class="bi bi-search"></i> Lacak Status Tiket
+                </button>
+              </div>
+
+              <!-- Product Shell Mockup: Asus ROG Strix G15 (Real Prod View) -->
+              <div class="card card-bento p-0 border shadow-lg overflow-hidden text-start mx-auto mt-4" style="max-width: 960px; border-radius: 16px;">
+                <div class="bg-dark px-4 py-2.5 d-flex align-items-center justify-content-between text-white">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="rounded-circle bg-danger d-inline-block" style="width: 10px; height: 10px;"></span>
+                    <span class="rounded-circle bg-warning d-inline-block" style="width: 10px; height: 10px;"></span>
+                    <span class="rounded-circle bg-success d-inline-block" style="width: 10px; height: 10px;"></span>
+                    <span class="ms-2 font-monospace text-white-50 small" style="font-size: 11px;">sercomp.id/portal/ticket/SC-2026-9042</span>
+                  </div>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle font-monospace" style="font-size: 11px;">
+                    LIVE TRACKING WORKSHOP
+                  </span>
+                </div>
+
+                <div class="p-4 bg-light">
+                  <div class="bg-white p-3 rounded-3 border mb-3 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="brand-box">SC</div>
+                      <div>
+                        <div class="d-flex align-items-center gap-2">
+                          <strong class="text-dark">Asus ROG Strix G15</strong>
+                          <span class="badge bg-primary-subtle text-primary font-monospace">#SC-2026-9042</span>
+                        </div>
+                        <span class="text-secondary small">Pemilik: <strong>Dzul Khair Aropian</strong> &bull; Masuk: 27 Okt 2026</span>
+                      </div>
+                    </div>
+                    <span class="badge-status badge-status-success">
+                      <i class="bi bi-check-circle"></i> Unit Siap Diserahkan
+                    </span>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-7">
+                      <div class="card p-3 border rounded-3 bg-white h-100">
+                        <span class="text-muted small fw-bold text-uppercase d-block mb-1" style="font-size: 10px;">Hasil Pemeriksaan Meja Kerja:</span>
+                        <p class="small text-dark mb-2">Bearing kipas pendingin GPU macet total berkerak debu tebal, thermal paste mengeras menjadi bubuk. Suhu idle mencapai 85°C.</p>
+                        <div class="p-2 rounded bg-light border text-dark small fw-semibold">
+                          Tindakan: Penggantian modul dual fan cooler baru OEM + repasta Arctic MX-4.
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-5">
+                      <div class="card p-3 border rounded-3 bg-white h-100 d-flex flex-column justify-content-between">
+                        <div>
+                          <div class="d-flex justify-content-between small border-bottom pb-1 mb-1">
+                            <span>Modul Fan Cooler:</span>
+                            <span class="font-monospace fw-bold">Rp 220.000</span>
+                          </div>
+                          <div class="d-flex justify-content-between small border-bottom pb-1 mb-1">
+                            <span>Jasa Stresstest & Repasta:</span>
+                            <span class="font-monospace fw-bold">Rp 275.000</span>
+                          </div>
+                          <div class="d-flex justify-content-between fw-bold text-dark pt-1">
+                            <span>Total Biaya:</span>
+                            <span class="font-monospace text-primary fs-6">Rp 495.000</span>
+                          </div>
+                        </div>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-bold mt-2 text-center py-1">
+                          QRIS DINAMIS LUNAS &bull; GARANSI 90 HARI
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats Bar -->
+              <div class="row g-4 text-center justify-content-center mt-3 pt-3 border-top" style="max-width: 960px; margin: 0 auto;">
+                <div class="col-3">
+                  <div class="fs-4 fw-bold text-primary font-monospace">4.250+</div>
+                  <span class="text-secondary small">Unit Ditangani</span>
+                </div>
+                <div class="col-3">
+                  <div class="fs-4 fw-bold text-dark font-monospace">90 Hari</div>
+                  <span class="text-secondary small">Jaminan Garansi</span>
+                </div>
+                <div class="col-3">
+                  <div class="fs-4 fw-bold text-success font-monospace">98,4%</div>
+                  <span class="text-secondary small">Kepatuhan SLA</span>
+                </div>
+                <div class="col-3">
+                  <div class="fs-4 fw-bold text-dark font-monospace">24 Jam</div>
+                  <span class="text-secondary small">Masa Toleransi Uji</span>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 02: REAL PRODUCTION BOOKING WIZARD
+           ======================================================== -->
+      <div class="artboard-item" data-category="consumer">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary text-white font-monospace">FRAME: 02_Booking_Reservation</span>
+            <span class="text-white-50 small font-monospace">1440 × 960 px &bull; Sesuai booking.blade.php</span>
+          </div>
+          <a href="02_booking_form.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame p-4" style="width: 1440px; background: var(--sc-paper);">
+          <div class="container-fluid" style="max-width: 1200px;">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+              <div>
+                <span class="text-secondary small font-monospace">Beranda &gt; Reservasi Servis</span>
+                <h3 class="fw-bold text-dark mb-0">Formulir Reservasi Servis</h3>
+                <span class="text-secondary small">Daftarkan kendala unit Anda untuk mendapatkan nomor resi pelacakan resmi.</span>
+              </div>
+              <span class="badge-status badge-status-info small"><i class="bi bi-clock-history"></i> Respon Awal &lt; 15 Menit</span>
+            </div>
+
+            <div class="row g-4">
+              <!-- Left Form Card -->
+              <div class="col-8">
+                <div class="card card-bento p-4">
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                    <h5 class="fw-bold text-dark mb-0">Rincian Reservasi Unit</h5>
+                    <span class="badge-status badge-status-info small font-monospace">Langkah 1 dari 2</span>
+                  </div>
+
+                  <!-- 1. Device Radio Selector -->
+                  <div class="mb-4">
+                    <label class="text-secondary small fw-bold text-uppercase d-block mb-2">1. Jenis Perangkat</label>
+                    <div class="row g-3">
+                      <div class="col-6">
+                        <div class="device-card-label active text-center">
+                          <i class="bi bi-laptop text-primary fs-2 d-block mb-1"></i>
+                          <strong class="text-dark small d-block">Laptop / Notebook</strong>
+                          <span class="text-muted" style="font-size: 11px;">Asus, Lenovo, Acer, HP, Dell, MSI</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="device-card-label text-center">
+                          <i class="bi bi-pc-display text-secondary fs-2 d-block mb-1"></i>
+                          <strong class="text-dark small d-block">PC Desktop / AIO / Tower</strong>
+                          <span class="text-muted" style="font-size: 11px;">Custom Gaming/Editing, All-In-One</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. Brand & Model -->
+                  <div class="row g-3 mb-4">
+                    <div class="col-6">
+                      <label class="small text-secondary fw-semibold mb-1">Merk / Brand</label>
+                      <input type="text" class="form-control form-control-sm" value="Asus" readonly>
+                    </div>
+                    <div class="col-6">
+                      <label class="small text-secondary fw-semibold mb-1">Model / Tipe Unit</label>
+                      <input type="text" class="form-control form-control-sm" value="ROG Strix G15 G513" readonly>
+                    </div>
+                  </div>
+
+                  <!-- 3. Issue Chronology -->
+                  <div class="mb-4">
+                    <label class="small text-secondary fw-semibold mb-1">Kronologi Kerusakan / Keluhan</label>
+                    <textarea class="form-control form-control-sm" rows="3" readonly>Laptop mati mendadak saat rendering 3D, tercium bau sangit dari ventilasi exhaust belakang.</textarea>
+                  </div>
+
+                  <!-- 4. Delivery Method -->
+                  <div class="mb-3">
+                    <label class="small text-secondary fw-semibold mb-1">Metode Penyerahan</label>
+                    <div class="d-flex gap-3">
+                      <label class="small text-dark fw-semibold"><input type="radio" checked> Diantar Sendiri ke Workshop</label>
+                      <label class="small text-secondary"><input type="radio"> Ambil oleh Teknisi / Kurir</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Sticky Summary -->
+              <div class="col-4">
+                <div class="card card-bento p-4">
+                  <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Estimasi Biaya Transparan</h6>
+                  <div class="d-flex flex-column gap-2 small text-secondary">
+                    <div class="d-flex justify-content-between">
+                      <span>Pemeriksaan Meja Kerja:</span>
+                      <strong class="text-success">Rp 0 (GRATIS)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span>Pembersihan Thermal Paste:</span>
+                      <span class="font-monospace text-dark">Rp 75.000</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-top pt-2 fw-bold text-dark">
+                      <span>Perkiraan Awal:</span>
+                      <span class="text-primary font-monospace fs-6">Rp 75.000 - Rp 350.000</span>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded-3 bg-light border mt-3 small text-muted">
+                    <i class="bi bi-info-circle text-primary me-1"></i> Biaya final wajib disetujui di portal sebelum teknisi mengganti suku cadang.
+                  </div>
+                  <button class="btn btn-primary w-full mt-3 py-2 fw-bold shadow-sm">Kirim Reservasi Servis &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 03: REAL USER PANEL STEP 1 (IN WORKSHOP TRIAGE)
+           ======================================================== -->
+      <div class="artboard-item" data-category="consumer">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary text-white font-monospace">FRAME: 03_Tracking_Portal_Step1_Waiting</span>
+            <span class="text-white-50 small font-monospace">1440 × 960 px &bull; Sesuai user-panel.blade.php</span>
+          </div>
+          <a href="03_tracking_portal_step1_waiting.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame p-4" style="width: 1440px; background: var(--sc-paper);">
+          <div class="container-fluid" style="max-width: 1200px;">
+            <!-- Header Ticket Box -->
+            <div class="card card-bento p-4 mb-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="text-secondary small fw-bold font-monospace">TIKET:</span>
+                    <span class="fs-4 fw-bold font-monospace text-primary">#SC-2026-9042</span>
+                    <span class="badge-status badge-status-warning fw-bold">Menunggu Pemeriksaan</span>
+                  </div>
+                  <span class="small text-secondary">Perangkat: <strong class="text-dark">Laptop Asus ROG Strix G15</strong> &bull; Pelanggan: <strong class="text-dark">Hendra Wijaya</strong></span>
+                </div>
+                <!-- SLA Alert Box -->
+                <div class="p-3 rounded-3 border d-flex align-items-center gap-3 bg-light" style="min-width: 320px;">
+                  <i class="bi bi-hourglass-split text-warning fs-3"></i>
+                  <div>
+                    <strong class="d-block text-dark small">SLA Diagnosa Meja Kerja</strong>
+                    <div class="font-monospace text-primary fw-bold">01 Jam : 48 Menit Tersisa</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stepper Progress 7 Tahap (Active Node 2) -->
+            <div class="card card-bento p-4 mb-4">
+              <div class="d-flex align-items-center justify-content-between text-center small font-monospace">
+                <div style="width: 100px;">
+                  <div class="step-node step-done mb-1">✓</div>
+                  <strong class="text-dark d-block" style="font-size: 11px;">1. Booking</strong>
+                  <span class="text-muted" style="font-size: 10px;">Selesai</span>
+                </div>
+                <div class="step-line" style="background: #0284c7;"></div>
+                <div style="width: 120px;">
+                  <div class="step-node step-active mb-1">2</div>
+                  <strong class="text-primary d-block" style="font-size: 11px;">2. Di Workshop</strong>
+                  <span class="text-primary fw-bold" style="font-size: 10px;">Pemeriksaan</span>
+                </div>
+                <div class="step-line"></div>
+                <div style="width: 100px;">
+                  <div class="step-node step-idle mb-1">3</div>
+                  <span class="text-secondary d-block" style="font-size: 11px;">3. Persetujuan</span>
+                </div>
+                <div class="step-line"></div>
+                <div style="width: 100px;">
+                  <div class="step-node step-idle mb-1">4</div>
+                  <span class="text-secondary d-block" style="font-size: 11px;">4. Reparasi</span>
+                </div>
+                <div class="step-line"></div>
+                <div style="width: 100px;">
+                  <div class="step-node step-idle mb-1">5</div>
+                  <span class="text-secondary d-block" style="font-size: 11px;">5. Selesai</span>
+                </div>
+                <div class="step-line"></div>
+                <div style="width: 100px;">
+                  <div class="step-node step-idle mb-1">6</div>
+                  <span class="text-secondary d-block" style="font-size: 11px;">6. Diserahkan</span>
+                </div>
+                <div class="step-line"></div>
+                <div style="width: 100px;">
+                  <div class="step-node step-idle mb-1">7</div>
+                  <span class="text-secondary d-block" style="font-size: 11px;">7. Garansi</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Intake Findings Body -->
+            <div class="row g-4">
+              <div class="col-8">
+                <div class="card card-bento p-4">
+                  <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Pemeriksaan Fisik Meja Depan (Triage)</h6>
+                  <p class="small text-secondary mb-3">Unit telah diterima oleh staf meja depan dan diteruskan ke meja kerja teknisi hardware.</p>
+                  <div class="row g-3 small">
+                    <div class="col-6">
+                      <div class="p-2.5 rounded bg-light border">
+                        <span class="text-muted d-block" style="font-size: 10px;">Kelengkapan:</span>
+                        <strong class="text-dark">Unit Laptop + Original Adaptor 230W</strong>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-2.5 rounded bg-light border">
+                        <span class="text-muted d-block" style="font-size: 10px;">Teknisi Pemeriksa:</span>
+                        <strong class="text-primary">Budi Santoso (Meja HW-01)</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="card card-bento p-4">
+                  <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Log Riwayat Tiket</h6>
+                  <div class="d-flex flex-column gap-3 small">
+                    <div>
+                      <strong class="text-dark d-block">Unit Diterima di Workshop</strong>
+                      <span class="text-muted" style="font-size: 10px;">Hari ini &bull; 14:15 WIB</span>
+                    </div>
+                    <div>
+                      <strong class="text-secondary d-block">Reservasi Tiket Online</strong>
+                      <span class="text-muted" style="font-size: 10px;">Hari ini &bull; 11:30 WIB</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 04: REAL USER PANEL STEP 3 (COST-LOCK & QRIS)
+           ======================================================== -->
+      <div class="artboard-item" data-category="consumer">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-amber-500 text-white font-monospace">FRAME: 04_Cost_Lock_Approval_Dynamic_QRIS</span>
+            <span class="text-white-50 small font-monospace">1440 × 960 px &bull; Sesuai user-panel.blade.php</span>
+          </div>
+          <a href="04_tracking_portal_step3_approval.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame p-4" style="width: 1440px; background: var(--sc-paper);">
+          <div class="container-fluid" style="max-width: 1200px;">
+            <div class="card card-bento p-4 mb-3 border-warning">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="badge-status badge-status-warning fw-bold">Tahap 3: Lembar Persetujuan Biaya</span>
+                    <span class="badge-status badge-status-info fw-bold"><i class="bi bi-lock-fill"></i> Cost-Lock Aktif</span>
+                  </div>
+                  <h4 class="fw-bold text-dark mb-0">Rincian Estimasi Biaya Resmi Terkunci</h4>
+                </div>
+                <div class="text-end">
+                  <span class="text-muted small d-block">Total Terkunci:</span>
+                  <span class="fs-4 fw-bold font-monospace text-primary">Rp 470.000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-7">
+                <div class="card card-bento p-4">
+                  <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Tindakan & Suku Cadang yang Dibutuhkan</h6>
+                  <p class="small text-secondary mb-3">
+                    Korsleting jalur VCore 19V pada kapasitor SMD dekat MOSFET power stage. Modul fan exhaust kiri macet total.
+                  </p>
+
+                  <table class="table table-sm small mb-3">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Item Pekerjaan</th>
+                        <th class="text-end">Biaya</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Jasa Servis & Re-soldering Kapasitor SMD</td>
+                        <td class="text-end font-monospace">Rp 250.000</td>
+                      </tr>
+                      <tr>
+                        <td>Modul Fan Cooler Original Asus G15</td>
+                        <td class="text-end font-monospace">Rp 220.000</td>
+                      </tr>
+                      <tr class="table-light fw-bold">
+                        <td>Total Biaya Resmi:</td>
+                        <td class="text-end font-monospace text-primary fs-6">Rp 470.000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-success fw-bold flex-grow-1 shadow-sm d-inline-flex align-items-center justify-content-center gap-2">
+                      <i class="bi bi-check-circle"></i> Setujui & Bayar QRIS
+                    </button>
+                    <button class="btn btn-outline-secondary fw-semibold">Nego Budget</button>
+                    <button class="btn btn-outline-danger">Batalkan</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Dynamic QRIS Simulation -->
+              <div class="col-5">
+                <div class="card card-bento p-4 bg-dark text-white text-center">
+                  <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-3">
+                    <span class="badge bg-success font-monospace" style="font-size: 10px;">QRIS DINAMIS</span>
+                    <span class="text-warning small font-monospace"><i class="bi bi-clock me-1"></i>14:45</span>
+                  </div>
+                  <div class="bg-white p-3 rounded-3 d-inline-block mx-auto mb-3 shadow">
+                    <i class="bi bi-qr-code text-dark" style="font-size: 110px;"></i>
+                  </div>
+                  <span class="text-white-50 small d-block">Nominal Terkunci Otomatis:</span>
+                  <div class="fs-4 fw-bold font-monospace text-success">Rp 470.000</div>
+                  <span class="text-white-50" style="font-size: 11px;">BCA, Mandiri, BRI, BNI, GoPay, OVO, DANA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 05: REAL USER PANEL STEP 6 (HANDOVER, SLA & WARRANTY)
+           ======================================================== -->
+      <div class="artboard-item" data-category="consumer">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-success text-white font-monospace">FRAME: 05_Handover_SLA_Dual_Evidence_Warranty</span>
+            <span class="text-white-50 small font-monospace">1440 × 960 px &bull; Sesuai user-panel.blade.php</span>
+          </div>
+          <a href="05_tracking_portal_step6_handover_sla.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame p-4" style="width: 1440px; background: var(--sc-paper);">
+          <div class="container-fluid" style="max-width: 1200px;">
+            <div class="card card-bento p-4 mb-4 border-success" style="background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="badge-status badge-status-success mb-1">UNIT TELAH DISERAHKAN & SELESAI</span>
+                  <h4 class="fw-bold text-dark mb-0">Garansi Bebas Masalah Aktif 90 Hari</h4>
+                  <span class="text-secondary small">Tiket: #SC-2026-8812 &bull; Lenovo IdeaPad Slim 3 &bull; Teknisi: Agus Prasetyo</span>
+                </div>
+                <div class="p-3 rounded-3 border bg-white text-end">
+                  <span class="text-muted small d-block font-monospace">SLA Bebas Keluhan (24 Jam):</span>
+                  <div class="fs-5 fw-bold font-monospace text-success">23 Jam : 42 Menit Tersisa</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <!-- Dual Evidence Photos -->
+              <div class="col-7">
+                <div class="card card-bento p-4">
+                  <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Transparansi Dual-Evidence Suku Cadang</h6>
+                  <div class="row g-3 text-center">
+                    <div class="col-6">
+                      <div class="p-3 rounded bg-light border">
+                        <span class="badge bg-danger-subtle text-danger mb-2 font-monospace" style="font-size: 10px;">1. Panel Retak Lama</span>
+                        <div class="py-4 bg-white rounded border text-muted">
+                          <i class="bi bi-display text-danger fs-1 d-block mb-1"></i>
+                          <span class="small">Layar bergaris retak internal</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-3 rounded bg-light border">
+                        <span class="badge bg-success-subtle text-success mb-2 font-monospace" style="font-size: 10px;">2. Panel Baru Terpasang</span>
+                        <div class="py-4 bg-white rounded border text-muted">
+                          <i class="bi bi-check-circle-fill text-success fs-1 d-block mb-1"></i>
+                          <span class="small">Running test 60Hz normal</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Digital e-Warranty Card -->
+              <div class="col-5">
+                <div class="card card-bento p-4 text-white" style="background: #0d233a;">
+                  <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-3">
+                    <strong class="text-white">E-WARRANTY PASSPORT</strong>
+                    <span class="badge bg-success font-monospace" style="font-size: 10px;">VALID 90 HARI</span>
+                  </div>
+                  <div class="d-flex flex-column gap-2 small text-white-50 mb-3">
+                    <div class="d-flex justify-content-between">
+                      <span>Kode Garansi:</span>
+                      <strong class="text-info font-monospace">WAR-2026-8812</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span>Masa Berlaku:</span>
+                      <strong class="text-white">Hingga 19 Feb 2027</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span>Cakupan:</span>
+                      <strong class="text-white">Panel LCD & Jasa Pemasangan</strong>
+                    </div>
+                  </div>
+                  <a href="11_invoice_receipt_a4.html" target="_blank" class="btn btn-outline-info w-full btn-sm fw-bold">
+                    <i class="bi bi-file-earmark-pdf me-1"></i> Lihat Faktur Invoice Resmi A4
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bento Card: Itemized Spareparts & Payment History -->
+            <div class="row g-4 mt-1">
+              <!-- Itemized Spareparts -->
+              <div class="col-7">
+                <div class="card card-bento p-4">
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                    <h6 class="fw-bold text-dark mb-0"><i class="bi bi-cpu text-primary me-1"></i> Suku Cadang yang Dipakai & Harganya</h6>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 10px;">Garansi 90 Hari</span>
+                  </div>
+                  <table class="table table-bordered table-sm small mb-0 align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Suku Cadang</th>
+                        <th>SKU</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-end">Harga Satuan</th>
+                        <th class="text-end">Subtotal</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="fw-bold text-dark">Panel Layar LCD 15.6 IPS FHD 144Hz Slim</div>
+                          <div class="text-success" style="font-size: 10px;"><i class="bi bi-shield-check me-1"></i>Garansi Resmi 90 Hari (1-to-1 Replace)</div>
+                        </td>
+                        <td><span class="badge bg-light text-secondary border font-monospace" style="font-size: 10px;">LCD-156-FHD</span></td>
+                        <td class="text-center fw-semibold">1</td>
+                        <td class="text-end font-monospace">Rp 850.000</td>
+                        <td class="text-end font-monospace fw-bold text-dark">Rp 850.000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Payment / Transaction History -->
+              <div class="col-5">
+                <div class="card card-bento p-4">
+                  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                    <h6 class="fw-bold text-dark mb-0"><i class="bi bi-receipt-cutoff text-success me-1"></i> Riwayat Transaksi & Pembayaran</h6>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle font-monospace" style="font-size: 10px;">SETTLED</span>
+                  </div>
+                  <div class="small text-secondary lh-base">
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                      <span>Waktu Transaksi:</span>
+                      <strong class="text-dark">27 Okt 2026, 14:22 WIB</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                      <span>Nomor RRN / Ref:</span>
+                      <span class="font-monospace text-dark fw-bold">PAY-SC-2026-8812</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                      <span>Metode Pembayaran:</span>
+                      <span class="text-dark"><i class="bi bi-qr-code text-primary me-1"></i>QRIS Dinamis (Pelunasan 100%)</span>
+                    </div>
+                    <div class="d-flex justify-content-between pt-1">
+                      <span>Total Pembayaran:</span>
+                      <strong class="font-monospace text-success fs-6">Rp 1.050.000</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 07: REAL ADMIN DASHBOARD (PRODUCTION KPI)
+           ======================================================== -->
+      <div class="artboard-item" data-category="workshop">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-purple-600 text-white font-monospace">FRAME: 07_Admin_Dashboard_KPI</span>
+            <span class="text-white-50 small font-monospace">1440 × 960 px &bull; Sesuai admin/dashboard.blade.php</span>
+          </div>
+          <a href="07_technician_dashboard_kpi.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame p-0" style="width: 1440px; background: #f8fafc;">
+          <div class="d-flex" style="min-height: 720px;">
+            <!-- Real Production Sidebar -->
+            <div style="width: 260px; background: #ffffff; border-right: 1px solid #e2e8f0; padding: 1.5rem 1rem;">
+              <div class="d-flex align-items-center gap-2 mb-4 px-2">
+                <div class="brand-box">SC</div>
+                <div>
+                  <strong class="text-dark d-block">SerComp</strong>
+                  <span class="text-muted" style="font-size: 10px;">Admin Workshop</span>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column gap-1 small">
+                <div class="p-2 rounded-3 bg-primary-subtle text-primary fw-bold d-flex align-items-center gap-2">
+                  <i class="bi bi-speedometer2"></i> Dashboard
+                </div>
+                <div class="p-2 rounded-3 text-secondary d-flex align-items-center gap-2">
+                  <i class="bi bi-list-check"></i> Daftar Servis
+                </div>
+                <div class="p-2 rounded-3 text-secondary d-flex align-items-center gap-2">
+                  <i class="bi bi-tools"></i> Meja Kerja
+                </div>
+                <div class="p-2 rounded-3 text-secondary d-flex align-items-center gap-2">
+                  <i class="bi bi-box-seam"></i> Inventori Part
+                </div>
+                <div class="p-2 rounded-3 text-secondary d-flex align-items-center gap-2">
+                  <i class="bi bi-cash-coin"></i> Kasir POS
+                </div>
+                <div class="p-2 rounded-3 text-secondary d-flex align-items-center gap-2">
+                  <i class="bi bi-people"></i> CRM & BI Export
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="flex-grow-1 p-4">
+              <!-- KPI Cards -->
+              <div class="row g-3 mb-4">
+                <div class="col-3">
+                  <div class="card p-3 border rounded-3 bg-white">
+                    <span class="text-muted small fw-bold font-monospace d-block">TOTAL ORDER</span>
+                    <div class="fs-4 fw-bold text-dark font-monospace">24 Unit</div>
+                    <span class="text-success small" style="font-size: 11px;">+18% vs bulan lalu</span>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="card p-3 border rounded-3 bg-white">
+                    <span class="text-muted small fw-bold font-monospace d-block">MENUNGGU APPROVAL</span>
+                    <div class="fs-4 fw-bold text-warning font-monospace">6 Unit</div>
+                    <span class="text-muted small" style="font-size: 11px;">Perlu follow-up WA</span>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="card p-3 border rounded-3 bg-white">
+                    <span class="text-muted small fw-bold font-monospace d-block">TOTAL OMZET PAID</span>
+                    <div class="fs-4 fw-bold text-primary font-monospace">Rp 48.75M</div>
+                    <span class="text-success small" style="font-size: 11px;">Target Rp 55M</span>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="card p-3 border rounded-3 bg-white">
+                    <span class="text-muted small fw-bold font-monospace d-block">KEPATUHAN SLA</span>
+                    <div class="fs-4 fw-bold text-success font-monospace">98.2%</div>
+                    <span class="text-muted small" style="font-size: 11px;">Avg 18.5 jam</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Urgent Queue Table -->
+              <div class="card p-3 border rounded-3 bg-white">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                  <strong class="text-dark small">Tiket Aktif Meja Kerja (Urgent SLA)</strong>
+                  <span class="text-primary small font-monospace">Lihat Semua 24 Order &rarr;</span>
+                </div>
+                <table class="table table-sm small">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Tiket</th>
+                      <th>Pelanggan</th>
+                      <th>Perangkat</th>
+                      <th>Status</th>
+                      <th>Teknisi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="font-monospace text-primary fw-bold">#SC-2026-9042</td>
+                      <td>Hendra Wijaya</td>
+                      <td>Asus ROG Strix G15</td>
+                      <td><span class="badge bg-primary-subtle text-primary">Di Workshop</span></td>
+                      <td>Budi Santoso</td>
+                    </tr>
+                    <tr>
+                      <td class="font-monospace text-primary fw-bold">#SC-2026-8812</td>
+                      <td>Rina Kartika</td>
+                      <td>Lenovo IdeaPad Slim 3</td>
+                      <td><span class="badge bg-success-subtle text-success">Closed (Warranty)</span></td>
+                      <td>Agus Prasetyo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================
+           FRAME 11: REAL A4 INVOICE RECEIPT
+           ======================================================== -->
+      <div class="artboard-item" data-category="workshop">
+        <div class="d-flex justify-content-between align-items-center mb-2" style="width: 1440px;">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-success text-white font-monospace">FRAME: 11_Faktur_Invoice_A4_Official</span>
+            <span class="text-white-50 small font-monospace">794 × 1123 px &bull; Sesuai invoice.blade.php</span>
+          </div>
+          <a href="11_invoice_receipt_a4.html" target="_blank" class="btn btn-sm btn-outline-info py-0 px-2 font-monospace" style="font-size: 11px;">
+            Buka File Mandiri <i class="bi bi-box-arrow-up-right"></i>
+          </a>
+        </div>
+
+        <div class="figma-artboard-frame p-5 d-flex justify-content-center" style="width: 1440px; background: #090d16;">
+          <div class="bg-white p-5 rounded border shadow-lg" style="width: 794px; min-height: 980px; color: #0f172a;">
+            <!-- Header Invoice -->
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-4 mb-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="brand-box">SC</div>
+                <div>
+                  <h4 class="fw-bold mb-0">SERCOMP INDONESIA</h4>
+                  <span class="text-muted small">Pusat Layanan Servis Laptop & PC Desktop Terstandarisasi</span>
+                </div>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success-subtle text-success border border-success-subtle font-monospace fw-bold mb-1">FAKTUR LUNAS</span>
+                <div class="fw-bold font-monospace text-primary">INV-2026-9042</div>
+                <span class="text-muted small" style="font-size: 11px;">19 November 2026</span>
+              </div>
+            </div>
+
+            <!-- Bill To & Ticket -->
+            <div class="row g-3 small mb-4 p-3 rounded bg-light border">
+              <div class="col-6">
+                <span class="text-muted d-block" style="font-size: 10px;">PELANGGAN:</span>
+                <strong class="text-dark d-block">Hendra Wijaya</strong>
+                <span class="text-secondary">Telp: 0812-3456-7890</span>
+              </div>
+              <div class="col-6 text-end">
+                <span class="text-muted d-block" style="font-size: 10px;">UNIT PERANGKAT:</span>
+                <strong class="text-dark d-block">Asus ROG Strix G15 (G513)</strong>
+                <span class="font-monospace text-primary">Tiket: #SC-2026-9042</span>
+              </div>
+            </div>
+
+            <!-- Table Items -->
+            <table class="table table-sm small mb-4">
+              <thead class="table-light">
+                <tr>
+                  <th>Deskripsi Komponen / Layanan</th>
+                  <th class="text-center">Qty</th>
+                  <th class="text-end">Harga Satuan</th>
+                  <th class="text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Jasa Servis & Re-soldering Kapasitor SMD</td>
+                  <td class="text-center font-monospace">1</td>
+                  <td class="text-end font-monospace">Rp 250.000</td>
+                  <td class="text-end font-monospace fw-bold">Rp 250.000</td>
+                </tr>
+                <tr>
+                  <td>Modul Fan Cooler Original Asus G15</td>
+                  <td class="text-center font-monospace">1</td>
+                  <td class="text-end font-monospace">Rp 220.000</td>
+                  <td class="text-end font-monospace fw-bold">Rp 220.000</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Total -->
+            <div class="d-flex justify-content-end mb-4">
+              <div style="width: 260px;" class="small">
+                <div class="d-flex justify-content-between mb-1">
+                  <span>Subtotal:</span>
+                  <span class="font-monospace">Rp 470.000</span>
+                </div>
+                <div class="d-flex justify-content-between mb-1">
+                  <span>PPN 11% (Termasuk):</span>
+                  <span class="font-monospace">Rp 46.576</span>
+                </div>
+                <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-6 text-dark">
+                  <span>Total Pelunasan:</span>
+                  <span class="text-primary font-monospace">Rp 470.000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paid Stamp -->
+            <div class="d-flex justify-content-between align-items-center border-top pt-4">
+              <div class="p-2.5 border-2 border-success rounded text-success fw-bold text-center uppercase font-monospace" style="border-style: dashed; transform: rotate(-4deg);">
+                LUNAS / PAID &bull; QRIS DINAMIS
+              </div>
+              <div class="text-end small text-muted font-monospace">
+                Validasi Digital: e-Invoice SerComp 2026
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let currentZoom = 0.8;
+    const stage = document.getElementById('artboard-stage');
+    const zoomText = document.getElementById('zoom-text');
+
+    function updateZoomDisplay() {
+      stage.style.transform = `scale(${currentZoom})`;
+      zoomText.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function zoomDelta(delta) {
+      currentZoom = Math.min(Math.max(currentZoom + delta, 0.3), 1.5);
+      updateZoomDisplay();
+    }
+
+    function zoomSet(val) {
+      currentZoom = val;
+      updateZoomDisplay();
+    }
+
+    function filterArtboard(category) {
+      const allItems = document.querySelectorAll('.artboard-item');
+      const tabs = ['all', 'tokens', 'consumer', 'workshop', 'mobile'];
+      
+      tabs.forEach(tab => {
+        const btn = document.getElementById('btn-f-' + tab);
+        if (btn) {
+          if (tab === category) {
+            btn.className = "btn btn-primary fw-bold";
+          } else {
+            btn.className = "btn btn-dark text-white-50";
+          }
+        }
+      });
+
+      allItems.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+
+</body>
+</html>
