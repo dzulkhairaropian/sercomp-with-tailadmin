@@ -1,4 +1,4 @@
-@extends('layouts.main')
+﻿@extends('layouts.main')
 
 @section('title', 'SerComp - Servis Laptop & PC Desktop Transparan & Bergaransi')
 
@@ -86,7 +86,7 @@
         </div>
 
         <!-- Inside Application Mockup View -->
-        <div class="bg-slate-50 p-4 sm:p-6">
+        <div x-data="{ previewTab: 'diagnosa' }" class="bg-slate-50 p-4 sm:p-6">
 
           <!-- App Bar Inside -->
           <div class="mb-4 flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-theme-xs md:flex-row md:items-center">
@@ -104,7 +104,21 @@
                 </p>
               </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold">
+                <button
+                  type="button"
+                  @click="previewTab = 'diagnosa'"
+                  :class="previewTab === 'diagnosa' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+                  class="rounded-md px-2.5 py-1 transition"
+                >Diagnosa &amp; Biaya</button>
+                <button
+                  type="button"
+                  @click="previewTab = 'timeline'"
+                  :class="previewTab === 'timeline' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+                  class="rounded-md px-2.5 py-1 transition"
+                >Timeline Progres</button>
+              </div>
               <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
@@ -121,7 +135,7 @@
           </div>
 
           <!-- Bento Content Breakdown Inside Product Frame -->
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div x-show="previewTab === 'diagnosa'" class="grid grid-cols-1 gap-4 lg:grid-cols-12">
 
             <!-- Left: Diagnosa & Tindakan -->
             <div class="lg:col-span-7">
@@ -226,6 +240,32 @@
             </div>
 
           </div>
+
+          <!-- Tab 2: Timeline Progres Workshop -->
+          <div x-show="previewTab === 'timeline'" x-cloak class="rounded-xl border border-slate-200 bg-white p-4 shadow-theme-xs sm:p-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <span class="font-mono text-[10px] font-bold text-slate-400">27 OKT 09:40</span>
+                <strong class="mt-1 block text-xs font-bold text-slate-900">1. Unit Diterima</strong>
+                <p class="mt-1 text-[11px] text-slate-600">Check-in fisik &amp; segel partisi SSD terverifikasi.</p>
+              </div>
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <span class="font-mono text-[10px] font-bold text-slate-400">27 OKT 11:15</span>
+                <strong class="mt-1 block text-xs font-bold text-slate-900">2. Diagnosa Meja Kerja</strong>
+                <p class="mt-1 text-[11px] text-slate-600">Estimasi Rp 495.000 dikirim ke portal pelanggan.</p>
+              </div>
+              <div class="rounded-lg border border-brand-200 bg-brand-50/50 p-3">
+                <span class="font-mono text-[10px] font-bold text-brand-600">27 OKT 11:32</span>
+                <strong class="mt-1 block text-xs font-bold text-slate-900">3. Disetujui &amp; Lunas QRIS</strong>
+                <p class="mt-1 text-[11px] text-slate-600">Pelanggan menyetujui estimasi; pengerjaan dimulai.</p>
+              </div>
+              <div class="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3">
+                <span class="font-mono text-[10px] font-bold text-emerald-700">27 OKT 16:05</span>
+                <strong class="mt-1 block text-xs font-bold text-slate-900">4. Running Test Lulus</strong>
+                <p class="mt-1 text-[11px] text-slate-600">Suhu stabil 68&deg;C, foto purnajual &amp; part lama siap.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -291,6 +331,14 @@
               <span>Lacak Unit</span>
             </button>
           </form>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span>Contoh tiket demo:</span>
+            <button
+              type="button"
+              onclick="const el = document.getElementById('ticketInput'); el.value = 'SC-2026-9042'; el.focus();"
+              class="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-brand-600 transition hover:border-brand-300 hover:bg-brand-50"
+            >SC-2026-9042</button>
+          </div>
         </div>
       </div>
     </div>
@@ -372,7 +420,7 @@
           </div>
           <h3 class="text-lg font-bold text-slate-900">Estimasi Terkunci Pasca-Bongkar Meja Kerja</h3>
           <p class="mt-2 mb-6 text-sm leading-relaxed text-slate-600">
-            Biaya servis tidak ditebak di awal. Teknisi memeriksa tegangan &amp; kerusakan fisik di meja kerja workshop, menerbitkan lembar persetujuan resmi. Tidak ada biaya siluman—unit hanya dikerjakan setelah Anda menyetujui rinciannya.
+            Biaya servis tidak ditebak di awal. Teknisi memeriksa tegangan &amp; kerusakan fisik di meja kerja workshop, menerbitkan lembar persetujuan resmi. Tidak ada biaya silumanâ€”unit hanya dikerjakan setelah Anda menyetujui rinciannya.
           </p>
         </div>
         <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs">
@@ -451,24 +499,70 @@
         </div>
       </div>
 
+      <!-- Bento 5 (Full-Width Anchor) -->
+      <div class="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs sm:p-8 lg:col-span-2 lg:flex-row lg:items-center">
+        <div class="flex items-start gap-5">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Pelacakan Real-Time &amp; Pembayaran QRIS Fleksibel</h3>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+              Pantau seluruh 7 siklus pengerjaan secara langsung lewat nomor tiket digital, ajukan negosiasi estimasi jika perlu penyesuaian, dan selesaikan pembayaran via QRIS dinamis (DP 50% atau lunas) tanpa antre di kasir.
+            </p>
+          </div>
+        </div>
+        <div class="flex shrink-0 items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs lg:min-w-[320px]">
+          <span class="inline-flex items-center gap-1.5 text-slate-500">
+            <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Transparansi Penuh:
+          </span>
+          <strong class="text-slate-900">Faktur A4 &amp; mutasi tercatat otomatis</strong>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- 6. KATALOG TARIF LAYANAN -->
-<section id="layanan" class="scroll-mt-20 border-b border-slate-200 bg-slate-50 py-14 lg:py-16">
+<section id="layanan" x-data="{ filter: 'all' }" class="scroll-mt-20 border-b border-slate-200 bg-slate-50 py-14 lg:py-16">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto mb-10 max-w-2xl text-center">
+    <div class="mx-auto mb-8 max-w-2xl text-center">
       <span class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">Katalog Tarif Servis</span>
       <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Standar Biaya Jasa Perbaikan</h2>
       <p class="mt-2 text-sm text-slate-500">
         Biaya jasa transparan dengan garansi 90 hari untuk laptop dan PC desktop arsitektur Windows &amp; Linux.
       </p>
+
+      <!-- Filter Kategori Layanan -->
+      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 shadow-theme-xs">
+        <button
+          type="button"
+          @click="filter = 'all'"
+          :class="filter === 'all' ? 'bg-brand-500 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'"
+          class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition"
+        >Semua Layanan (6)</button>
+        <button
+          type="button"
+          @click="filter = 'laptop'"
+          :class="filter === 'laptop' ? 'bg-brand-500 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'"
+          class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition"
+        >Perbaikan Laptop</button>
+        <button
+          type="button"
+          @click="filter = 'pc'"
+          :class="filter === 'pc' ? 'bg-brand-500 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'"
+          class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition"
+        >PC Desktop &amp; OS</button>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
       <!-- Layanan 1 -->
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs">
+      <div x-show="filter === 'all' || filter === 'laptop'" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
         <div>
           <div class="mb-4 flex items-start justify-between">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
@@ -484,13 +578,19 @@
           </p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <span class="text-xs text-slate-500">Tarif Jasa:</span>
-          <strong class="font-mono text-base font-extrabold text-brand-600">Rp 125.000</strong>
+          <div>
+            <span class="block text-[11px] text-slate-500">Tarif Jasa</span>
+            <strong class="font-mono text-base font-extrabold text-brand-600">Rp 125.000</strong>
+          </div>
+          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+            <span>Pilih</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
       <!-- Layanan 2 -->
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs">
+      <div x-show="filter === 'all' || filter === 'laptop'" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
         <div>
           <div class="mb-4 flex items-start justify-between">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
@@ -506,13 +606,19 @@
           </p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <span class="text-xs text-slate-500">Jasa Pasang:</span>
-          <strong class="font-mono text-base font-extrabold text-brand-600">Rp 100.000 <span class="text-xs font-normal text-slate-400">+ Part</span></strong>
+          <div>
+            <span class="block text-[11px] text-slate-500">Jasa Pasang</span>
+            <strong class="font-mono text-base font-extrabold text-brand-600">Rp 100.000 <span class="text-xs font-normal text-slate-400">+ Part</span></strong>
+          </div>
+          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+            <span>Pilih</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
       <!-- Layanan 3 -->
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs">
+      <div x-show="filter === 'all' || filter === 'pc' || filter === 'laptop'" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
         <div>
           <div class="mb-4 flex items-start justify-between">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
@@ -528,13 +634,19 @@
           </p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <span class="text-xs text-slate-500">Jasa Kloning:</span>
-          <strong class="font-mono text-base font-extrabold text-brand-600">Rp 75.000 <span class="text-xs font-normal text-slate-400">+ Part</span></strong>
+          <div>
+            <span class="block text-[11px] text-slate-500">Jasa Kloning</span>
+            <strong class="font-mono text-base font-extrabold text-brand-600">Rp 75.000 <span class="text-xs font-normal text-slate-400">+ Part</span></strong>
+          </div>
+          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+            <span>Pilih</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
       <!-- Layanan 4 -->
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs">
+      <div x-show="filter === 'all' || filter === 'laptop'" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
         <div>
           <div class="mb-4 flex items-start justify-between">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
@@ -550,13 +662,19 @@
           </p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <span class="text-xs text-slate-500">Mulai dari:</span>
-          <strong class="font-mono text-base font-extrabold text-brand-600">Rp 250.000</strong>
+          <div>
+            <span class="block text-[11px] text-slate-500">Mulai dari</span>
+            <strong class="font-mono text-base font-extrabold text-brand-600">Rp 250.000</strong>
+          </div>
+          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+            <span>Pilih</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
       <!-- Layanan 5 -->
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs">
+      <div x-show="filter === 'all' || filter === 'pc'" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
         <div>
           <div class="mb-4 flex items-start justify-between">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
@@ -572,13 +690,19 @@
           </p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <span class="text-xs text-slate-500">Tarif Rakit:</span>
-          <strong class="font-mono text-base font-extrabold text-brand-600">Rp 150.000</strong>
+          <div>
+            <span class="block text-[11px] text-slate-500">Tarif Rakit</span>
+            <strong class="font-mono text-base font-extrabold text-brand-600">Rp 150.000</strong>
+          </div>
+          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+            <span>Pilih</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
       <!-- Layanan 6 -->
-      <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs">
+      <div x-show="filter === 'all' || filter === 'pc'" class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
         <div>
           <div class="mb-4 flex items-start justify-between">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
@@ -594,8 +718,14 @@
           </p>
         </div>
         <div class="flex items-center justify-between border-t border-slate-100 pt-3.5">
-          <span class="text-xs text-slate-500">Tarif Layanan:</span>
-          <strong class="font-mono text-base font-extrabold text-brand-600">Rp 75.000</strong>
+          <div>
+            <span class="block text-[11px] text-slate-500">Tarif Layanan</span>
+            <strong class="font-mono text-base font-extrabold text-brand-600">Rp 75.000</strong>
+          </div>
+          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+            <span>Pilih</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -613,33 +743,34 @@
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs">
-        <div class="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 font-mono text-sm font-extrabold text-white shadow-theme-xs">1</div>
+    <div class="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="pointer-events-none absolute top-11 right-16 left-16 hidden h-px bg-slate-200 lg:block" aria-hidden="true"></div>
+      <div class="relative rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
+        <div class="relative z-10 mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 font-mono text-sm font-extrabold text-white ring-4 ring-white shadow-theme-xs">1</div>
         <h3 class="text-sm font-bold text-slate-900">Reservasi Tiket</h3>
         <p class="mt-2 text-xs leading-relaxed text-slate-600">
           Isi formulir kerusakan perangkat, unggah foto fisik, dan dapatkan nomor resi unik seperti <span class="font-mono font-semibold text-brand-600">SC-2026-XXXX</span>.
         </p>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs">
-        <div class="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 font-mono text-sm font-extrabold text-slate-700">2</div>
+      <div class="relative rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
+        <div class="relative z-10 mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 font-mono text-sm font-extrabold text-slate-700 ring-4 ring-white">2</div>
         <h3 class="text-sm font-bold text-slate-900">Diagnosa &amp; Persetujuan</h3>
         <p class="mt-2 text-xs leading-relaxed text-slate-600">
           Teknisi memeriksa unit di workshop dan menerbitkan estimasi biaya. Unit baru dibongkar setelah Anda memberikan persetujuan resmi.
         </p>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs">
-        <div class="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 font-mono text-sm font-extrabold text-slate-700">3</div>
+      <div class="relative rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
+        <div class="relative z-10 mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 font-mono text-sm font-extrabold text-slate-700 ring-4 ring-white">3</div>
         <h3 class="text-sm font-bold text-slate-900">Bayar QRIS Dinamis</h3>
         <p class="mt-2 text-xs leading-relaxed text-slate-600">
           Pembayaran biaya reparasi via scan QRIS otomatis. Pengerjaan teknisi langsung berjalan seketika pembayaran terkonfirmasi.
         </p>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs">
-        <div class="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 font-mono text-sm font-extrabold text-slate-700">4</div>
+      <div class="relative rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-theme-xs transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-theme-md">
+        <div class="relative z-10 mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 font-mono text-sm font-extrabold text-slate-700 ring-4 ring-white">4</div>
         <h3 class="text-sm font-bold text-slate-900">Serah Terima &amp; Garansi</h3>
         <p class="mt-2 text-xs leading-relaxed text-slate-600">
           Unit diserahkan dengan bukti foto purnajual ganda. Masa uji 24 jam berjalan untuk mengaktifkan sertifikat digital garansi 90 hari.

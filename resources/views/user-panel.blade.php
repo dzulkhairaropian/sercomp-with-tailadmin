@@ -42,6 +42,32 @@
 
   <!-- MAIN -->
   <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+    <!-- Mobile Search & Quick Jump Pills -->
+    <div class="mb-4 space-y-3">
+      <form action="{{ url('/user-panel') }}" method="GET" class="flex items-center gap-2 sm:hidden">
+        <label for="mobileTicketSearch" class="sr-only">Cari nomor resi tiket</label>
+        <input
+          id="mobileTicketSearch"
+          type="text"
+          name="ticket"
+          value="{{ request('ticket', $ticket?->ticket_no) }}"
+          placeholder="Cari nomor resi tiket (cth: SC-2026-9042)"
+          required
+          class="h-10 w-full rounded-xl border border-slate-200 bg-white px-3.5 font-mono text-xs text-slate-800 shadow-theme-xs focus:border-brand-500 focus:outline-hidden"
+        />
+        <button type="submit" class="h-10 shrink-0 rounded-xl bg-brand-500 px-4 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-600">
+          Lacak
+        </button>
+      </form>
+
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+        <a href="#tahapanSection" class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600">Tahapan Servis</a>
+        <a href="#approvalSection" class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600">Diagnosa &amp; Biaya</a>
+        <a href="#paymentHistoryCard" class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600">Riwayat Pembayaran</a>
+        <a href="#warrantyCard" class="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-semibold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-600">e-Warranty 90 Hari</a>
+      </div>
+    </div>
+
     @if(session('success'))
       <div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">{{ session('success') }}</div>
     @endif
@@ -87,7 +113,7 @@
     </div>
 
     <!-- 2. STEPPER PROGRESS 7 TAHAP -->
-    <div class="mb-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-theme-xs">
+    <div id="tahapanSection" class="scroll-mt-20 mb-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-theme-xs">
       <div class="mb-4 flex items-center justify-between">
         <h6 class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Pelacakan Tahapan Servis Real-Time</h6>
         <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[10px] font-bold text-slate-500">7 SIKLUS WORKSHOP</span>
@@ -330,18 +356,24 @@
 
     <!-- 4. DUAL EVIDENCE -->
     <div id="evidenceSection" class="mb-5 hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-theme-xs">
-      <div class="border-b border-slate-100 px-6 py-4">
-        <h5 class="text-base font-bold text-slate-900">Bukti Foto Dokumentasi Purnajual</h5>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-6 py-4">
+        <div>
+          <h5 class="text-base font-bold text-slate-900">Bukti Foto Dokumentasi Purnajual</h5>
+          <p class="text-xs text-slate-500">Klik foto untuk memperbesar detail pemeriksaan unit</p>
+        </div>
+        <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">Dual Evidence</span>
       </div>
       <div class="grid grid-cols-1 gap-4 p-6 md:grid-cols-2">
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-          <span class="mb-2 block text-[11px] font-bold text-slate-500 uppercase">1. Running Test Unit Menyala Normal</span>
-          <img id="imgLaptopFixed" src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80" class="mx-auto max-h-52 rounded-lg border border-slate-200" alt="Running Test">
-        </div>
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-          <span class="mb-2 block text-[11px] font-bold text-slate-500 uppercase">2. Suku Cadang Lama Yang Diganti</span>
-          <img id="imgPartOld" src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&auto=format&fit=crop&q=80" class="mx-auto max-h-52 rounded-lg border border-slate-200" alt="Part Lama">
-        </div>
+        <button type="button" onclick="openEvidenceLightbox('imgLaptopFixed', '1. Running Test Unit Menyala Normal')" class="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-center transition hover:border-brand-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-brand-500">
+          <span class="mb-2 block text-[11px] font-bold text-slate-500 uppercase group-hover:text-brand-600">1. Running Test Unit Menyala Normal</span>
+          <img id="imgLaptopFixed" src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80" class="mx-auto max-h-52 rounded-lg border border-slate-200 object-cover" alt="Running Test">
+          <span class="mt-2 inline-block text-[11px] font-semibold text-brand-600">Perbesar foto</span>
+        </button>
+        <button type="button" onclick="openEvidenceLightbox('imgPartOld', '2. Suku Cadang Lama Yang Diganti')" class="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-center transition hover:border-brand-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-brand-500">
+          <span class="mb-2 block text-[11px] font-bold text-slate-500 uppercase group-hover:text-brand-600">2. Suku Cadang Lama Yang Diganti</span>
+          <img id="imgPartOld" src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=600&auto=format&fit=crop&q=80" class="mx-auto max-h-52 rounded-lg border border-slate-200 object-cover" alt="Part Lama">
+          <span class="mt-2 inline-block text-[11px] font-semibold text-brand-600">Perbesar foto</span>
+        </button>
       </div>
     </div>
 
@@ -838,15 +870,79 @@
     }
 
     function copyCurrentTicket() {
-      const text = document.getElementById('displayTicketNo').innerText.trim();
-      navigator.clipboard?.writeText(text).then(() => {
-        document.getElementById('textCopyUserPanel').innerText = "Tersalin!";
-        setTimeout(() => document.getElementById('textCopyUserPanel').innerText = "Salin", 2000);
-      });
+      const text = document.getElementById('displayTicketNo')?.innerText.trim() || '';
+      if (!text) return;
+      const label = document.getElementById('textCopyUserPanel');
+      const btn = label?.closest('button');
+
+      const markCopied = () => {
+        if (label) label.innerText = "Tersalin!";
+        if (btn) btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+        clearTimeout(window._copyTicketTimer);
+        window._copyTicketTimer = setTimeout(() => {
+          if (label) label.innerText = "Salin";
+          if (btn) btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopyTicket(text, markCopied));
+      } else {
+        fallbackCopyTicket(text, markCopied);
+      }
     }
+
+    function fallbackCopyTicket(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand('copy')) onSuccess();
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function openEvidenceLightbox(imgId, caption) {
+      const src = document.getElementById(imgId)?.src;
+      if (!src) return;
+      document.getElementById('evidenceLightboxImg').src = src;
+      document.getElementById('evidenceLightboxCaption').innerText = caption;
+      const lb = document.getElementById('evidenceLightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      ['evidenceLightbox', 'qrisModal', 'modalVerifyOwner', 'modalNego'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+    });
 
     window.onload = loadOrder;
   </script>
+
+  <!-- EVIDENCE LIGHTBOX MODAL -->
+  <div id="evidenceLightbox" onclick="if(event.target===this){this.classList.add('hidden');this.classList.remove('flex');}" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/80 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="evidenceLightboxCaption">
+    <div class="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-theme-lg">
+      <div class="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+        <strong id="evidenceLightboxCaption" class="text-xs font-bold text-slate-800 uppercase">Bukti Foto</strong>
+        <button type="button" onclick="document.getElementById('evidenceLightbox').classList.add('hidden');document.getElementById('evidenceLightbox').classList.remove('flex');" class="rounded-lg px-2 py-1 text-lg leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="bg-slate-950 p-4 text-center">
+        <img id="evidenceLightboxImg" src="" alt="Preview Bukti Foto" class="mx-auto max-h-[75vh] rounded-lg object-contain" />
+      </div>
+    </div>
+  </div>
   @include('partials.ui-alerts')
 </body>
 </html>
