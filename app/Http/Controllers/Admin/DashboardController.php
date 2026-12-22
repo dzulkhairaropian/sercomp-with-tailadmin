@@ -21,7 +21,7 @@ class DashboardController extends Controller
 
         $totalRevenue = Invoice::where('payment_status', 'Paid')->sum('amount_total');
 
-        $recentTickets = ServiceOrder::with('customer:id,name')->latest()->take(6)->get();
+        $recentTickets = ServiceOrder::with(['customer:id,name', 'pickup'])->latest()->take(6)->get();
 
         // CRM Pelanggan Overview via CrmSegmentationService
         $customers = User::where('role', 'customer')->with('orders.invoice')->get();
@@ -51,7 +51,10 @@ class DashboardController extends Controller
     {
         $techId = auth()->id();
 
-        $queueCheck = ServiceOrder::where('technician_id', $techId)->whereIn('order_status', ['Booking', 'Di Workshop'])->count();
+        $queueCheck = ServiceOrder::where('technician_id', $techId)
+            ->where(fn ($orders) => $orders->where('order_status', 'Di Workshop')
+                ->orWhere(fn ($bookings) => $bookings->where('order_status', 'Booking')->where('delivery_method', '!=', ServiceOrder::PICKUP)))
+            ->count();
         $queueRepair = ServiceOrder::where('technician_id', $techId)->where('order_status', 'Reparasi')->count();
         $queueDualEvidence = ServiceOrder::where('technician_id', $techId)
             ->where('order_status', 'Selesai')
@@ -60,7 +63,7 @@ class DashboardController extends Controller
             })->count();
         $myCompletedCount = ServiceOrder::where('technician_id', $techId)->whereIn('order_status', ['Selesai', 'Diserahkan', 'Closed'])->count();
 
-        $recentQueue = ServiceOrder::where('technician_id', $techId)
+        $recentQueue = ServiceOrder::with('pickup')->where('technician_id', $techId)
             ->whereNotIn('order_status', ['Closed', 'Dibatalkan', 'Diserahkan'])
             ->oldest()
             ->take(6)

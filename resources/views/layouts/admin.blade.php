@@ -141,6 +141,22 @@
                   </a>
                 </li>
               @endif
+              <li>
+                <a title="Penjemputan" href="{{ portal_route(staff_portal().'.pickups') }}"
+                   class="menu-item {{ request()->routeIs('*.pickups') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <x-portal-icon name="truck" class="size-5"/>
+                  <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Penjemputan</span>
+                  @php
+                    $pickupCount = \App\Models\ServiceOrder::where('delivery_method', \App\Models\ServiceOrder::PICKUP)
+                      ->where('order_status', 'Booking')
+                      ->when(staff_portal() === 'teknisi', fn ($query) => $query->where('technician_id', auth()->id()))
+                      ->count();
+                  @endphp
+                  @if($pickupCount)
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''" class="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-600">{{ $pickupCount }}</span>
+                  @endif
+                </a>
+              </li>
             </ul>
           </div>
 

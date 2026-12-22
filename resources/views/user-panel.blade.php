@@ -40,13 +40,6 @@
         <button class="portal-secondary" aria-label="Lacak tiket"><x-portal-icon name="search" class="size-5"/></button>
       </form>
     </div>
-    <nav aria-label="Bagian tiket" class="mb-5 grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap">
-      @foreach(['tahapanSection' => 'Tahapan servis', 'approvalSection' => 'Diagnosis dan biaya',
-        'paymentHistoryCard' => 'Pembayaran', 'warrantyCard' => 'Garansi'] as $id => $label)
-        <a href="#{{ $id }}" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-center font-medium text-gray-600 hover:border-brand-300 hover:text-brand-600">{{ $label }}</a>
-      @endforeach
-    </nav>
-
     @if(session('success'))
       <div class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">{{ session('success') }}</div>
     @endif
@@ -56,6 +49,17 @@
     @if(isset($errors) && $errors->any())
       <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">{{ $errors->first() }}</div>
     @endif
+
+    @if($ticket->pickupStatus())
+      @include('partials.pickup-tracking')
+    @endif
+    @unless($ticket->awaitingPickup())
+    <nav aria-label="Bagian tiket" class="mb-5 grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap">
+      @foreach(['tahapanSection' => 'Tahapan servis', 'approvalSection' => 'Diagnosis dan biaya',
+        'paymentHistoryCard' => 'Pembayaran', 'warrantyCard' => 'Garansi'] as $id => $label)
+        <a href="#{{ $id }}" class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-center font-medium text-gray-600 hover:border-brand-300 hover:text-brand-600">{{ $label }}</a>
+      @endforeach
+    </nav>
 
     <!-- 1. HEADER STATUS TIKET -->
     <div class="mb-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs">
@@ -285,9 +289,9 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-6 py-4">
         <div>
           <h5 class="portal-title">Sertifikat Perlindungan Garansi Digital (e-Warranty)</h5>
-          <p class="text-xs text-gray-500">Proteksi perbaikan terenkripsi 90 hari tanpa perlu kuitansi fisik</p>
+          <p class="text-xs text-gray-500">Periksa status dan masa berlaku garansi perangkat Anda.</p>
         </div>
-        <span id="warrantyStatusBadge" class="rounded-full bg-brand-50 px-3 py-1 font-mono text-xs font-bold text-brand-600">TERJAMIN</span>
+        <span id="warrantyStatusBadge" class="rounded-full bg-brand-50 px-3 py-1 font-mono text-xs font-bold text-brand-600">{{ $ticket->invoice?->warranty?->warranty_status ?? 'Belum terbit' }}</span>
       </div>
       <div class="p-6">
         <div class="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -301,7 +305,7 @@
           </div>
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-3">
             <span class="block text-xs font-bold text-gray-400 uppercase">Masa Berlaku</span>
-            <strong id="displayWarrantyPeriod" class="mt-1 block text-xs text-gray-900">90 Hari pasca serah terima</strong>
+            <strong id="displayWarrantyPeriod" class="mt-1 block text-xs text-gray-900">Menunggu penerbitan</strong>
           </div>
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-3">
             <span class="block text-xs font-bold text-gray-400 uppercase">Masa Uji SLA</span>
@@ -854,44 +858,6 @@
       });
     }
 
-    function copyCurrentTicket() {
-      const text = document.getElementById('displayTicketNo')?.innerText.trim() || '';
-      if (!text) return;
-      const label = document.getElementById('textCopyUserPanel');
-      const btn = label?.closest('button');
-
-      const markCopied = () => {
-        if (label) label.innerText = "Tersalin!";
-        if (btn) btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
-        clearTimeout(window._copyTicketTimer);
-        window._copyTicketTimer = setTimeout(() => {
-          if (label) label.innerText = "Salin";
-          if (btn) btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
-        }, 2000);
-      };
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopyTicket(text, markCopied));
-      } else {
-        fallbackCopyTicket(text, markCopied);
-      }
-    }
-
-    function fallbackCopyTicket(text, onSuccess) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        if (document.execCommand('copy')) onSuccess();
-      } finally {
-        document.body.removeChild(ta);
-      }
-    }
-
     function openEvidenceLightbox(imgId, caption) {
       const img = document.getElementById(imgId);
       const src = img?.getAttribute('src');
@@ -929,5 +895,45 @@
       </div>
     </div>
   </div>
+    @endunless
+    <script>
+    function copyCurrentTicket() {
+      const text = document.getElementById('displayTicketNo')?.innerText.trim() || '';
+      if (!text) return;
+      const label = document.getElementById('textCopyUserPanel');
+      const btn = label?.closest('button');
+
+      const markCopied = () => {
+        if (label) label.innerText = "Tersalin!";
+        if (btn) btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+        clearTimeout(window._copyTicketTimer);
+        window._copyTicketTimer = setTimeout(() => {
+          if (label) label.innerText = "Salin";
+          if (btn) btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-700');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopyTicket(text, markCopied));
+      } else {
+        fallbackCopyTicket(text, markCopied);
+      }
+    }
+
+    function fallbackCopyTicket(text, onSuccess) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        if (document.execCommand('copy')) onSuccess();
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+    </script>
   @endif
 @endsection

@@ -26,13 +26,13 @@
           <p class="hidden text-xs text-gray-500 md:block dark:text-gray-400">{{ $order->device_type }}</p>
         </div>
         <p class="col-span-2 truncate text-gray-600 md:col-span-1 dark:text-gray-400">{{ $technician ? $order->issue_chronology : $order->customer?->name }}</p>
-        <span @class(['col-start-2 row-start-1 w-fit whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium md:col-auto md:row-auto',
+        <span @class(['col-start-2 row-start-1 w-fit max-w-36 text-center rounded-full px-2.5 py-1 text-xs font-medium md:col-auto md:row-auto',
           match($order->order_status) {
             'Selesai', 'Diserahkan', 'Closed' => 'bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-emerald-400',
             'Dibatalkan' => 'bg-error-50 text-error-600 dark:bg-error-500/15 dark:text-red-400',
             'Reparasi' => 'bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300',
             default => 'bg-warning-50 text-amber-700 dark:bg-warning-500/15 dark:text-amber-400',
-          }])>{{ $order->order_status }}</span>
+          }])>{{ $order->awaitingPickup() ? $order->pickupStatus()->value : $order->order_status }}</span>
         <x-portal-icon name="arrow" class="hidden size-5 text-gray-400 group-hover:text-brand-500 md:block"/>
       </a>
     @endforeach

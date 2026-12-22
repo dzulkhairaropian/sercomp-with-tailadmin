@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Enums\PickupStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +15,10 @@ use InvalidArgumentException;
 class ServiceOrder extends Model
 {
     use HasFactory;
+
+    public const PICKUP = 'Ambil oleh Teknisi';
+
+    protected $hidden = ['pickup'];
 
     protected $fillable = [
         'customer_id',
@@ -95,6 +100,33 @@ class ServiceOrder extends Model
             $q->where('ticket_no', $clean)
                 ->orWhere('ticket_no', '#'.$clean);
         });
+    }
+
+    public function pickup(): HasOne
+    {
+        return $this->hasOne(Pickup::class);
+    }
+
+    public function awaitingPickup(): bool
+    {
+        return $this->delivery_method === self::PICKUP && $this->order_status === OrderStatus::Booking->value;
+    }
+
+    public function pickupStatus(): ?PickupStatus
+    {
+        if ($this->delivery_method !== self::PICKUP) {
+            return null;
+        }
+
+        // Older workshop tickets have no pickup record. Never put them back in the queue.
+        return match (true) {
+            (bool) $this->pickup?->received_at => PickupStatus::Received,
+            ! $this->awaitingPickup() => null,
+            (bool) $this->pickup?->collected_at => PickupStatus::Collected,
+            (bool) $this->pickup => PickupStatus::Departed,
+            (bool) $this->technician_id => PickupStatus::Assigned,
+            default => PickupStatus::Waiting,
+        };
     }
 
     public function statusEnum(): OrderStatus

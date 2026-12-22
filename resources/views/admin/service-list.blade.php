@@ -114,7 +114,7 @@
                     @click="assignModal = true; assignTicket = '{{ $t->ticket_no }}'; assignDevice = '{{ addslashes($t->device_brand . ' ' . $t->device_model) }}'; assignAction = '{{ portal_route('admin.assign.technician', ['ticket' => $t->ticket_no]) }}'"
                     class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
                   >
-                    + Assign Teknisi
+                    + Tugaskan teknisi
                   </button>
                 @else
                   <span class="text-gray-400">Belum Di-assign</span>
@@ -142,12 +142,12 @@
                     }
                   };
                 @endphp
-                <span class="inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold {{ $badgeStyle }}">{{ $t->status }}</span>
+                <span class="inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold {{ $badgeStyle }}">{{ $t->awaitingPickup() ? $t->pickupStatus()->value : $t->status }}</span>
               </td>
               <td class="px-5 py-4 text-right">
                 <div class="inline-flex items-center gap-1.5">
                   <a href="{{ auth()->user()?->role === 'admin' ? portal_route('admin.meja-kerja', ['ticket' => $t->ticket_no]) : portal_route('admin.workbench', ['ticket' => $t->ticket_no]) }}" class="rounded-lg bg-brand-500 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-brand-600">
-                    Meja Kerja
+                    {{ $t->awaitingPickup() ? 'Penjemputan' : 'Meja Kerja' }}
                   </a>
                   @if(auth()->user()?->role === 'admin')
                     <a href="{{ portal_route('invoice', ['ticket' => $t->ticket_no]) }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-gray-200 px-2.5 py-1.5 text-[11px] font-semibold text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">

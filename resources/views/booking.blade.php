@@ -113,12 +113,12 @@
               </label>
               <label class="cursor-pointer rounded-xl border border-gray-200 p-4 has-checked:border-brand-500 has-checked:bg-brand-50/50">
                 <input type="radio" name="delivery_method" value="Ambil oleh Teknisi" onchange="toggleAddressField(true)" class="mr-2 accent-brand-500" />
-                <strong class="text-sm text-gray-900">Jemput oleh Mitra (Pick-up)</strong>
+                <strong class="text-sm text-gray-900">Dijemput teknisi</strong>
               </label>
             </div>
             <div id="addressContainer" class="mt-3 hidden">
-              <label class="mb-1 block text-sm font-semibold text-gray-700">Alamat Lengkap Penjemputan <span class="text-red-500">*</span></label>
-              <textarea name="pickup_address" id="pickup_address" rows="2" placeholder="Tuliskan alamat penjemputan..." class="w-full rounded-xl border border-gray-300 p-3 text-sm"></textarea>
+              <label class="mb-1 block text-sm font-semibold text-gray-700" for="pickup_address">Alamat lengkap penjemputan <span class="text-red-500">*</span></label>
+              <textarea name="pickup_address" id="pickup_address" rows="3" maxlength="1000" placeholder="Nama jalan, nomor rumah, kelurahan, kota, dan patokan" class="w-full rounded-xl border border-gray-300 p-3 text-sm"></textarea>
             </div>
           </div>
 
@@ -216,6 +216,7 @@
     const c = document.getElementById('addressContainer');
     const i = document.getElementById('pickup_address');
     c.classList.toggle('hidden', !show);
+    i.disabled = !show;
     show ? i.setAttribute('required', 'required') : i.removeAttribute('required');
     document.getElementById('sumDelivery').innerText = show ? "Ambil oleh Teknisi" : "Diantar Sendiri";
   }

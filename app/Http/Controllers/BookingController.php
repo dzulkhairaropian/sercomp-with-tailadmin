@@ -33,7 +33,7 @@ class BookingController extends Controller
             'issue_chronology' => 'required|string',
             'delivery_method' => 'required|in:Diantar Sendiri,Ambil oleh Teknisi',
             'branch_code' => 'nullable|string|max:30',
-            'pickup_address' => 'nullable|string',
+            'pickup_address' => 'exclude_unless:delivery_method,Ambil oleh Teknisi|required|string|max:1000',
             'customer_name' => 'required|string|max:100',
             'customer_phone' => 'required|string|max:30',
             'customer_email' => 'nullable|email|max:100',
@@ -82,10 +82,6 @@ class BookingController extends Controller
         }
 
         $pickupAddress = $validated['pickup_address'] ?? null;
-        if ($validated['delivery_method'] === 'Ambil oleh Teknisi' && empty($pickupAddress)) {
-            $pickupAddress = 'Alamat penjemputan akan dikonfirmasi langsung oleh teknisi via WhatsApp.';
-        }
-
         // Generate nomor tiket SC-YYYY-XXXX
         do {
             $ticketNo = 'SC-'.date('Y').'-'.mt_rand(1000, 9999);

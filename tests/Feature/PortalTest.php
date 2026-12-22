@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\PaymentMethod;
 use App\Models\ServiceOrder;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortalTest extends TestCase
@@ -86,7 +89,7 @@ class PortalTest extends TestCase
         $this->get("https://admin.sercomp.test/meja-kerja/$ticket")->assertOk()->assertDontSee('triggerSlaTimeout');
         $this->get("https://customer.sercomp.test/invoice?ticket=$ticket")->assertOk()->assertSee('Belum dibayar');
         Mail::fake();
-        $method = \App\Models\PaymentMethod::whereIn('channel', ['cashier', 'both'])->firstOrFail();
+        $method = PaymentMethod::whereIn('channel', ['cashier', 'both'])->firstOrFail();
         $this->postJson("https://admin.sercomp.test/kasir/$ticket/pay-cash", ['payment_method' => $method->name])
             ->assertSuccessful();
         $this->assertSame('Paid', $order->fresh()->invoice->payment_status);
@@ -117,6 +120,33 @@ class PortalTest extends TestCase
         $this->assertSame('sqlite', DB::getDefaultConnection());
         $this->assertDatabaseCount('service_orders', 0);
         Mail::assertNothingSent();
+    }
+
+    public function test_demo_technician_can_receive_pickup_without_touching_live_data(): void
+    {
+        Storage::fake('local');
+        $this->artisan('migrate', ['--database' => 'demo', '--seed' => true])->assertSuccessful();
+        $host = 'https://demo.sercomp.test';
+        $ticket = $this->postJson("$host/booking", [
+            'device_type' => 'Laptop', 'device_brand' => 'Test', 'device_model' => 'Demo',
+            'issue_chronology' => 'Layar mati', 'delivery_method' => ServiceOrder::PICKUP,
+            'customer_name' => 'Pelanggan demo', 'customer_phone' => '0800012345',
+            'pickup_address' => 'Jalan Demo 1',
+        ])->assertSuccessful()->json('ticket_no');
+        $tech = User::on('demo')->where('role', 'technician')->firstOrFail();
+        $this->actingAs(User::on('demo')->where('role', 'admin')->firstOrFail())
+            ->postJson("$host/admin/meja-kerja/$ticket/assign", ['technician_id' => $tech->id])->assertSuccessful();
+
+        $queue = "$host/teknisi/penjemputan";
+        $this->actingAs($tech)->get($queue)->assertOk()->assertSee("$queue/$ticket/depart");
+        $this->post("$queue/$ticket/depart")->assertRedirect();
+        $this->post("$queue/$ticket/collect", ['photo' => UploadedFile::fake()->image('tes.png')])->assertRedirect();
+        $this->post("$queue/$ticket/receive")->assertRedirect("$host/teknisi/meja-kerja/$ticket");
+        $this->get("$host/teknisi/meja-kerja/$ticket")->assertOk()->assertSee($ticket);
+        $this->assertDatabaseHas('pickups', ['received_by' => $tech->id], 'demo');
+        $this->assertDatabaseCount('pickups', 0);
+        $this->assertDatabaseCount('service_orders', 0);
+        $this->assertCount(1, Storage::disk('local')->files('demo/pickups'));
     }
 
     public function test_demo_does_not_fall_back_to_live_database(): void

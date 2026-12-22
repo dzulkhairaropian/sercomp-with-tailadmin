@@ -189,7 +189,7 @@
               <td class="px-4 py-3 text-slate-600">{{ $order->device_type }} {{ $order->device_brand }} {{ $order->device_model }}</td>
               <td class="px-4 py-3">
                 <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
-                  {{ $order->order_status }}
+                  {{ $order->awaitingPickup() ? $order->pickupStatus()->value : $order->order_status }}
                 </span>
               </td>
               <td class="px-4 py-3 text-slate-600">{{ $order->technician?->name ?? 'Belum ditugaskan' }}</td>

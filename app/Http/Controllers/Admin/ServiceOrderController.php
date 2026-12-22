@@ -16,6 +16,8 @@ use App\Services\WarrantyService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ServiceOrderController extends Controller
 {
@@ -91,7 +93,7 @@ class ServiceOrderController extends Controller
     public function index(Request $request)
     {
         $user = auth()->user();
-        $query = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'invoice'])->latest();
+        $query = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'invoice', 'pickup'])->latest();
 
         // Jika teknisi, HANYA tampilkan tiket yang ditugaskan ke dirinya
         if ($user && $user->role === 'technician') {
@@ -162,7 +164,13 @@ class ServiceOrderController extends Controller
         $query = $this->workshopOrders()->with($relations);
         $ticket = $ticketNo
             ? $query->byTicketNumber($ticketNo)->firstOrFail()
-            : $query->whereNotIn('order_status', ['Closed', 'Dibatalkan'])->latest()->first();
+            : $query->whereNotIn('order_status', ['Closed', 'Dibatalkan'])
+                ->orderByRaw('CASE WHEN delivery_method = ? AND order_status = ? THEN 1 ELSE 0 END', [ServiceOrder::PICKUP, OrderStatus::Booking->value])
+                ->latest()->first();
+
+        if ($ticket?->awaitingPickup()) {
+            return redirect(portal_route(staff_portal().'.pickups', ['ticket' => $ticket->ticket_no]));
+        }
 
         $spareparts = Sparepart::orderBy('part_name')->get();
         $technicians = auth()->user()?->role === 'admin' ? User::where('role', 'technician')->where('is_active', true)->get() : collect();
@@ -172,22 +180,26 @@ class ServiceOrderController extends Controller
 
     public function assignTechnician(Request $request, string $ticketNo)
     {
-        $order = $this->workshopOrders()->byTicketNumber($ticketNo)->firstOrFail();
-
         $validated = $request->validate([
-            'technician_id' => 'required|exists:users,id',
+            'technician_id' => ['required', 'integer', Rule::exists('users', 'id')
+                ->where('role', 'technician')->where('is_active', true)],
         ]);
+        $tech = User::findOrFail($validated['technician_id']);
 
-        $tech = User::find($validated['technician_id']);
-        $order->update(['technician_id' => $validated['technician_id']]);
+        $order = DB::transaction(function () use ($ticketNo, $tech) {
+            $order = $this->workshopOrders()->byTicketNumber($ticketNo)->lockForUpdate()->firstOrFail();
+            if ($order->awaitingPickup() && $order->pickup) {
+                throw ValidationException::withMessages([
+                    'technician_id' => 'Teknisi sudah berangkat. Penugasan dapat diubah setelah perangkat tiba.',
+                ]);
+            }
+            $order->update(['technician_id' => $tech->id]);
+            if ($order->statusEnum() === OrderStatus::Booking && ! $order->awaitingPickup()) {
+                $order->transitionTo(OrderStatus::DiWorkshop, auth()->id(), 'Unit ditugaskan kepada teknisi '.$tech->name.'.');
+            }
 
-        if ($order->order_status === OrderStatus::Booking->value) {
-            $order->transitionTo(
-                OrderStatus::DiWorkshop,
-                auth()->id(),
-                'Unit ditugaskan kepada teknisi '.($tech?->name ?? '-').'.'
-            );
-        }
+            return $order;
+        });
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
@@ -205,6 +217,7 @@ class ServiceOrderController extends Controller
         $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with(['diagnostic', 'invoice'])
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         $isAdmin = auth()->user()?->role === 'admin';
 
@@ -396,6 +409,7 @@ class ServiceOrderController extends Controller
         $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with(['diagnostic', 'invoice'])
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         $validated = $request->validate([
             'decision' => 'required|in:approve,reject',
@@ -453,6 +467,7 @@ class ServiceOrderController extends Controller
         $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with('invoice.warranty')
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         $past = Carbon::now()->subHours(25);
         $order->update([

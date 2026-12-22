@@ -53,6 +53,23 @@ php artisan route:list
 
 4. Pastikan / pada setiap host menampilkan portal yang tepat. Login staf produksi berada di /login pada host masing-masing. Jalur internal demo seperti /admin/login dan /booking harus tetap berada di host demo. Periksa juga unggahan gambar melalui symlink public/storage jika mengaktifkan fitur foto.
 
+## Alur penjemputan
+
+Jalankan migrasi aplikasi pada koneksi utama dan demo setelah memperbarui kode.
+
+~~~sh
+php artisan migrate
+php artisan migrate --database=demo
+~~~
+
+1. Pelanggan memilih **Dijemput teknisi** dan mengisi alamat. Tiket jemput berstatus Booking otomatis masuk ke menu **Penjemputan**. Tiket yang sebelumnya sudah masuk workshop tidak dikembalikan ke antrean.
+2. Admin memilih teknisi aktif. Penugasan bisa diganti sebelum teknisi berangkat.
+3. Teknisi membuka menu **Penjemputan**, menghubungi pelanggan, lalu memilih **Mulai penjemputan**. Setelah mengambil unit, teknisi mengunggah foto perangkat dan mengonfirmasi pengambilan.
+4. Pelanggan bisa mengonfirmasi penyerahan dari halaman pelacakan dengan sesi reservasi atau PIN tiket. Konfirmasi pelanggan terpisah dari penerimaan di workshop.
+5. Admin atau teknisi yang ditugaskan memilih **Terima di workshop** saat unit benar-benar tiba. Status servis berubah ke Di Workshop dan meja kerja terbuka. Riwayat tersedia di tab **Sudah tiba**.
+
+Foto jemput disimpan di disk lokal privat, di folder pickups atau demo/pickups. Pertahankan storage/app/private antar-rilis. Hanya admin dan teknisi yang ditugaskan yang dapat membuka bukti dari portal staf.
+
 ## Pengujian
 
 Jalankan `php artisan test` dengan cache konfigurasi dan rute lokal dinonaktifkan. Tes fitur menggunakan SQLite in-memory dan domain sercomp.test. Gunakan helper portal_route() untuk tautan dan redirect antarhalaman agar pengunjung demo tetap berada di data simulasi.

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CustomerCrmController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MasterDataController;
+use App\Http\Controllers\Admin\PickupController;
 use App\Http\Controllers\Admin\ServiceOrderController;
 use App\Http\Controllers\Admin\SparepartController;
 use App\Http\Controllers\AuthController;
@@ -21,6 +22,8 @@ $customer = function () {
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 
     Route::get('/user-panel', [TrackingController::class, 'index'])->name('user.panel');
+    Route::post('/user-panel/{ticket}/pickup-confirm', [TrackingController::class, 'confirmPickup'])
+        ->middleware('throttle:6,1')->name('user.pickup.confirm');
     Route::post('/user-panel/{ticket}/approve', [TrackingController::class, 'approve'])->name('user.approve');
     Route::post('/user-panel/{ticket}/reject', [TrackingController::class, 'reject'])->name('user.reject');
     Route::post('/user-panel/{ticket}/negotiate', [TrackingController::class, 'negotiate'])->name('user.negotiate');
@@ -112,7 +115,14 @@ $staff = function (string $portal, string $role, Closure $pages, ?string $host =
         Route::get('/login', [AuthController::class, 'showLogin'])->name($portal.'.login');
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1')->name($portal.'.login.post');
         Route::post('/logout', [AuthController::class, 'logout'])->name($portal.'.logout');
-        Route::middleware(['auth', 'role:'.$role])->group($pages);
+        Route::middleware(['auth', 'role:'.$role])->group(function () use ($portal, $pages) {
+            $pages();
+            Route::get('/penjemputan', [PickupController::class, 'index'])->name($portal.'.pickups');
+            Route::get('/penjemputan/{ticket}/foto', [PickupController::class, 'photo'])->name($portal.'.pickups.photo');
+            Route::post('/penjemputan/{ticket}/{action}', [PickupController::class, 'update'])
+                ->whereIn('action', $portal === 'admin' ? ['receive'] : ['depart', 'collect', 'receive'])
+                ->name($portal.'.pickups.update');
+        });
     });
 };
 
@@ -136,7 +146,7 @@ Route::group([
     'as' => 'demo.',
 ], function () use ($customer, $staff, $admin, $technician) {
     Route::get('/', function () {
-        $orders = \App\Models\ServiceOrder::with(['customer', 'technician', 'invoice'])
+        $orders = \App\Models\ServiceOrder::with(['customer', 'technician', 'invoice', 'pickup'])
             ->latest()
             ->take(8)
             ->get();

@@ -9,6 +9,8 @@ use App\Services\NotificationService;
 use App\Services\WarrantyService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TrackingController extends Controller
 {
@@ -67,6 +69,29 @@ class TrackingController extends Controller
         return false;
     }
 
+    public function confirmPickup(Request $request, string $ticket)
+    {
+        $request->validate(['security_pin' => 'nullable|string|max:10']);
+        DB::transaction(function () use ($request, $ticket) {
+            $order = ServiceOrder::byTicketNumber($ticket)->where('delivery_method', ServiceOrder::PICKUP)
+                ->lockForUpdate()->firstOrFail();
+            abort_unless($order->pickup?->collected_at, 422, 'Perangkat belum dijemput.');
+            $sessionKey = 'verified_ticket_'.$order->ticket_no;
+            if ($request->session()->get($sessionKey) !== true) {
+                if (! $order->security_pin || ! hash_equals($order->security_pin, (string) $request->input('security_pin'))) {
+                    throw ValidationException::withMessages(['security_pin' => 'PIN tiket tidak cocok.']);
+                }
+                $request->session()->put($sessionKey, true);
+            }
+            if (! $order->pickup->customer_confirmed_at) {
+                $order->pickup->update(['customer_confirmed_at' => now()]);
+            }
+        });
+
+        return redirect(portal_route('user.panel', ['ticket' => $ticket]))
+            ->with('success', 'Penyerahan perangkat ke teknisi telah dikonfirmasi.');
+    }
+
     public function approve(Request $request, $ticketNo)
     {
         $ticketNoClean = ltrim($ticketNo, '#');
@@ -74,6 +99,7 @@ class TrackingController extends Controller
             ->orWhere('ticket_no', '#'.$ticketNoClean)
             ->with(['diagnostic', 'invoice'])
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         if (! $this->verifyCustomerOwnership($request, $order)) {
             if ($request->wantsJson() || $request->ajax()) {
@@ -115,6 +141,7 @@ class TrackingController extends Controller
             ->orWhere('ticket_no', '#'.$ticketNoClean)
             ->with(['diagnostic', 'invoice'])
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         if (! $this->verifyCustomerOwnership($request, $order)) {
             if ($request->wantsJson() || $request->ajax()) {
@@ -159,6 +186,7 @@ class TrackingController extends Controller
             ->orWhere('ticket_no', '#'.$ticketNoClean)
             ->with(['diagnostic', 'invoice', 'customer'])
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         if (! $this->verifyCustomerOwnership($request, $order)) {
             if ($request->wantsJson() || $request->ajax()) {
@@ -202,6 +230,7 @@ class TrackingController extends Controller
         $order = ServiceOrder::byTicketNumber($ticketNo)
             ->with(['diagnostic', 'invoice.payments'])
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         $paymentMode = $request->input('payment_mode', 'full'); // 'dp' (50%) atau 'full' (100%)
         $result = $recordPayment->execute($order, 'QRIS Dinamis', $paymentMode);
@@ -229,6 +258,7 @@ class TrackingController extends Controller
         $order = ServiceOrder::byTicketNumber($ticketNo)
             ->with('invoice.warranty')
             ->firstOrFail();
+        abort_if($order->awaitingPickup(), 422, 'Perangkat belum tiba di workshop.');
 
         if (! $this->verifyCustomerOwnership($request, $order)) {
             if ($request->wantsJson() || $request->ajax()) {
