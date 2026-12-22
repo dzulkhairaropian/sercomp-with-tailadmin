@@ -26,7 +26,7 @@
     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-gray-950">
       <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Belum Lunas (Bayar di Kasir)</p>
       <h3 class="mt-1.5 font-mono text-2xl font-bold text-gray-900 dark:text-white">{{ $countUnpaidReady ?? 0 }} <span class="text-xs font-normal text-gray-400">Unit</span></h3>
-      <p class="mt-1 text-[11px] text-gray-400">Selesai diservis, menunggu pembayaran</p>
+      <p class="mt-1 text-[11px] text-gray-400">Tagihan yang belum lunas</p>
     </div>
 
     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-gray-950">
@@ -36,7 +36,7 @@
     </div>
 
     <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-theme-xs dark:border-gray-800 dark:bg-gray-950">
-      <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Total Riwayat Selesai</p>
+      <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Total tiket kasir</p>
       <h3 class="mt-1.5 font-mono text-2xl font-bold text-gray-900 dark:text-white">{{ count($orders ?? []) }} <span class="text-xs font-normal text-gray-400">Transaksi</span></h3>
       <p class="mt-1 text-[11px] text-gray-400">Bergaransi e-Warranty</p>
     </div>
@@ -46,7 +46,7 @@
   <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-theme-xs dark:border-gray-800 dark:bg-gray-950">
     <div class="border-b border-gray-100 px-6 py-4 dark:border-gray-800">
       <h3 class="text-base font-bold text-gray-900 dark:text-white">Antrean Kasir &amp; Serah Terima Unit</h3>
-      <p class="text-xs text-gray-500 dark:text-gray-400">Daftar unit yang telah selesai diperbaiki teknisi dan siap ditransaksikan</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Catat pembayaran setelah pelanggan menyetujui estimasi atau saat pengambilan perangkat.</p>
     </div>
 
     <div class="overflow-x-auto">
@@ -98,7 +98,9 @@
                 @endif
               </td>
               <td class="px-5 py-4">
-                @if($o->unit_handed_over)
+                @if($o->order_status === 'Approval Biaya')
+                  <span class="text-brand-500">Estimasi disetujui</span>
+                @elseif($o->unit_handed_over)
                   <span class="inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">Diserahkan</span>
                   <span class="mt-0.5 block text-[10px] text-gray-400">Penerima: {{ $o->receiver_name }}</span>
                 @else
@@ -107,19 +109,19 @@
               </td>
               <td class="px-5 py-4 text-right">
                 <div class="inline-flex items-center gap-1.5">
-                  @if($o->invoice?->payment_status !== 'Paid')
+                  @if($o->invoice && $o->outstanding > 0)
                     <button
                       type="button"
-                      @click="openPayModal('{{ route('admin.kasir.pay', ['ticket' => $o->ticket_no]) }}', '{{ $o->ticket_no }}', '{{ addslashes($o->customer?->name ?? 'Guest') }}', '{{ number_format($o->invoice?->amount_total ?? 0, 0, ',', '.') }}')"
+                      @click="openPayModal('{{ portal_route('admin.kasir.pay', ['ticket' => $o->ticket_no]) }}', '{{ $o->ticket_no }}', '{{ addslashes($o->customer?->name ?? 'Guest') }}', '{{ number_format($o->outstanding, 0, ',', '.') }}')"
                       class="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-emerald-700"
                     >
                       Bayar
                     </button>
                   @endif
-                  <a href="{{ url('/invoice?ticket=' . urlencode($o->ticket_no)) }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-gray-200 px-2.5 py-1.5 text-[11px] font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
+                  <a href="{{ portal_route('invoice', ['ticket' => $o->ticket_no]) }}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-gray-200 px-2.5 py-1.5 text-[11px] font-semibold text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
                     Cetak
                   </a>
-                  <a href="{{ route('admin.meja-kerja', ['ticket' => $o->ticket_no]) }}" class="rounded-lg border border-brand-200 px-2.5 py-1.5 text-[11px] font-semibold text-brand-600 hover:bg-brand-50 dark:border-brand-800 dark:text-brand-400">
+                  <a href="{{ portal_route('admin.meja-kerja', ['ticket' => $o->ticket_no]) }}" class="rounded-lg border border-brand-200 px-2.5 py-1.5 text-[11px] font-semibold text-brand-600 hover:bg-brand-50 dark:border-brand-800 dark:text-brand-400">
                     Detail
                   </a>
                 </div>
@@ -127,7 +129,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="8" class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">Belum ada unit selesai yang siap ditransaksikan kasir.</td>
+              <td colspan="8" class="px-6 py-8 text-center text-gray-500 dark:text-gray-400">Belum ada tiket untuk kasir.</td>
             </tr>
           @endforelse
         </tbody>
@@ -151,7 +153,7 @@
             <strong class="text-gray-900 dark:text-white" x-text="payCustomer"></strong>
           </div>
           <div class="flex justify-between">
-            <span class="text-gray-500">Total Tagihan:</span>
+            <span class="text-gray-500">Sisa tagihan</span>
             <strong class="font-mono text-sm text-emerald-600 dark:text-emerald-400" x-text="'Rp ' + payAmount"></strong>
           </div>
         </div>

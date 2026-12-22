@@ -34,22 +34,22 @@
       <!-- Tab Switcher -->
       <div class="overflow-x-auto py-1 my-1" style="max-width: 100%;">
         <div class="btn-group p-1 bg-black rounded-3 border border-secondary flex-nowrap" role="group" aria-label="Navigasi Prototipe">
-          <button id="tabLanding" onclick="loadFrame('/', this)" class="btn btn-sm btn-primary fw-bold px-3 text-nowrap">
+          <button id="tabLanding" onclick="loadFrame('{{ portal_route('landing') }}', this)" class="btn btn-sm btn-primary fw-bold px-3 text-nowrap">
             1. Landing Page
           </button>
-          <button id="tabBooking" onclick="loadFrame('/booking', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
+          <button id="tabBooking" onclick="loadFrame('{{ portal_route('booking') }}', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
             2. Form Reservasi
           </button>
-          <button id="tabUser" onclick="loadFrame('/user-panel', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
+          <button id="tabUser" onclick="loadFrame('{{ portal_route('user.panel') }}', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
             3. Portal User (Approval & QRIS)
           </button>
-          <button id="tabTeknisi" onclick="loadFrame('/teknisi', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
+          <button id="tabTeknisi" onclick="loadFrame('{{ portal_route('teknisi.dashboard') }}', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
             4. Panel Teknisi & SLA 24h
           </button>
-          <button id="tabInvoice" onclick="loadFrame('/invoice', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
+          <button id="tabInvoice" onclick="loadFrame('{{ portal_route('invoice') }}', this)" class="btn btn-sm btn-outline-secondary text-white-50 fw-bold px-3 text-nowrap">
             5. Faktur Invoice A4
           </button>
-          <button id="tabFigcraft" onclick="loadFrame('/figcraft', this)" class="btn btn-sm btn-info text-dark fw-bold px-3 text-nowrap shadow-sm">
+          <button id="tabFigcraft" onclick="loadFrame('{{ portal_route('figcraft') }}', this)" class="btn btn-sm btn-info text-dark fw-bold px-3 text-nowrap shadow-sm">
             <i class="bi bi-diagram-3-fill me-1"></i> 6. FigCraft Prototype (13 Layar)
           </button>
         </div>
@@ -57,10 +57,10 @@
 
       <!-- Direct Link & Actions -->
       <div class="d-flex align-items-center gap-2">
-        <a href="/figcraft" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gradient-primary fw-bold text-white shadow-sm" style="background: linear-gradient(135deg, #0284c7, #2563eb);">
+        <a href="{{ portal_route('figcraft') }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-gradient-primary fw-bold text-white shadow-sm" style="background: linear-gradient(135deg, #0284c7, #2563eb);">
           <i class="bi bi-play-circle-fill me-1"></i> Buka FigCraft Studio
         </a>
-        <a id="directLink" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info fw-semibold">
+        <a id="directLink" href="{{ portal_route('landing') }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info fw-semibold">
           <i class="bi bi-box-arrow-up-right me-1"></i> Buka di Tab Baru
         </a>
       </div>
@@ -69,7 +69,7 @@
 
   <!-- IFRAME MAIN VIEW -->
   <div class="flex-grow-1 w-100 bg-secondary-subtle">
-    <iframe id="mainFrame" src="/" class="iframe-wrapper border-0"></iframe>
+    <iframe id="mainFrame" src="{{ portal_route('landing') }}" class="iframe-wrapper border-0"></iframe>
   </div>
 
   <script>

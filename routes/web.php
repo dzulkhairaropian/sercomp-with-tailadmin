@@ -12,62 +12,26 @@ use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes - SerComp (Digital Business & Information Systems 2)
-|--------------------------------------------------------------------------
-*/
+$domain = config('app.domain');
 
-// Public & Customer Routes (No Login Friction)
-Route::get('/', function () {
-    return view('landing');
-})->name('landing');
+// Register the same controllers for the live portals and the isolated demo.
+// Static host groups also work when the route cache is enabled.
+$customer = function () {
+    Route::get('/booking', [BookingController::class, 'create'])->name('booking');
+    Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 
-Route::get('/demo', function () {
-    $orders = \App\Models\ServiceOrder::with(['customer', 'technician', 'invoice'])
-        ->latest()
-        ->take(8)
-        ->get();
+    Route::get('/user-panel', [TrackingController::class, 'index'])->name('user.panel');
+    Route::post('/user-panel/{ticket}/approve', [TrackingController::class, 'approve'])->name('user.approve');
+    Route::post('/user-panel/{ticket}/reject', [TrackingController::class, 'reject'])->name('user.reject');
+    Route::post('/user-panel/{ticket}/negotiate', [TrackingController::class, 'negotiate'])->name('user.negotiate');
+    Route::post('/user-panel/{ticket}/close', [TrackingController::class, 'closeTicket'])->name('user.close');
 
-    $staff = \App\Models\User::whereIn('role', ['admin', 'teknisi'])
-        ->orderBy('role')
-        ->get(['id', 'name', 'email', 'role']);
+    Route::get('/invoice/{invoice?}', [InvoiceController::class, 'show'])->name('invoice');
 
-    $stats = [
-        'orders' => \App\Models\ServiceOrder::count(),
-        'branches' => \App\Models\Branch::count(),
-        'addons' => \App\Models\ServiceAddon::count(),
-        'spareparts' => \App\Models\Sparepart::count(),
-    ];
+    Route::get('/riwayat-transaksi', [TransactionController::class, 'show'])->name('transaction.history');
+};
 
-    return view('demo', compact('orders', 'staff', 'stats'));
-})->name('demo');
-
-Route::get('/booking', [BookingController::class, 'create'])->name('booking');
-Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
-
-Route::get('/user-panel', [TrackingController::class, 'index'])->name('user.panel');
-Route::post('/user-panel/{ticket}/approve', [TrackingController::class, 'approve'])->name('user.approve');
-Route::post('/user-panel/{ticket}/reject', [TrackingController::class, 'reject'])->name('user.reject');
-Route::post('/user-panel/{ticket}/negotiate', [TrackingController::class, 'negotiate'])->name('user.negotiate');
-Route::post('/user-panel/{ticket}/pay-qris', [TrackingController::class, 'payQris'])->name('user.payQris');
-Route::post('/user-panel/{ticket}/close', [TrackingController::class, 'closeTicket'])->name('user.close');
-
-Route::get('/invoice/{invoice?}', [InvoiceController::class, 'show'])->name('invoice');
-
-Route::get('/riwayat-transaksi', [TransactionController::class, 'show'])->name('transaction.history');
-
-// Authentication for Technician & Workshop Staff
-Route::get('/login', fn () => redirect()->route('teknisi.login'))->name('login');
-Route::get('/admin/login', fn () => redirect()->route('teknisi.login'))->name('admin.login');
-Route::get('/teknisi/login', [AuthController::class, 'showLogin'])->name('teknisi.login');
-Route::post('/teknisi/login', [AuthController::class, 'login'])->middleware('throttle:6,1')->name('teknisi.login.post');
-Route::post('/teknisi/logout', [AuthController::class, 'logout'])->name('teknisi.logout');
-
-// ==========================================
-// 1. ADMIN WORKSHOP CONTROL PANEL
-// ==========================================
-Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
+$admin = function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/servis', [ServiceOrderController::class, 'index'])->name('admin.servis.list');
     Route::get('/export-bi', [DashboardController::class, 'exportBiCsv'])->name('admin.bi.export');
@@ -126,12 +90,9 @@ Route::prefix('admin')->middleware(['auth', 'role:admin'])->group(function () {
 
     Route::post('/master-data/faults', [MasterDataController::class, 'storeFault'])->name('admin.master.faults.store');
     Route::delete('/master-data/faults/{id}', [MasterDataController::class, 'destroyFault'])->name('admin.master.faults.destroy');
-});
+};
 
-// ==========================================
-// 2. TEKNISI WORKSHOP CONTROL PANEL
-// ==========================================
-Route::prefix('teknisi')->middleware(['auth', 'role:technician,admin'])->group(function () {
+$technician = function () {
     // Dashboard khusus teknisi (fokus operasional unit & perbaikan hardware)
     Route::get('/', [DashboardController::class, 'technicianDashboard'])->name('admin.teknisi');
     Route::get('/dashboard', [DashboardController::class, 'technicianDashboard'])->name('teknisi.dashboard');
@@ -141,35 +102,93 @@ Route::prefix('teknisi')->middleware(['auth', 'role:technician,admin'])->group(f
     Route::post('/meja-kerja/{ticket}/diagnosis', [ServiceOrderController::class, 'updateDiagnosis'])->name('admin.workbench.diagnosis');
     Route::post('/meja-kerja/{ticket}/complete', [ServiceOrderController::class, 'complete'])->name('admin.workbench.complete');
     Route::post('/meja-kerja/{ticket}/handover', [ServiceOrderController::class, 'handover'])->name('admin.workbench.handover');
-    Route::post('/meja-kerja/{ticket}/trigger-sla', [ServiceOrderController::class, 'triggerSla'])->name('admin.workbench.triggerSla');
 
     // Teknisi hanya bisa melihat stok katalog part tanpa modifikasi harga
     Route::get('/sparepart', [SparepartController::class, 'index'])->name('admin.sparepart');
+};
+
+$staff = function (string $portal, string $role, Closure $pages, ?string $host = null) {
+    Route::group(array_filter(['portal' => $portal, 'domain' => $host, 'prefix' => $host ? '' : $portal]), function () use ($portal, $role, $pages) {
+        Route::get('/login', [AuthController::class, 'showLogin'])->name($portal.'.login');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1')->name($portal.'.login.post');
+        Route::post('/logout', [AuthController::class, 'logout'])->name($portal.'.logout');
+        Route::middleware(['auth', 'role:'.$role])->group($pages);
+    });
+};
+
+Route::group(['domain' => $domain], function () {
+    Route::get('/', fn () => view('landing'))->name('landing');
+    Route::get('/login', fn () => redirect(portal_route('teknisi.login')))->name('login');
 });
 
-// Academic Prototype Showcase Portal
-Route::get('/portal', function () {
-    return view('portal');
-})->name('portal');
+Route::group(['domain' => $domain ? 'customer.'.$domain : null], function () use ($customer, $domain) {
+    if ($domain) {
+        Route::get('/', [TrackingController::class, 'index'])->name('customer.home');
+    }
+    $customer();
+});
+$staff('admin', 'admin', $admin, $domain ? 'admin.'.$domain : null);
+$staff('teknisi', 'technician', $technician, $domain ? 'teknisi.'.$domain : null);
 
-// Figma Master Artboard Canvas & HTML-to-Design Pack
-Route::get('/figma-canvas', function () {
-    return response()->file(public_path('html-to-design/00_master_figma_artboards.html'));
-})->name('figma.canvas');
+Route::group([
+    'domain' => $domain ? 'demo.'.$domain : null,
+    'prefix' => $domain ? '' : 'demo',
+    'as' => 'demo.',
+], function () use ($customer, $staff, $admin, $technician) {
+    Route::get('/', function () {
+        $orders = \App\Models\ServiceOrder::with(['customer', 'technician', 'invoice'])
+            ->latest()
+            ->take(8)
+            ->get();
 
-Route::get('/html-to-design', function () {
-    return response()->file(public_path('html-to-design/index.html'));
-})->name('html.to.design');
+        $staff = \App\Models\User::whereIn('role', ['admin', 'technician'])
+            ->orderBy('role')
+            ->get(['id', 'name', 'email', 'role']);
 
-// FigCraft Interactive Prototype Studio & Connected Wires
-Route::get('/figcraft', function () {
-    return response()->file(public_path('html-to-design/figcraft_prototype.html'));
-})->name('figcraft');
+        $stats = [
+            'orders' => \App\Models\ServiceOrder::count(),
+            'branches' => \App\Models\Branch::count(),
+            'addons' => \App\Models\ServiceAddon::count(),
+            'spareparts' => \App\Models\Sparepart::count(),
+        ];
 
-Route::get('/figcraft-prototype', function () {
-    return response()->file(public_path('html-to-design/figcraft_prototype.html'));
-})->name('figcraft.prototype');
+        return view('demo', compact('orders', 'staff', 'stats'));
+    })->name('index');
 
-Route::get('/figcraft/download', function () {
-    return response()->download(public_path('html-to-design/sercomp_master_prototype.figcraft'), 'sercomp_master_prototype.figcraft');
-})->name('figcraft.download');
+    Route::get('/beranda', fn () => view('landing'))->name('landing');
+    $customer();
+    $staff('admin', 'admin', $admin);
+    $staff('teknisi', 'technician', $technician);
+
+    // Only simulations may mark a mock payment successful or advance the SLA clock.
+    Route::post('/user-panel/{ticket}/pay-qris', [TrackingController::class, 'payQris'])->name('user.payQris');
+    Route::post('/admin/meja-kerja/{ticket}/trigger-sla', [ServiceOrderController::class, 'triggerSla'])->middleware(['auth', 'role:admin'])->name('admin.triggerSla');
+    Route::post('/teknisi/meja-kerja/{ticket}/trigger-sla', [ServiceOrderController::class, 'triggerSla'])->middleware(['auth', 'role:technician'])->name('admin.workbench.triggerSla');
+
+    // Academic Prototype Showcase Portal
+    Route::get('/portal', function () {
+        return view('portal');
+    })->name('portal');
+
+    // Figma Master Artboard Canvas & HTML-to-Design Pack
+    Route::get('/figma-canvas', function () {
+        return response()->file(public_path('html-to-design/00_master_figma_artboards.html'));
+    })->name('figma.canvas');
+
+    Route::get('/html-to-design', function () {
+        return response()->file(public_path('html-to-design/index.html'));
+    })->name('html.to.design');
+
+    // FigCraft Interactive Prototype Studio & Connected Wires
+    Route::get('/figcraft', function () {
+        return response()->file(public_path('html-to-design/figcraft_prototype.html'));
+    })->name('figcraft');
+
+    Route::get('/figcraft-prototype', function () {
+        return response()->file(public_path('html-to-design/figcraft_prototype.html'));
+    })->name('figcraft.prototype');
+
+    Route::get('/figcraft/download', function () {
+        return response()->download(public_path('html-to-design/sercomp_master_prototype.figcraft'), 'sercomp_master_prototype.figcraft');
+    })->name('figcraft.download');
+});

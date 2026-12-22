@@ -26,7 +26,7 @@
     editStock: 0,
     editPrice: 0,
     openEdit(id, code, name, cat, stock, price) {
-      this.editAction = '{{ url('/admin/sparepart') }}/' + id;
+      this.editAction = '{{ portal_route('admin.sparepart.index') }}/' + id;
       this.editCode = code;
       this.editName = name;
       this.editCategory = cat;
@@ -143,7 +143,7 @@
     <div x-show="addModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 p-4 backdrop-blur-xs">
       <div @click.outside="addModal = false" class="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900">
         <h3 class="text-base font-bold text-gray-900 dark:text-white">Tambah Item Suku Cadang Baru</h3>
-        <form action="{{ route('admin.sparepart.store') }}" method="POST" class="mt-4 space-y-4 text-xs">
+        <form action="{{ portal_route('admin.sparepart.store') }}" method="POST" class="mt-4 space-y-4 text-xs">
           @csrf
           <div>
             <label class="mb-1 block font-semibold text-gray-600 uppercase dark:text-gray-300">Kode Part (SKU)</label>

@@ -16,35 +16,19 @@ class EnsureRole
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (!auth()->check()) {
-            if ($request->expectsJson()) {
-                return response()->json(['message' => 'Unauthenticated.'], 401);
-            }
-            return redirect()->route('teknisi.login')
-                ->withErrors(['tech_id' => 'Silakan masuk terlebih dahulu dengan akun staf.']);
-        }
+        $user = $request->user();
 
-        $user = auth()->user();
-
-        if (!$user->is_active || (!empty($roles) && !in_array($user->role, $roles))) {
-            if ($request->expectsJson()) {
-                return response()->json(['message' => 'Forbidden. Role akses tidak diizinkan.'], 403);
-            }
-
-            // Arahkan ke dashboard yang sesuai role jika sudah login
-            if ($user->role === 'technician') {
-                return redirect()->route('teknisi.dashboard')
-                    ->withErrors(['error' => 'Akses ditolak. Halaman tersebut khusus Admin Workshop.']);
-            } elseif ($user->role === 'admin') {
-                return redirect()->route('admin.dashboard');
-            }
-
+        if (! $user || ! $user->is_active) {
             auth()->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-            return redirect()->route('teknisi.login')
-                ->withErrors(['tech_id' => 'Akses ditolak untuk peran akun Anda.']);
+
+            return $request->expectsJson()
+                ? response()->json(['message' => 'Unauthenticated.'], 401)
+                : redirect(portal_route(staff_portal().'.login'));
         }
+
+        abort_unless(in_array($user->role, $roles, true), 403);
 
         return $next($request);
     }

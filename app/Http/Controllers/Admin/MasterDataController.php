@@ -75,7 +75,7 @@ class MasterDataController extends Controller
             'description' => $validated['description'] ?? null,
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'categories'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'categories']))
             ->with('success', "Kategori '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -95,7 +95,7 @@ class MasterDataController extends Controller
             'description' => $validated['description'] ?? null,
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'categories'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'categories']))
             ->with('success', "Kategori '{$category->name}' berhasil diperbarui.");
     }
 
@@ -107,7 +107,7 @@ class MasterDataController extends Controller
         }
         $category->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'categories'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'categories']))
             ->with('success', 'Kategori berhasil dihapus.');
     }
 
@@ -132,7 +132,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active', true),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'addons'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'addons']))
             ->with('success', "Layanan Add-on '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -153,7 +153,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'addons'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'addons']))
             ->with('success', "Layanan Add-on '{$addon->name}' berhasil diperbarui.");
     }
 
@@ -161,7 +161,7 @@ class MasterDataController extends Controller
     {
         ServiceAddon::findOrFail($id)->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'addons'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'addons']))
             ->with('success', 'Layanan Add-on berhasil dihapus.');
     }
 
@@ -186,7 +186,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active', true),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'branches'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'branches']))
             ->with('success', "Cabang '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -207,7 +207,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'branches'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'branches']))
             ->with('success', "Cabang '{$branch->name}' berhasil diperbarui.");
     }
 
@@ -215,7 +215,7 @@ class MasterDataController extends Controller
     {
         Branch::findOrFail($id)->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'branches'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'branches']))
             ->with('success', 'Cabang workshop berhasil dihapus.');
     }
 
@@ -245,7 +245,7 @@ class MasterDataController extends Controller
             'is_active' => true,
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'staff'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'staff']))
             ->with('success', "Staf '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -277,7 +277,7 @@ class MasterDataController extends Controller
 
         $staff->update($data);
 
-        return redirect()->route('admin.master.index', ['tab' => 'staff'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'staff']))
             ->with('success', "Data staf '{$staff->name}' berhasil diperbarui.");
     }
 
@@ -305,7 +305,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'statuses'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'statuses']))
             ->with('success', "Status '{$status->name}' berhasil diperbarui.");
     }
 
@@ -330,7 +330,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'statuses'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'statuses']))
             ->with('success', "Status stok '{$ss->name}' berhasil diperbarui.");
     }
 
@@ -353,7 +353,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active', true),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'payment-methods'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'payment-methods']))
             ->with('success', "Metode pembayaran '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -372,7 +372,7 @@ class MasterDataController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'payment-methods'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'payment-methods']))
             ->with('success', "Metode pembayaran '{$pm->name}' berhasil diperbarui.");
     }
 
@@ -380,7 +380,7 @@ class MasterDataController extends Controller
     {
         PaymentMethod::findOrFail($id)->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'payment-methods'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'payment-methods']))
             ->with('success', 'Metode pembayaran berhasil dihapus.');
     }
 
@@ -396,7 +396,7 @@ class MasterDataController extends Controller
         ]);
         LeadSource::create($validated + ['is_active' => true]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'lookups'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'lookups']))
             ->with('success', "Lead Source '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -404,7 +404,7 @@ class MasterDataController extends Controller
     {
         LeadSource::findOrFail($id)->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'lookups'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'lookups']))
             ->with('success', 'Lead Source berhasil dihapus.');
     }
 
@@ -420,7 +420,7 @@ class MasterDataController extends Controller
         ]);
         SymptomCategory::create($validated + ['is_active' => true]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'lookups'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'lookups']))
             ->with('success', "Gejala '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -428,7 +428,7 @@ class MasterDataController extends Controller
     {
         SymptomCategory::findOrFail($id)->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'lookups'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'lookups']))
             ->with('success', 'Kategori gejala berhasil dihapus.');
     }
 
@@ -444,7 +444,7 @@ class MasterDataController extends Controller
         ]);
         FaultCategory::create($validated + ['is_active' => true]);
 
-        return redirect()->route('admin.master.index', ['tab' => 'lookups'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'lookups']))
             ->with('success', "Fault Category '{$validated['name']}' berhasil ditambahkan.");
     }
 
@@ -452,7 +452,7 @@ class MasterDataController extends Controller
     {
         FaultCategory::findOrFail($id)->delete();
 
-        return redirect()->route('admin.master.index', ['tab' => 'lookups'])
+        return redirect(portal_route('admin.master.index', ['tab' => 'lookups']))
             ->with('success', 'Kategori kerusakan berhasil dihapus.');
     }
 }

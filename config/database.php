@@ -31,6 +31,14 @@ return [
 
     'connections' => [
 
+        // Deliberately independent of DB_URL and all live DB_* credentials.
+        'demo' => [
+            'driver' => 'sqlite',
+            'database' => database_path('demo.sqlite'),
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),

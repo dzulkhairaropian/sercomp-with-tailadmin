@@ -54,6 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'domain' => env('SERCOMP_DOMAIN', env('APP_ENV') === 'production' ? 'sercomp.my.id' : null),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

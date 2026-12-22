@@ -12,11 +12,6 @@ class DashboardController extends Controller
 {
     public function index(CrmSegmentationService $crmService)
     {
-        // Jika login sebagai teknisi, arahkan ke dashboard operasional teknisi
-        if (auth()->check() && auth()->user()->role === 'technician') {
-            return redirect()->route('teknisi.dashboard');
-        }
-
         $totalOrders = ServiceOrder::count();
         $inAnalysis = ServiceOrder::whereIn('order_status', ['Booking', 'Di Workshop'])->count();
         $waitingApproval = ServiceOrder::where('order_status', 'Approval Biaya')->count();
@@ -26,15 +21,11 @@ class DashboardController extends Controller
 
         $totalRevenue = Invoice::where('payment_status', 'Paid')->sum('amount_total');
 
-        $activeTicket = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty'])
-            ->where('ticket_no', 'SC-2026-9042')
-            ->first() ?? ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty'])->latest()->first();
-
-        $recentTickets = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'invoice'])->latest()->take(6)->get();
+        $recentTickets = ServiceOrder::with('customer:id,name')->latest()->take(6)->get();
 
         // CRM Pelanggan Overview via CrmSegmentationService
-        $totalCustomers = User::where('role', 'customer')->count();
         $customers = User::where('role', 'customer')->with('orders.invoice')->get();
+        $totalCustomers = $customers->count();
         $counts = $crmService->summarizeCounts($customers);
         $countSetia = $counts['setia'];
         $countAktif = $counts['aktif'];
@@ -48,7 +39,6 @@ class DashboardController extends Controller
             'inProgress',
             'completed',
             'totalRevenue',
-            'activeTicket',
             'recentTickets',
             'totalCustomers',
             'countSetia',
@@ -61,13 +51,6 @@ class DashboardController extends Controller
     {
         $techId = auth()->id();
 
-        // Antrean khusus operasional teknisi: HANYA yang di-assign ke teknisi ini
-        $myActiveOrders = ServiceOrder::with(['customer', 'diagnostic', 'items.sparepart', 'invoice'])
-            ->where('technician_id', $techId)
-            ->whereIn('order_status', ['Di Workshop', 'Reparasi', 'Selesai'])
-            ->latest()
-            ->get();
-
         $queueCheck = ServiceOrder::where('technician_id', $techId)->whereIn('order_status', ['Booking', 'Di Workshop'])->count();
         $queueRepair = ServiceOrder::where('technician_id', $techId)->where('order_status', 'Reparasi')->count();
         $queueDualEvidence = ServiceOrder::where('technician_id', $techId)
@@ -77,14 +60,13 @@ class DashboardController extends Controller
             })->count();
         $myCompletedCount = ServiceOrder::where('technician_id', $techId)->whereIn('order_status', ['Selesai', 'Diserahkan', 'Closed'])->count();
 
-        $recentQueue = ServiceOrder::with(['customer', 'diagnostic'])
-            ->where('technician_id', $techId)
-            ->latest()
+        $recentQueue = ServiceOrder::where('technician_id', $techId)
+            ->whereNotIn('order_status', ['Closed', 'Dibatalkan', 'Diserahkan'])
+            ->oldest()
             ->take(6)
             ->get();
 
         return view('admin.technician-dashboard', compact(
-            'myActiveOrders',
             'queueCheck',
             'queueRepair',
             'queueDualEvidence',

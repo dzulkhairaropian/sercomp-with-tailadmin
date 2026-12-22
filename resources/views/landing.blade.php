@@ -29,7 +29,7 @@
 
     <!-- Centered CTAs -->
     <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-      <a href="{{ url('/booking') }}" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-theme-sm transition hover:bg-brand-600">
+      <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-theme-sm transition hover:bg-brand-600">
         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
         </svg>
@@ -125,7 +125,7 @@
                 </svg>
                 Unit Siap Diserahkan
               </span>
-              <a href="{{ url('/user-panel?ticket=SC-2026-9042') }}" class="hidden items-center gap-1 rounded-lg border border-brand-500 px-3 py-1.5 text-xs font-semibold text-brand-600 transition hover:bg-brand-50 sm:inline-flex">
+              <a href="{{ portal_route('user.panel') }}" class="hidden items-center gap-1 rounded-lg border border-brand-500 px-3 py-1.5 text-xs font-semibold text-brand-600 transition hover:bg-brand-50 sm:inline-flex">
                 <span>Buka Portal</span>
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -314,7 +314,7 @@
           </div>
         </div>
         <div class="lg:col-span-7">
-          <form action="{{ url('/user-panel') }}" method="GET" class="flex flex-col gap-2.5 sm:flex-row">
+          <form action="{{ portal_route('user.panel') }}" method="GET" class="flex flex-col gap-2.5 sm:flex-row">
             <label for="ticketInput" class="sr-only">Nomor Tiket Servis</label>
             <input
               type="text"
@@ -582,7 +582,7 @@
             <span class="block text-[11px] text-slate-500">Tarif Jasa</span>
             <strong class="font-mono text-base font-extrabold text-brand-600">Rp 125.000</strong>
           </div>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
             <span>Pilih</span>
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
@@ -610,7 +610,7 @@
             <span class="block text-[11px] text-slate-500">Jasa Pasang</span>
             <strong class="font-mono text-base font-extrabold text-brand-600">Rp 100.000 <span class="text-xs font-normal text-slate-400">+ Part</span></strong>
           </div>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
             <span>Pilih</span>
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
@@ -638,7 +638,7 @@
             <span class="block text-[11px] text-slate-500">Jasa Kloning</span>
             <strong class="font-mono text-base font-extrabold text-brand-600">Rp 75.000 <span class="text-xs font-normal text-slate-400">+ Part</span></strong>
           </div>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
             <span>Pilih</span>
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
@@ -666,7 +666,7 @@
             <span class="block text-[11px] text-slate-500">Mulai dari</span>
             <strong class="font-mono text-base font-extrabold text-brand-600">Rp 250.000</strong>
           </div>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
             <span>Pilih</span>
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
@@ -694,7 +694,7 @@
             <span class="block text-[11px] text-slate-500">Tarif Rakit</span>
             <strong class="font-mono text-base font-extrabold text-brand-600">Rp 150.000</strong>
           </div>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
             <span>Pilih</span>
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
@@ -722,7 +722,7 @@
             <span class="block text-[11px] text-slate-500">Tarif Layanan</span>
             <strong class="font-mono text-base font-extrabold text-brand-600">Rp 75.000</strong>
           </div>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition group-hover:border-brand-200 group-hover:bg-brand-50 group-hover:text-brand-600">
             <span>Pilih</span>
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
@@ -1042,7 +1042,7 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-3">
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-theme-sm transition hover:bg-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3.5 text-sm font-bold text-white shadow-theme-sm transition hover:bg-brand-600">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
             </svg>

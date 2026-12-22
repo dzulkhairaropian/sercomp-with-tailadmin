@@ -19,16 +19,27 @@ use Illuminate\Support\Facades\DB;
 
 class ServiceOrderController extends Controller
 {
+    private function workshopOrders(): \Illuminate\Database\Eloquent\Builder
+    {
+        return ServiceOrder::query()->when(auth()->user()->role === 'technician',
+            fn ($query) => $query->where('technician_id', auth()->id())
+        );
+    }
+
     public function cashierIndex(Request $request)
     {
         $orders = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'invoice.warranty'])
-            ->whereIn('order_status', ['Selesai', 'Diserahkan', 'Closed'])
+            ->where(fn ($orders) => $orders
+                ->whereIn('order_status', ['Selesai', 'Diserahkan', 'Closed'])
+                ->orWhere(fn ($approved) => $approved
+                    ->where('order_status', 'Approval Biaya')
+                    ->whereHas('diagnostic', fn ($diagnostic) => $diagnostic->where('is_approved_by_user', true))
+                )
+            )
             ->latest()
             ->get();
 
-        $countUnpaidReady = ServiceOrder::where('order_status', 'Selesai')
-            ->whereHas('invoice', fn ($q) => $q->where('payment_status', '!=', 'Paid'))
-            ->count();
+        $countUnpaidReady = $orders->filter(fn ($order) => $order->invoice && $order->invoice->payment_status !== 'Paid')->count();
 
         $countReadyHandover = ServiceOrder::where('order_status', 'Selesai')
             ->where('unit_handed_over', false)
@@ -44,9 +55,13 @@ class ServiceOrderController extends Controller
 
     public function payCashOrPos(Request $request, string $ticketNo, RecordPaymentAction $recordPayment)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with(['invoice.payments', 'customer', 'diagnostic'])
             ->firstOrFail();
+
+        abort_unless($order->invoice && $order->outstanding > 0, 422, 'Tidak ada sisa tagihan.');
+        abort_unless(in_array($order->order_status, ['Selesai', 'Diserahkan', 'Closed'], true)
+            || ($order->order_status === 'Approval Biaya' && $order->is_approved), 422, 'Tiket belum siap dibayar.');
 
         $validated = $request->validate([
             'payment_method' => 'required|string|exists:payment_methods,name',
@@ -81,6 +96,10 @@ class ServiceOrderController extends Controller
         // Jika teknisi, HANYA tampilkan tiket yang ditugaskan ke dirinya
         if ($user && $user->role === 'technician') {
             $query->where('technician_id', $user->id);
+        }
+
+        if ($request->query('negotiation') === 'Requested') {
+            $query->where('negotiation_status', 'Requested');
         }
 
         if ($request->filled('device')) {
@@ -140,15 +159,10 @@ class ServiceOrderController extends Controller
         $ticketNo = $ticketNo ?? $request->query('ticket');
         $relations = ['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'statusHistories.user'];
 
-        if ($ticketNo) {
-            $ticket = ServiceOrder::with($relations)
-                ->byTicketNumber($ticketNo)
-                ->first();
-        } else {
-            $ticket = ServiceOrder::with($relations)
-                ->where('ticket_no', 'SC-2026-9042')
-                ->first() ?? ServiceOrder::with($relations)->latest()->first();
-        }
+        $query = $this->workshopOrders()->with($relations);
+        $ticket = $ticketNo
+            ? $query->byTicketNumber($ticketNo)->firstOrFail()
+            : $query->whereNotIn('order_status', ['Closed', 'Dibatalkan'])->latest()->first();
 
         $spareparts = Sparepart::orderBy('part_name')->get();
         $technicians = auth()->user()?->role === 'admin' ? User::where('role', 'technician')->where('is_active', true)->get() : collect();
@@ -158,7 +172,7 @@ class ServiceOrderController extends Controller
 
     public function assignTechnician(Request $request, string $ticketNo)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)->firstOrFail();
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)->firstOrFail();
 
         $validated = $request->validate([
             'technician_id' => 'required|exists:users,id',
@@ -188,7 +202,7 @@ class ServiceOrderController extends Controller
 
     public function updateDiagnosis(Request $request, string $ticketNo)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with(['diagnostic', 'invoice'])
             ->firstOrFail();
 
@@ -297,7 +311,7 @@ class ServiceOrderController extends Controller
 
     public function complete(Request $request, string $ticketNo)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with('diagnostic')
             ->firstOrFail();
 
@@ -318,10 +332,10 @@ class ServiceOrderController extends Controller
         $diagnostic = $order->diagnostic ?? new Diagnostic(['service_order_id' => $order->id]);
 
         if ($request->hasFile('evidence_running_test')) {
-            $diagnostic->evidence_running_test_photo = $request->file('evidence_running_test')->store('evidence', 'public');
+            $diagnostic->evidence_running_test_photo = $request->file('evidence_running_test')->store(is_demo() ? 'demo/evidence' : 'evidence', 'public');
         }
         if ($request->hasFile('evidence_replaced_part')) {
-            $diagnostic->evidence_replaced_part_photo = $request->file('evidence_replaced_part')->store('evidence', 'public');
+            $diagnostic->evidence_replaced_part_photo = $request->file('evidence_replaced_part')->store(is_demo() ? 'demo/evidence' : 'evidence', 'public');
         }
         $diagnostic->save();
 
@@ -341,7 +355,7 @@ class ServiceOrderController extends Controller
 
     public function handover(Request $request, string $ticketNo)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)->firstOrFail();
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)->firstOrFail();
 
         if (! $order->statusEnum()->canTransitionTo(OrderStatus::Diserahkan)) {
             $msg = "Unit berstatus '{$order->order_status}' belum siap untuk serah terima.";
@@ -379,7 +393,7 @@ class ServiceOrderController extends Controller
 
     public function resolveNegotiation(Request $request, string $ticketNo)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with(['diagnostic', 'invoice'])
             ->firstOrFail();
 
@@ -436,7 +450,7 @@ class ServiceOrderController extends Controller
 
     public function triggerSla(Request $request, string $ticketNo, WarrantyService $warrantyService)
     {
-        $order = ServiceOrder::byTicketNumber($ticketNo)
+        $order = $this->workshopOrders()->byTicketNumber($ticketNo)
             ->with('invoice.warranty')
             ->firstOrFail();
 

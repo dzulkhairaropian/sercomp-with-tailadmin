@@ -14,21 +14,23 @@ class TrackingController extends Controller
 {
     public function index(Request $request)
     {
-        $ticketNo = $request->query('ticket');
+        $request->validate(['ticket' => 'nullable|string|max:64']);
+        $ticketNo = trim((string) $request->query('ticket'));
+        $ticket = $ticketNo === '' ? null : ServiceOrder::with([
+            'customer', 'technician:id,name', 'diagnostic', 'items.sparepart:id,part_code',
+            'invoice.warranty', 'invoice.payments',
+        ])->byTicketNumber($ticketNo)->first();
 
-        if ($ticketNo) {
-            $ticketNoClean = ltrim($ticketNo, '#');
-            $ticket = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'invoice.payments'])
-                ->where('ticket_no', $ticketNoClean)
-                ->orWhere('ticket_no', '#'.$ticketNoClean)
-                ->first();
-        } else {
-            $ticket = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'invoice.payments'])
-                ->latest()
-                ->first();
-        }
+        $ticket?->makeHidden(['security_pin', 'customer_phone', 'customer_email', 'customer', 'pickup_address']);
+        $ticket?->diagnostic?->setVisible(['evidence_running_test_photo', 'evidence_replaced_part_photo', 'admin_notes']);
+        $ticket?->items->makeHidden(['cost_price', 'margin_total']);
+        $ticket?->invoice?->payments->makeHidden(['notes', 'received_by']);
 
         $isVerified = $ticket ? ($request->session()->get('verified_ticket_'.$ticket->ticket_no) === true) : false;
+
+        if (! $isVerified) {
+            $ticket?->makeHidden('signature_data');
+        }
 
         return view('user-panel', compact('ticket', 'isVerified'));
     }
@@ -98,7 +100,7 @@ class TrackingController extends Controller
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Estimasi biaya berhasil disetujui. Silakan lanjutkan pembayaran QRIS.',
+                'message' => 'Estimasi biaya berhasil disetujui.',
                 'ticket' => $order,
             ]);
         }

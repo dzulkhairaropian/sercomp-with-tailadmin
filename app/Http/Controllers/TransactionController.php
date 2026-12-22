@@ -4,11 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\ServiceOrder;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class TransactionController extends Controller
 {
-    public function show(Request $request): View
+    public function show(Request $request)
     {
         $ticketNo = $request->query('ticket');
 
@@ -16,7 +15,7 @@ class TransactionController extends Controller
             $ticketNoClean = ltrim($ticketNo, '#');
             $ticket = ServiceOrder::with([
                 'customer',
-                'technician',
+                'diagnostic',
                 'items.sparepart',
                 'invoice.payments',
                 'invoice.warranty',
@@ -25,23 +24,10 @@ class TransactionController extends Controller
                 ->orWhere('ticket_no', '#'.$ticketNoClean)
                 ->first();
         } else {
-            $ticket = ServiceOrder::with([
-                'customer',
-                'technician',
-                'items.sparepart',
-                'invoice.payments',
-                'invoice.warranty',
-            ])
-                ->where('ticket_no', 'SC-2026-9042')
-                ->first()
-                ?? ServiceOrder::with([
-                    'customer',
-                    'technician',
-                    'items.sparepart',
-                    'invoice.payments',
-                    'invoice.warranty',
-                ])->latest()->first();
+            return redirect(portal_route('user.panel'));
         }
+
+        abort_unless($ticket, 404);
 
         return view('riwayat-transaksi', compact('ticket'));
     }

@@ -43,6 +43,10 @@ class NotificationService
      */
     protected static function dispatchEmail(ServiceOrder $order, string $subject, string $headline, string $message): void
     {
+        if (is_demo()) {
+            return;
+        }
+
         $email = $order->customer?->email;
         if (! empty($email) && ! str_contains($email, '@guest.sercomp.id')) {
             try {
@@ -69,7 +73,7 @@ class NotificationService
     public static function notifyBookingCreated(ServiceOrder $order): array
     {
         $customerName = $order->customer?->name ?? 'Pelanggan';
-        $trackingUrl = url('/user-panel?ticket='.$order->ticket_no);
+        $trackingUrl = portal_route('user.panel', ['ticket' => $order->ticket_no]);
 
         $waMessage = "Halo {$customerName}, reservasi servis komputer Anda di SerComp berhasil terdaftar!\n\n"
             ."📌 No. Tiket: *{$order->ticket_no}*\n"
@@ -101,7 +105,7 @@ class NotificationService
     public static function notifyEstimateReady(ServiceOrder $order): array
     {
         $customerName = $order->customer?->name ?? 'Pelanggan';
-        $trackingUrl = url('/user-panel?ticket='.$order->ticket_no);
+        $trackingUrl = portal_route('user.panel', ['ticket' => $order->ticket_no]);
         $total = number_format($order->diagnostic?->net_total_cost ?? 0, 0, ',', '.');
         $labor = number_format($order->diagnostic?->labor_cost ?? 0, 0, ',', '.');
         $parts = number_format($order->diagnostic?->parts_cost ?? 0, 0, ',', '.');
@@ -144,7 +148,7 @@ class NotificationService
             .'💰 Total Estimasi Saat Ini: Rp '.number_format($order->diagnostic?->net_total_cost ?? 0, 0, ',', '.')."\n"
             ."🏷️ Tawaran/Budget Pelanggan: Rp {$budget}\n"
             ."📝 Catatan Nego: \"{$order->negotiation_notes}\"\n\n"
-            .'Silakan tinjau di panel admin: '.url('/teknisi/meja-kerja/'.$order->ticket_no);
+            .'Silakan tinjau di panel admin: '.portal_route('admin.meja-kerja', ['ticket' => $order->ticket_no]);
 
         self::dispatchEmail(
             $order,
@@ -167,7 +171,7 @@ class NotificationService
     public static function notifyNegotiationResolved(ServiceOrder $order, bool $approved): array
     {
         $customerName = $order->customer?->name ?? 'Pelanggan';
-        $trackingUrl = url('/user-panel?ticket='.$order->ticket_no);
+        $trackingUrl = portal_route('user.panel', ['ticket' => $order->ticket_no]);
         $total = number_format($order->diagnostic?->net_total_cost ?? 0, 0, ',', '.');
 
         if ($approved) {
@@ -205,7 +209,7 @@ class NotificationService
     public static function notifyOrderCompleted(ServiceOrder $order): array
     {
         $customerName = $order->customer?->name ?? 'Pelanggan';
-        $trackingUrl = url('/user-panel?ticket='.$order->ticket_no);
+        $trackingUrl = portal_route('user.panel', ['ticket' => $order->ticket_no]);
 
         $waMessage = "Halo {$customerName}, perbaikan unit *{$order->device_type} {$order->device_brand}* (Tiket *{$order->ticket_no}*) telah SELESAI!\n\n"
             ."✅ Unit lolos running test performa normal & suhu stabil.\n"
@@ -233,7 +237,7 @@ class NotificationService
     public static function notifyOrderHandedOver(ServiceOrder $order): array
     {
         $customerName = $order->customer?->name ?? 'Pelanggan';
-        $trackingUrl = url('/user-panel?ticket='.$order->ticket_no);
+        $trackingUrl = portal_route('user.panel', ['ticket' => $order->ticket_no]);
         $courier = $order->courier_name ?? 'Kurir Workshop';
         $receiver = $order->receiver_name ?? $customerName;
 
@@ -265,7 +269,7 @@ class NotificationService
         $customerName = $order->customer?->name ?? 'Pelanggan';
         $amount = number_format($order->invoice?->amount_total ?? 0, 0, ',', '.');
         $method = $order->invoice?->payment_method ?? 'Kasir / QRIS';
-        $invoiceUrl = url('/invoice?ticket='.$order->ticket_no);
+        $invoiceUrl = portal_route('invoice', ['ticket' => $order->ticket_no]);
 
         $waMessage = "Halo {$customerName}, pembayaran untuk tiket *{$order->ticket_no}* sebesar *Rp {$amount}* via *{$method}* telah kami terima.\n\n"
             ."📄 Faktur Invoice A4: {$invoiceUrl}\n\n"

@@ -2,27 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    /**
-     * Tampilkan halaman login khusus teknisi & admin workshop.
-     */
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('admin.teknisi');
+            $portal = Auth::user()->role === 'admin' ? 'admin' : 'teknisi';
+
+            if ($portal === staff_portal()) {
+                return redirect(portal_route($portal.'.dashboard'));
+            }
         }
 
         return view('auth.login-teknisi');
     }
 
-    /**
-     * Proses autentikasi staf teknisi via ID Karyawan atau Email.
-     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -30,42 +27,34 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        $loginInput = $credentials['tech_id'];
+        $login = $credentials['tech_id'];
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'tech_code';
+        $portal = staff_portal();
 
-        // Cek login via ID Karyawan (tech_code) atau Email
-        $field = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'tech_code';
-
-        if (Auth::attempt([$field => $loginInput, 'password' => $credentials['password'], 'is_active' => true], $request->boolean('remember'))) {
-            $user = Auth::user();
-            if (!in_array($user->role, ['technician', 'admin'])) {
-                Auth::logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-                return back()->withErrors([
-                    'tech_id' => 'Akses ditolak. Portal ini khusus untuk staf teknisi dan admin workshop.',
-                ])->onlyInput('tech_id');
-            }
-            $request->session()->regenerate();
-            $targetRoute = $user->role === 'admin' ? route('admin.dashboard') : route('teknisi.dashboard');
-            return redirect()->intended($targetRoute)
-                ->with('success', 'Selamat datang di Panel SerComp, ' . $user->name . ' (' . ucfirst($user->role) . ')!');
+        if (! Auth::attempt([
+            $field => $login,
+            'password' => $credentials['password'],
+            'is_active' => true,
+            'role' => $portal === 'admin' ? 'admin' : 'technician',
+        ])) {
+            return redirect(portal_route($portal.'.login'))
+                ->withErrors(['tech_id' => 'Periksa ID, kata sandi, dan pilihan portal Anda.'])
+                ->onlyInput('tech_id');
         }
 
-        return back()->withErrors([
-            'tech_id' => 'Kredensial ID Teknisi atau kata sandi tidak cocok.',
-        ])->onlyInput('tech_id');
+        $request->session()->regenerate();
+
+        return redirect()->intended(portal_route($portal.'.dashboard'))
+            ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
     }
 
-    /**
-     * Logout teknisi dari sistem workshop.
-     */
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('teknisi.login')
-            ->with('info', 'Anda telah berhasil keluar dari sistem workshop.');
+        return redirect(portal_route(staff_portal().'.login'))
+            ->with('info', 'Anda telah keluar dari sistem workshop.');
     }
 }

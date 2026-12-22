@@ -20,7 +20,7 @@ class ServiceOrderMail extends Mailable
         public string $detailMessage,
         public ?string $actionUrl = null
     ) {
-        $this->actionUrl = $actionUrl ?? url('/user-panel?ticket=' . $this->order->ticket_no);
+        $this->actionUrl = $actionUrl ?? portal_route('user.panel', ['ticket' => $this->order->ticket_no]);
     }
 
     public function envelope(): Envelope

@@ -8,7 +8,7 @@
   <button type="button" @click="$dispatch('open-add-customer')" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-4 py-2 text-xs font-semibold text-white shadow-theme-xs transition hover:bg-brand-600">
     + Tambah Akun Pelanggan
   </button>
-  <a href="{{ route('admin.bi.export') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 shadow-theme-xs transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
+  <a href="{{ portal_route('admin.bi.export') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 shadow-theme-xs transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
     Export Dataset BI (.csv)
   </a>
 @endsection
@@ -47,7 +47,7 @@
 
   <!-- Filter & Search -->
   <div class="mb-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-theme-xs dark:border-gray-800 dark:bg-gray-950">
-    <form action="{{ route('admin.crm') }}" method="GET" class="grid grid-cols-1 gap-3 md:grid-cols-12">
+    <form action="{{ portal_route('admin.crm') }}" method="GET" class="grid grid-cols-1 gap-3 md:grid-cols-12">
       <div class="md:col-span-5">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama pelanggan, perusahaan, telepon..." class="h-10 w-full rounded-xl border border-gray-200 bg-gray-50 px-3.5 text-xs text-gray-800 focus:border-brand-500 focus:bg-white focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white" />
       </div>
@@ -67,7 +67,7 @@
         </select>
       </div>
       <div class="flex items-center md:col-span-1 md:justify-end">
-        <a href="{{ route('admin.crm') }}" class="rounded-xl border border-gray-200 px-3.5 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Reset</a>
+        <a href="{{ portal_route('admin.crm') }}" class="rounded-xl border border-gray-200 px-3.5 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300">Reset</a>
       </div>
     </form>
   </div>
@@ -163,7 +163,7 @@
   <div x-show="addCustomerModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 p-4 backdrop-blur-xs">
     <div @click.outside="addCustomerModal = false" class="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900">
       <h3 class="text-base font-bold text-gray-900 dark:text-white">Tambah Akun Pelanggan Khusus</h3>
-      <form action="{{ route('admin.crm.store') }}" method="POST" class="mt-4 space-y-4 text-xs">
+      <form action="{{ portal_route('admin.crm.store') }}" method="POST" class="mt-4 space-y-4 text-xs">
         @csrf
         <div>
           <label class="mb-1.5 block font-semibold text-gray-600 uppercase dark:text-gray-300">Tipe Pelanggan</label>

@@ -20,7 +20,8 @@
     $watch('darkMode', val => localStorage.setItem('darkMode', JSON.stringify(val)));
   "
   :class="{ 'dark bg-gray-900': darkMode === true }"
-  class="bg-gray-50 text-gray-800 antialiased dark:bg-gray-900 dark:text-gray-100"
+  @keydown.escape.window="mobileSidebar = false; userDropdown = false"
+  class="portal bg-gray-50 text-gray-800 antialiased dark:bg-gray-900 dark:text-gray-100"
 >
   <div class="flex h-screen overflow-hidden">
     <!-- Mobile Backdrop -->
@@ -35,9 +36,9 @@
     <aside
       :class="[
         mobileSidebar ? 'translate-x-0' : '-translate-x-full xl:translate-x-0',
-        sidebarToggle ? 'xl:w-20' : 'xl:w-72'
+        sidebarToggle ? 'xl:w-[90px]' : 'xl:w-[290px]'
       ]"
-      class="fixed top-0 left-0 z-50 flex h-screen w-72 flex-col border-r border-gray-200 bg-white px-4 transition-all duration-300 xl:static dark:border-gray-800 dark:bg-gray-950"
+      x-cloak class="fixed top-0 left-0 z-50 flex h-screen w-72 shrink-0 flex-col border-r border-gray-200 bg-white px-4 transition-all duration-300 xl:static dark:border-gray-800 dark:bg-gray-950"
     >
       <!-- Sidebar Brand -->
       <div
@@ -45,7 +46,7 @@
         class="flex items-center gap-3 border-b border-gray-100 py-5 dark:border-gray-800"
       >
         <a
-          href="{{ auth()->user()?->role === 'admin' ? route('admin.dashboard') : route('teknisi.dashboard') }}"
+          href="{{ auth()->user()?->role === 'admin' ? portal_route('admin.dashboard') : portal_route('teknisi.dashboard') }}"
           class="flex items-center gap-3"
         >
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500 font-mono text-sm font-extrabold text-white shadow-sm">
@@ -56,7 +57,7 @@
               Ser<span class="text-brand-500">Comp</span>
             </span>
             <span class="block text-[10px] font-bold tracking-wider text-gray-400 uppercase">
-              {{ auth()->user()?->role === 'admin' ? 'TailAdmin Workshop' : 'Panel Teknisi' }}
+              {{ auth()->user()?->role === 'admin' ? 'Panel Admin' : 'Panel Teknisi' }}
             </span>
           </div>
         </a>
@@ -74,36 +75,36 @@
       <div class="no-scrollbar flex flex-1 flex-col overflow-y-auto py-5">
         <nav class="space-y-6">
           <div>
-            <h3 class="mb-3 px-3 text-[11px] font-bold tracking-wider text-gray-400 uppercase" :class="sidebarToggle ? 'xl:hidden' : ''">
+            <h3 class="mb-3 px-3 text-xs font-medium tracking-wide text-gray-400 uppercase" :class="sidebarToggle ? 'xl:hidden' : ''">
               {{ auth()->user()?->role === 'admin' ? 'Administrasi & Bisnis' : 'Operasional Teknisi' }}
             </h3>
             <ul class="space-y-1">
               @if(auth()->user()?->role === 'admin')
                 <li>
-                  <a href="{{ route('admin.dashboard') }}" class="menu-item {{ request()->is('admin') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Dashboard" href="{{ portal_route('admin.dashboard') }}" class="menu-item {{ request()->routeIs('admin.dashboard', 'demo.admin.dashboard') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Dashboard Eksekutif</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Dashboard</span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.meja-kerja') }}" class="menu-item {{ request()->is('admin/meja-kerja*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Meja kerja" href="{{ portal_route('admin.meja-kerja') }}" class="menu-item {{ request()->routeIs('admin.meja-kerja', 'demo.admin.meja-kerja') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Estimasi & Persetujuan</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Meja kerja</span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.servis.list') }}" class="menu-item {{ request()->is('admin/servis*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Daftar servis" href="{{ portal_route('admin.servis.list') }}" class="menu-item {{ request()->routeIs('admin.servis.list', 'demo.admin.servis.list') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Daftar Servis Unit</span>
+                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Daftar servis</span>
                     <span :class="sidebarToggle ? 'xl:hidden' : ''" class="rounded-full bg-brand-500 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                       {{ \App\Models\ServiceOrder::count() }}
                     </span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.kasir') }}" class="menu-item {{ request()->is('admin/kasir*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Kasir dan serah terima" href="{{ portal_route('admin.kasir') }}" class="menu-item {{ request()->routeIs('admin.kasir', 'demo.admin.kasir') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
-                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Kasir & Serah Terima</span>
+                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Kasir dan serah terima</span>
                     @php $readyCount = \App\Models\ServiceOrder::whereIn('order_status', ['Selesai', 'Diserahkan'])->count(); @endphp
                     @if($readyCount > 0)
                       <span :class="sidebarToggle ? 'xl:hidden' : ''" class="rounded-full bg-gray-200 px-2 py-0.5 font-mono text-[11px] font-bold text-gray-800 dark:bg-gray-800 dark:text-gray-200">{{ $readyCount }}</span>
@@ -111,29 +112,29 @@
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.crm') }}" class="menu-item {{ request()->is('admin/crm*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Pelanggan" href="{{ portal_route('admin.crm') }}" class="menu-item {{ request()->routeIs('admin.crm', 'demo.admin.crm') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Pelanggan & CRM</span>
+                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Pelanggan</span>
                     <span :class="sidebarToggle ? 'xl:hidden' : ''" class="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:bg-gray-800 dark:text-gray-400">BI</span>
                   </a>
                 </li>
               @else
                 <li>
-                  <a href="{{ route('teknisi.dashboard') }}" class="menu-item {{ request()->is('teknisi') || request()->is('teknisi/dashboard') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Dashboard" href="{{ portal_route('teknisi.dashboard') }}" class="menu-item {{ request()->routeIs('teknisi.dashboard', 'admin.teknisi', 'demo.teknisi.dashboard', 'demo.admin.teknisi') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Dashboard Teknisi</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Dashboard</span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.workbench') }}" class="menu-item {{ request()->is('teknisi/meja-kerja*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Meja kerja" href="{{ portal_route('admin.workbench') }}" class="menu-item {{ request()->routeIs('admin.workbench', 'demo.admin.workbench') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Meja Kerja Diagnosa</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Meja kerja</span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.servis') }}" class="menu-item {{ request()->is('teknisi/servis*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Antrean servis" href="{{ portal_route('admin.servis') }}" class="menu-item {{ request()->routeIs('admin.servis', 'demo.admin.servis') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Antrean Servis Unit</span>
+                    <span class="flex-1" :class="sidebarToggle ? 'xl:hidden' : ''">Antrean servis</span>
                     <span :class="sidebarToggle ? 'xl:hidden' : ''" class="rounded-full bg-brand-500 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
                       {{ \App\Models\ServiceOrder::where('technician_id', auth()->id())->count() }}
                     </span>
@@ -144,34 +145,34 @@
           </div>
 
           <div>
-            <h3 class="mb-3 px-3 text-[11px] font-bold tracking-wider text-gray-400 uppercase" :class="sidebarToggle ? 'xl:hidden' : ''">
+            <h3 class="mb-3 px-3 text-xs font-medium tracking-wide text-gray-400 uppercase" :class="sidebarToggle ? 'xl:hidden' : ''">
               {{ auth()->user()?->role === 'admin' ? 'Master Data & Analitik' : 'Operasional Workshop' }}
             </h3>
             <ul class="space-y-1">
               @if(auth()->user()?->role === 'admin')
                 <li>
-                  <a href="{{ route('admin.master.index') }}" class="menu-item {{ request()->is('admin/master-data*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Data master" href="{{ portal_route('admin.master.index') }}" class="menu-item {{ request()->routeIs('admin.master.*', 'demo.admin.master.*') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Master Data Modular</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Data master</span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.sparepart.index') }}" class="menu-item {{ request()->is('admin/sparepart*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Stok suku cadang" href="{{ portal_route('admin.sparepart.index') }}" class="menu-item {{ request()->routeIs('admin.sparepart.index', 'demo.admin.sparepart.index') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Stok Suku Cadang</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Stok suku cadang</span>
                   </a>
                 </li>
                 <li>
-                  <a href="{{ route('admin.bi.export') }}" class="menu-item menu-item-inactive">
+                  <a title="Ekspor CSV" href="{{ portal_route('admin.bi.export') }}" class="menu-item menu-item-inactive">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Export Dataset BI (.csv)</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Ekspor CSV</span>
                   </a>
                 </li>
               @else
                 <li>
-                  <a href="{{ route('admin.sparepart') }}" class="menu-item {{ request()->is('teknisi/sparepart*') ? 'menu-item-active' : 'menu-item-inactive' }}">
+                  <a title="Cek Stok suku cadang" href="{{ portal_route('admin.sparepart') }}" class="menu-item {{ request()->routeIs('admin.sparepart', 'demo.admin.sparepart') ? 'menu-item-active' : 'menu-item-inactive' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Cek Stok Suku Cadang</span>
+                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Cek Stok suku cadang</span>
                   </a>
                 </li>
               @endif
@@ -179,26 +180,18 @@
           </div>
 
           <div>
-            <h3 class="mb-3 px-3 text-[11px] font-bold tracking-wider text-gray-400 uppercase" :class="sidebarToggle ? 'xl:hidden' : ''">
+            <h3 class="mb-3 px-3 text-xs font-medium tracking-wide text-gray-400 uppercase" :class="sidebarToggle ? 'xl:hidden' : ''">
               Tautan Eksternal
             </h3>
             <ul class="space-y-1">
-              @if(auth()->user()?->role === 'admin')
-                <li>
-                  <a href="{{ url('/invoice') }}" target="_blank" rel="noopener noreferrer" class="menu-item menu-item-inactive">
-                    <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                    <span :class="sidebarToggle ? 'xl:hidden' : ''">Faktur Invoice A4</span>
-                  </a>
-                </li>
-              @endif
               <li>
-                <a href="{{ url('/user-panel') }}" target="_blank" rel="noopener noreferrer" class="menu-item menu-item-inactive">
+                <a title="Mode Pelanggan" href="{{ portal_route('user.panel') }}" target="_blank" rel="noopener noreferrer" class="menu-item menu-item-inactive">
                   <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                   <span :class="sidebarToggle ? 'xl:hidden' : ''">Mode Pelanggan</span>
                 </a>
               </li>
               <li>
-                <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="menu-item menu-item-inactive">
+                <a title="Website Utama" href="{{ portal_route('landing') }}" target="_blank" rel="noopener noreferrer" class="menu-item menu-item-inactive">
                   <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
                   <span :class="sidebarToggle ? 'xl:hidden' : ''">Website Utama</span>
                 </a>
@@ -208,7 +201,7 @@
         </nav>
 
         <div class="mt-auto pt-6">
-          <form action="{{ route('teknisi.logout') }}" method="POST">
+          <form action="{{ portal_route(staff_portal().'.logout') }}" method="POST">
             @csrf
             <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/40">
               <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -245,22 +238,31 @@
               <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h16"/></svg>
             </button>
 
-            <div class="hidden items-center gap-2 sm:flex">
-              <span class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-600 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300">
-                <svg class="h-3.5 w-3.5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                {{ date('d M Y') }}
-              </span>
-            </div>
+            <form action="{{ portal_route(staff_portal() === 'admin' ? 'admin.servis.list' : 'admin.servis') }}"
+                  method="get" role="search" class="relative hidden md:block"
+                  @keydown.window.ctrl.k.prevent="$refs.query.focus()" @keydown.window.meta.k.prevent="$refs.query.focus()">
+              <button type="submit" aria-label="Cari servis" class="absolute inset-y-0 left-4 text-gray-400">
+                <x-portal-icon name="search" class="size-5"/>
+              </button>
+              <input type="search" name="search" x-ref="query" aria-label="Cari tiket, perangkat, atau pelanggan"
+                     value="{{ request('search') }}" placeholder="Cari tiket, perangkat, atau pelanggan"
+                     class="portal-input border-gray-200 pl-12 lg:w-[405px] lg:pr-20">
+              <kbd class="pointer-events-none absolute top-2 right-2 hidden rounded-md border border-gray-200 px-2 py-1 font-sans text-xs text-gray-500 lg:block dark:border-gray-700 dark:text-gray-400">Ctrl K</kbd>
+            </form>
+            <span class="text-lg font-semibold md:hidden">Ser<span class="text-brand-500">Comp</span></span>
           </div>
 
           <!-- Header Right -->
           <div class="flex items-center gap-3">
+            @if(is_demo())
+              <a class="rounded-full bg-warning-50 px-3 py-1 text-xs font-medium text-amber-800" href="{{ portal_route('demo.index') }}">Demo</a>
+            @endif
             <!-- Dark Mode Toggle -->
             <button
               type="button"
               @click="darkMode = !darkMode"
               class="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800"
-              title="Toggle Dark Mode"
+              aria-label="Ubah tema"
             >
               <svg x-show="!darkMode" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
               <svg x-show="darkMode" x-cloak class="h-5 w-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -270,14 +272,14 @@
             <div class="relative" @click.outside="userDropdown = false">
               <button
                 type="button"
-                @click="userDropdown = !userDropdown"
-                class="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white px-2.5 py-1.5 text-left transition hover:bg-gray-50 dark:border-gray-800 dark:bg-gray-900 dark:hover:bg-gray-800"
+                @click="userDropdown = !userDropdown" aria-label="Menu akun" :aria-expanded="userDropdown"
+                class="flex items-center gap-2.5 text-left"
               >
-                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">
+                <div class="flex size-10 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-600">
                   {{ strtoupper(substr(auth()->user()?->name ?? 'ST', 0, 2)) }}
                 </div>
-                <div class="hidden text-left md:block">
-                  <span class="block text-xs font-semibold text-gray-800 dark:text-white">{{ auth()->user()?->name ?? 'Staf Teknisi' }}</span>
+                <div class="hidden max-w-36 truncate text-left lg:block">
+                  <span class="block truncate text-sm font-medium text-gray-800 dark:text-white">{{ auth()->user()?->name ?? 'Staf Teknisi' }}</span>
                   <span class="block text-[10px] text-gray-500 uppercase dark:text-gray-400">{{ auth()->user()?->role ?? 'staff' }}</span>
                 </div>
                 <svg class="h-4 w-4 text-gray-400 transition-transform" :class="userDropdown ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -294,10 +296,10 @@
                   <p class="text-xs text-gray-500 dark:text-gray-400">{{ auth()->user()?->specialization ?? (auth()->user()?->role === 'admin' ? 'Workshop Manager' : 'Teknisi Workshop') }}</p>
                 </div>
                 <div class="mt-2 space-y-1">
-                  <a href="{{ url('/user-panel') }}" class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+                  <a href="{{ portal_route('user.panel') }}" class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
                     Mode Pelanggan
                   </a>
-                  <form action="{{ route('teknisi.logout') }}" method="POST">
+                  <form action="{{ portal_route(staff_portal().'.logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40">
                       Keluar Sistem
@@ -316,7 +318,7 @@
           <!-- Page Header -->
           <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 class="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl dark:text-white">
+              <h1 class="text-2xl font-semibold tracking-tight text-gray-800 dark:text-white">
                 @yield('page-title', 'Dashboard')
               </h1>
               <p class="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
@@ -355,7 +357,7 @@
       <footer class="border-t border-gray-200 bg-white px-6 py-3.5 text-xs text-gray-500 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400">
         <div class="mx-auto flex max-w-(--breakpoint-2xl) flex-col items-center justify-between gap-2 sm:flex-row">
           <span><strong>&copy; {{ date('Y') }} SerComp Digital Business.</strong> All rights reserved.</span>
-          <span>SerComp Workshop v2.0 &middot; TailAdmin (Tailwind CSS 4)</span>
+          <span>SerComp Workshop</span>
         </div>
       </footer>
     </div>

@@ -7,7 +7,7 @@
   : 'Pemeriksaan fisik meja kerja, identifikasi kerusakan hardware, dan dokumentasi foto dual-evidence running test.')
 
 @section('page-actions')
-  <a href="{{ auth()->user()?->role === 'admin' ? route('admin.servis.list') : route('admin.servis') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
+  <a href="{{ auth()->user()?->role === 'admin' ? portal_route('admin.servis.list') : portal_route('admin.servis') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
     &larr; Kembali ke Daftar Servis
   </a>
 @endsection
@@ -33,6 +33,7 @@
     </div>
   @endif
 
+  @if(is_demo())
   <!-- SLA Automation Banner -->
   <div class="mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-cyan-200 bg-white p-4 shadow-theme-xs sm:flex-row sm:items-center dark:border-cyan-900/40 dark:bg-gray-950">
     <div>
@@ -45,6 +46,8 @@
       Uji Timeout SLA (Auto-Close)
     </button>
   </div>
+
+  @endif
 
   <!-- 2-Column Workspace -->
   <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -191,7 +194,7 @@
               </div>
               <p class="mt-1 italic text-gray-700 dark:text-gray-300">"{{ $ticket->negotiation_notes }}"</p>
             </div>
-            <form action="{{ route('admin.nego.resolve', ['ticket' => $ticket->ticket_no]) }}" method="POST" class="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+            <form action="{{ portal_route('admin.nego.resolve', ['ticket' => $ticket->ticket_no]) }}" method="POST" class="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
               @csrf
               <div>
                 <label class="mb-1 block font-semibold text-gray-700 dark:text-gray-300">Penyesuaian Biaya Jasa (Rp)</label>
@@ -328,7 +331,7 @@
     <div x-show="assignModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 p-4 backdrop-blur-xs">
       <div @click.outside="assignModal = false" class="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900">
         <h3 class="text-base font-bold text-gray-900 dark:text-white">Tugaskan Teknisi Penanggung Jawab</h3>
-        <form action="{{ route('admin.assign.technician', ['ticket' => $ticket->ticket_no]) }}" method="POST" class="mt-4 space-y-4 text-xs">
+        <form action="{{ portal_route('admin.assign.technician', ['ticket' => $ticket->ticket_no]) }}" method="POST" class="mt-4 space-y-4 text-xs">
           @csrf
           <div>
             <label class="mb-1 block font-semibold text-gray-600 uppercase dark:text-gray-300">Pilih Teknisi</label>
@@ -457,7 +460,7 @@
       return;
     }
 
-    const courierEndpoint = '{{ auth()->user()?->role === "admin" ? url("/admin/meja-kerja") : url("/teknisi/meja-kerja") }}';
+    const courierEndpoint = '{{ auth()->user()?->role === "admin" ? portal_route('admin.meja-kerja') : portal_route('admin.workbench') }}';
     fetch(courierEndpoint + '/' + encodeURIComponent(order.ticketNo) + '/handover', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' },
@@ -491,8 +494,8 @@
   function saveApprovalSheet() {
     const isAdmin = {{ auth()->user()?->role === 'admin' ? 'true' : 'false' }};
     const endpoint = isAdmin
-      ? '{{ url("/admin/meja-kerja") }}/' + encodeURIComponent(order.ticketNo) + '/diagnosis'
-      : '{{ url("/teknisi/meja-kerja") }}/' + encodeURIComponent(order.ticketNo) + '/diagnosis';
+      ? '{{ portal_route('admin.meja-kerja') }}/' + encodeURIComponent(order.ticketNo) + '/diagnosis'
+      : '{{ portal_route('admin.workbench') }}/' + encodeURIComponent(order.ticketNo) + '/diagnosis';
 
     const payload = {
       diagnosis: document.getElementById('inputDiagnosis').value,
@@ -528,8 +531,8 @@
 
     const isAdmin = {{ auth()->user()?->role === 'admin' ? 'true' : 'false' }};
     const completeUrl = isAdmin
-      ? '{{ url("/admin/meja-kerja") }}/' + encodeURIComponent(order.ticketNo) + '/complete'
-      : '{{ url("/teknisi/meja-kerja") }}/' + encodeURIComponent(order.ticketNo) + '/complete';
+      ? '{{ portal_route('admin.meja-kerja') }}/' + encodeURIComponent(order.ticketNo) + '/complete'
+      : '{{ portal_route('admin.workbench') }}/' + encodeURIComponent(order.ticketNo) + '/complete';
 
     fetch(completeUrl, {
       method: 'POST',
@@ -560,6 +563,7 @@
     }
   }
 
+  @if(is_demo())
   function triggerSlaTimeout() {
     scConfirm("Simulasikan waktu pengujian 1x24 jam pasca-penyerahan telah habis?", {
       type: 'warning',
@@ -567,7 +571,7 @@
       confirmText: 'Ya, Simulasikan'
     }).then((ok) => {
       if (!ok) return;
-      fetch('/teknisi/meja-kerja/' + encodeURIComponent(order.ticketNo) + '/trigger-sla', {
+      fetch("{{ portal_route(staff_portal() === 'admin' ? 'admin.meja-kerja' : 'admin.workbench') }}/"  + encodeURIComponent(order.ticketNo) + '/trigger-sla', {
         method: 'POST',
         headers: { 'X-CSRF-TOKEN': '{{ csrf_token() }}', 'Accept': 'application/json' }
       })
@@ -576,6 +580,7 @@
       .catch(() => location.reload());
     });
   }
+  @endif
 
   window.onload = initTeknisi;
 </script>

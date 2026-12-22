@@ -13,8 +13,8 @@
   <header
     x-data="{
       mobileNav: false,
-      isLanding: {{ request()->is('/') ? 'true' : 'false' }},
-      activeSection: '{{ request()->is('/') ? 'top' : '' }}',
+      isLanding: {{ request()->routeIs('landing', 'demo.landing') ? 'true' : 'false' }},
+      activeSection: '{{ request()->routeIs('landing', 'demo.landing') ? 'top' : '' }}',
       indicatorLeft: 0,
       indicatorWidth: 0,
       indicatorVisible: false,
@@ -90,7 +90,7 @@
     class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur-xs"
   >
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-      <a href="{{ url('/') }}" @click="navigate($event, 'top')" class="flex items-center gap-2.5">
+      <a href="{{ portal_route('landing') }}" @click="navigate($event, 'top')" class="flex items-center gap-2.5">
         <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500 font-mono text-sm font-extrabold text-white shadow-sm">
           SC
         </div>
@@ -126,28 +126,28 @@
           ></span>
 
           <a
-            href="{{ url('/') }}"
+            href="{{ portal_route('landing') }}"
             data-nav-key="top"
             @click="navigate($event, 'top')"
             class="relative z-10 rounded-lg px-3 py-1.5 font-semibold transition-colors duration-200"
             :class="activeSection === 'top' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'"
           >Beranda</a>
           <a
-            href="{{ url('/#layanan') }}"
+            href="{{ portal_route('landing').'#layanan' }}"
             data-nav-key="layanan"
             @click="navigate($event, 'layanan')"
             class="relative z-10 rounded-lg px-3 py-1.5 font-semibold transition-colors duration-200"
             :class="activeSection === 'layanan' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'"
           >Layanan &amp; Estimasi</a>
           <a
-            href="{{ url('/#alur-kerja') }}"
+            href="{{ portal_route('landing').'#alur-kerja' }}"
             data-nav-key="alur-kerja"
             @click="navigate($event, 'alur-kerja')"
             class="relative z-10 rounded-lg px-3 py-1.5 font-semibold transition-colors duration-200"
             :class="activeSection === 'alur-kerja' ? 'text-brand-600' : 'text-slate-600 hover:text-brand-600'"
           >Alur Transparan</a>
           <a
-            href="{{ url('/#garansi') }}"
+            href="{{ portal_route('landing').'#garansi' }}"
             data-nav-key="garansi"
             @click="navigate($event, 'garansi')"
             class="relative z-10 rounded-lg px-3 py-1.5 font-semibold transition-colors duration-200"
@@ -156,10 +156,10 @@
         </div>
 
         <div class="flex items-center gap-2 pl-2">
-          <a href="{{ url('/user-panel') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-brand-500 px-3.5 py-2 text-xs font-semibold text-brand-600 transition duration-200 hover:bg-brand-50">
+          <a href="{{ portal_route('user.panel') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-brand-500 px-3.5 py-2 text-xs font-semibold text-brand-600 transition duration-200 hover:bg-brand-50">
             Lacak Tiket
           </a>
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-xs font-semibold text-white shadow-xs transition duration-200 hover:bg-brand-600">
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-xs font-semibold text-white shadow-xs transition duration-200 hover:bg-brand-600">
             Reservasi Servis
           </a>
         </div>
@@ -180,32 +180,32 @@
     >
       <div class="flex flex-col gap-1.5 text-sm">
         <a
-          href="{{ url('/') }}"
+          href="{{ portal_route('landing') }}"
           @click="navigate($event, 'top')"
           class="rounded-lg px-3 py-2 font-semibold transition-colors duration-200"
           :class="activeSection === 'top' ? 'bg-brand-50 text-brand-600' : 'text-slate-700 hover:bg-slate-50'"
         >Beranda</a>
         <a
-          href="{{ url('/#layanan') }}"
+          href="{{ portal_route('landing').'#layanan' }}"
           @click="navigate($event, 'layanan')"
           class="rounded-lg px-3 py-2 font-semibold transition-colors duration-200"
           :class="activeSection === 'layanan' ? 'bg-brand-50 text-brand-600' : 'text-slate-700 hover:bg-slate-50'"
         >Layanan &amp; Estimasi</a>
         <a
-          href="{{ url('/#alur-kerja') }}"
+          href="{{ portal_route('landing').'#alur-kerja' }}"
           @click="navigate($event, 'alur-kerja')"
           class="rounded-lg px-3 py-2 font-semibold transition-colors duration-200"
           :class="activeSection === 'alur-kerja' ? 'bg-brand-50 text-brand-600' : 'text-slate-700 hover:bg-slate-50'"
         >Alur Transparan</a>
         <a
-          href="{{ url('/#garansi') }}"
+          href="{{ portal_route('landing').'#garansi' }}"
           @click="navigate($event, 'garansi')"
           class="rounded-lg px-3 py-2 font-semibold transition-colors duration-200"
           :class="activeSection === 'garansi' ? 'bg-brand-50 text-brand-600' : 'text-slate-700 hover:bg-slate-50'"
         >Garansi 90 Hari</a>
         <div class="mt-2 flex gap-2">
-          <a href="{{ url('/user-panel') }}" class="flex-1 rounded-lg border border-brand-500 py-2 text-center text-xs font-semibold text-brand-600 transition-colors duration-200 hover:bg-brand-50">Lacak Tiket</a>
-          <a href="{{ url('/booking') }}" class="flex-1 rounded-lg bg-brand-500 py-2 text-center text-xs font-semibold text-white transition-colors duration-200 hover:bg-brand-600">Reservasi Servis</a>
+          <a href="{{ portal_route('user.panel') }}" class="flex-1 rounded-lg border border-brand-500 py-2 text-center text-xs font-semibold text-brand-600 transition-colors duration-200 hover:bg-brand-50">Lacak Tiket</a>
+          <a href="{{ portal_route('booking') }}" class="flex-1 rounded-lg bg-brand-500 py-2 text-center text-xs font-semibold text-white transition-colors duration-200 hover:bg-brand-600">Reservasi Servis</a>
         </div>
       </div>
     </div>
@@ -230,11 +230,12 @@
         <div>
           <h6 class="mb-3 text-xs font-bold tracking-wider text-white uppercase">Layanan</h6>
           <ul class="space-y-2 text-xs">
-            <li><a href="{{ url('/') }}" class="hover:text-white">Beranda</a></li>
-            <li><a href="{{ url('/booking') }}" class="hover:text-white">Formulir Reservasi</a></li>
-            <li><a href="{{ url('/user-panel') }}" class="hover:text-white">Portal Pelanggan</a></li>
-            <li><a href="{{ url('/demo') }}" class="hover:text-white">Demo Alur Lengkap</a></li>
-            <li><a href="{{ url('/teknisi/login') }}" class="hover:text-white">Portal Staf Workshop</a></li>
+            <li><a href="{{ portal_route('landing') }}" class="hover:text-white">Beranda</a></li>
+            <li><a href="{{ portal_route('booking') }}" class="hover:text-white">Formulir Reservasi</a></li>
+            <li><a href="{{ portal_route('user.panel') }}" class="hover:text-white">Portal Pelanggan</a></li>
+            <li><a href="{{ portal_route('demo.index') }}" class="hover:text-white">Demo Alur Lengkap</a></li>
+            <li><a href="{{ portal_route('teknisi.login') }}" class="hover:text-white">Portal Teknisi</a></li>
+            <li><a href="{{ portal_route('admin.login') }}" class="hover:text-white">Portal Admin</a></li>
           </ul>
         </div>
         <div>

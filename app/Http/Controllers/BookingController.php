@@ -107,7 +107,7 @@ class BookingController extends Controller
         // Simpan foto kerusakan awal jika diunggah
         $photoUrl = null;
         if ($request->hasFile('photo')) {
-            $photoUrl = $request->file('photo')->store('issues', 'public');
+            $photoUrl = $request->file('photo')->store(is_demo() ? 'demo/issues' : 'issues', 'public');
         }
 
         $selectedAddons = ! empty($validated['addons'])
@@ -235,11 +235,11 @@ class BookingController extends Controller
                 'security_pin' => $order->security_pin,
                 'order' => $order,
                 'ticket' => $order,
-                'redirect_url' => route('user.panel', ['ticket' => $order->ticket_no]),
+                'redirect_url' => portal_route('user.panel', ['ticket' => $order->ticket_no]),
             ]);
         }
 
-        return redirect()->route('user.panel', ['ticket' => $order->ticket_no])
+        return redirect(portal_route('user.panel', ['ticket' => $order->ticket_no]))
             ->with('success', "Tiket reservasi {$order->ticket_no} berhasil diterbitkan!");
     }
 }

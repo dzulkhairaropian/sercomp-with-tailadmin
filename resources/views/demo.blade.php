@@ -11,21 +11,24 @@
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
       <div>
-        <span class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">Simulasi End-to-End Live Database</span>
+        <span class="inline-flex rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600">Simulasi dengan data terpisah</span>
         <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           Demo Alur Lengkap SerComp
         </h1>
         <p class="mt-1.5 max-w-2xl text-sm text-slate-600">
-          Ikuti skenario penuh dari sisi pelanggan hingga staf workshop menggunakan data asli di database saat ini.
+          Coba alur servis dari reservasi sampai serah terima. Gunakan data fiktif karena tiket demo dapat dilihat pengunjung lain.
         </p>
       </div>
 
       <div class="flex flex-wrap gap-2">
-        <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-brand-600">
+        <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-brand-600">
           + Mulai Reservasi Baru
         </a>
-        <a href="{{ url('/teknisi/login') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50">
-          Login Admin / Teknisi
+        <a href="{{ portal_route('admin.login') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50">
+          Login Admin
+        </a>
+        <a href="{{ portal_route('teknisi.login') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50">
+          Login Teknisi
         </a>
       </div>
     </div>
@@ -71,7 +74,7 @@
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-slate-100">
-          <a href="{{ url('/') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Buka Landing Page &rarr;</a>
+          <a href="{{ portal_route('landing') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Buka Landing Page &rarr;</a>
         </div>
       </div>
 
@@ -85,7 +88,7 @@
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-slate-100">
-          <a href="{{ url('/booking') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Buka Formulir Reservasi &rarr;</a>
+          <a href="{{ portal_route('booking') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Buka Formulir Reservasi &rarr;</a>
         </div>
       </div>
 
@@ -99,9 +102,9 @@
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-3 pt-3 border-t border-slate-100">
-          <a href="{{ url('/teknisi/login') }}" class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 hover:underline">Login Staf &rarr;</a>
+          <a href="{{ portal_route('admin.login') }}" class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 hover:underline">Login Admin &rarr;</a>
           @if($latestTicket)
-            <a href="{{ url('/admin/meja-kerja/' . $latestTicket) }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Meja Kerja ({{ $latestTicket }}) &rarr;</a>
+            <a href="{{ portal_route('admin.meja-kerja', ['ticket' => $latestTicket]) }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Meja Kerja ({{ $latestTicket }}) &rarr;</a>
           @endif
         </div>
       </div>
@@ -116,7 +119,7 @@
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-slate-100">
-          <a href="{{ $latestTicket ? url('/user-panel?ticket=' . $latestTicket) : url('/user-panel') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
+          <a href="{{ $latestTicket ? portal_route('user.panel', ['ticket' => $latestTicket]) : portal_route('user.panel') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">
             Buka Portal Pelanggan {{ $latestTicket ? '(' . $latestTicket . ')' : '' }} &rarr;
           </a>
         </div>
@@ -132,8 +135,8 @@
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-3 pt-3 border-t border-slate-100">
-          <a href="{{ url('/admin/servis') }}" class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 hover:underline">Daftar Servis &rarr;</a>
-          <a href="{{ url('/admin/kasir') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Panel Kasir &rarr;</a>
+          <a href="{{ portal_route('admin.servis.list') }}" class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 hover:underline">Daftar Servis &rarr;</a>
+          <a href="{{ portal_route('admin.kasir') }}" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:underline">Panel Kasir &rarr;</a>
         </div>
       </div>
 
@@ -147,8 +150,8 @@
           </p>
         </div>
         <div class="mt-4 flex flex-wrap gap-3 pt-3 border-t border-slate-100">
-          <a href="{{ $latestTicket ? url('/invoice?ticket=' . $latestTicket) : url('/invoice') }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline">Invoice A4 &rarr;</a>
-          <a href="{{ $latestTicket ? url('/riwayat-transaksi?ticket=' . $latestTicket) : url('/riwayat-transaksi') }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:underline">Riwayat Transaksi &rarr;</a>
+          <a href="{{ $latestTicket ? portal_route('invoice', ['ticket' => $latestTicket]) : portal_route('invoice') }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline">Invoice A4 &rarr;</a>
+          <a href="{{ $latestTicket ? portal_route('transaction.history', ['ticket' => $latestTicket]) : portal_route('transaction.history') }}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:underline">Riwayat Transaksi &rarr;</a>
         </div>
       </div>
     </div>
@@ -163,7 +166,7 @@
         <h2 class="text-lg font-extrabold text-slate-900">Tiket Aktif di Database</h2>
         <p class="text-xs text-slate-500">Data langsung dari tabel <code>service_orders</code>. Pilih tiket mana saja untuk menguji panel pelanggan atau meja kerja.</p>
       </div>
-      <a href="{{ url('/booking') }}" class="rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-600">+ Buat Tiket Baru</a>
+      <a href="{{ portal_route('booking') }}" class="rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-bold text-white hover:bg-brand-600">+ Buat Tiket Baru</a>
     </div>
 
     <div class="overflow-x-auto rounded-2xl border border-slate-200">
@@ -192,16 +195,16 @@
               <td class="px-4 py-3 text-slate-600">{{ $order->technician?->name ?? 'Belum ditugaskan' }}</td>
               <td class="px-4 py-3 text-right">
                 <div class="inline-flex flex-wrap justify-end gap-1.5">
-                  <a href="{{ url('/user-panel?ticket=' . $order->ticket_no) }}" class="rounded-lg border border-brand-500 px-2.5 py-1 text-[11px] font-semibold text-brand-600 hover:bg-brand-50">Portal User</a>
-                  <a href="{{ url('/admin/meja-kerja/' . $order->ticket_no) }}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Meja Kerja</a>
-                  <a href="{{ url('/invoice?ticket=' . $order->ticket_no) }}" target="_blank" class="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100">Invoice</a>
+                  <a href="{{ portal_route('user.panel', ['ticket' => $order->ticket_no]) }}" class="rounded-lg border border-brand-500 px-2.5 py-1 text-[11px] font-semibold text-brand-600 hover:bg-brand-50">Portal User</a>
+                  <a href="{{ portal_route('admin.meja-kerja', ['ticket' => $order->ticket_no]) }}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Meja Kerja</a>
+                  <a href="{{ portal_route('invoice', ['ticket' => $order->ticket_no]) }}" target="_blank" class="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100">Invoice</a>
                 </div>
               </td>
             </tr>
           @empty
             <tr>
               <td colspan="6" class="px-4 py-8 text-center text-slate-500">
-                Belum ada tiket di database. <a href="{{ url('/booking') }}" class="font-bold text-brand-600 hover:underline">Buat reservasi pertama di sini</a>.
+                Belum ada tiket di database. <a href="{{ portal_route('booking') }}" class="font-bold text-brand-600 hover:underline">Buat reservasi pertama di sini</a>.
               </td>
             </tr>
           @endforelse
@@ -212,7 +215,7 @@
     @if($staff->isNotEmpty())
       <div class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <h3 class="text-sm font-bold text-slate-900">Akun Staf Workshop Terdaftar</h3>
-        <p class="mt-0.5 mb-3 text-xs text-slate-500">Gunakan akun berikut saat masuk melalui <a href="{{ url('/teknisi/login') }}" class="font-semibold text-brand-600 hover:underline">/teknisi/login</a>.</p>
+        <p class="mt-0.5 mb-3 text-xs text-slate-500">Gunakan akun berikut saat masuk melalui <a href="{{ portal_route('admin.login') }}" class="font-semibold text-brand-600 hover:underline">login admin</a> atau <a href="{{ portal_route('teknisi.login') }}" class="font-semibold text-brand-600 hover:underline">login teknisi</a>.</p>
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           @foreach($staff as $member)
             <div class="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs">

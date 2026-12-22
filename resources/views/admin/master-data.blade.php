@@ -5,7 +5,7 @@
 @section('page-subtitle', 'Kelola referensi kategori, layanan add-on, cabang workshop, serta akun teknisi & staf secara terpusat.')
 
 @section('page-actions')
-  <a href="{{ route('admin.sparepart.index') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
+  <a href="{{ portal_route('admin.sparepart.index') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300">
     Master Suku Cadang ({{ $sparepartsCount ?? 0 }}) &rarr;
   </a>
 @endsection
@@ -24,51 +24,51 @@
     lookupModal: false, lookupGroup: 'lead_source', lookupCode: '', lookupName: '',
 
     openCatAdd() {
-      this.catEdit = false; this.catAction = '{{ route('admin.master.categories.store') }}';
+      this.catEdit = false; this.catAction = '{{ portal_route('admin.master.categories.store') }}';
       this.catName = ''; this.catType = 'sparepart'; this.catDesc = ''; this.catModal = true;
     },
     openCatEdit(id, name, type, desc) {
-      this.catEdit = true; this.catAction = '{{ url('/admin/master-data/categories') }}/' + id;
+      this.catEdit = true; this.catAction = '{{ portal_route('admin.master.categories.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.catName = name; this.catType = type; this.catDesc = desc || ''; this.catModal = true;
     },
     openAddonAdd() {
-      this.addonEdit = false; this.addonAction = '{{ route('admin.master.addons.store') }}';
+      this.addonEdit = false; this.addonAction = '{{ portal_route('admin.master.addons.store') }}';
       this.addonCode = ''; this.addonName = ''; this.addonPrice = 50000; this.addonDesc = ''; this.addonActive = true; this.addonModal = true;
     },
     openAddonEdit(id, code, name, price, desc, active) {
-      this.addonEdit = true; this.addonAction = '{{ url('/admin/master-data/addons') }}/' + id;
+      this.addonEdit = true; this.addonAction = '{{ portal_route('admin.master.addons.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.addonCode = code; this.addonName = name; this.addonPrice = price; this.addonDesc = desc || ''; this.addonActive = active; this.addonModal = true;
     },
     openBranchAdd() {
-      this.branchEdit = false; this.branchAction = '{{ route('admin.master.branches.store') }}';
+      this.branchEdit = false; this.branchAction = '{{ portal_route('admin.master.branches.store') }}';
       this.branchCode = ''; this.branchName = ''; this.branchAddr = ''; this.branchPhone = ''; this.branchActive = true; this.branchModal = true;
     },
     openBranchEdit(id, code, name, addr, phone, active) {
-      this.branchEdit = true; this.branchAction = '{{ url('/admin/master-data/branches') }}/' + id;
+      this.branchEdit = true; this.branchAction = '{{ portal_route('admin.master.branches.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.branchCode = code; this.branchName = name; this.branchAddr = addr || ''; this.branchPhone = phone || ''; this.branchActive = active; this.branchModal = true;
     },
     openStaffAdd() {
-      this.staffEdit = false; this.staffAction = '{{ route('admin.master.staff.store') }}';
+      this.staffEdit = false; this.staffAction = '{{ portal_route('admin.master.staff.store') }}';
       this.staffName = ''; this.staffEmail = ''; this.staffCode = ''; this.staffRole = 'technician'; this.staffPhone = ''; this.staffSpec = ''; this.staffActive = true; this.staffModal = true;
     },
     openStaffEdit(id, name, email, code, role, phone, spec, active) {
-      this.staffEdit = true; this.staffAction = '{{ url('/admin/master-data/staff') }}/' + id;
+      this.staffEdit = true; this.staffAction = '{{ portal_route('admin.master.staff.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.staffName = name; this.staffEmail = email; this.staffCode = code; this.staffRole = role; this.staffPhone = phone || ''; this.staffSpec = spec || ''; this.staffActive = active; this.staffModal = true;
     },
     openStatusEdit(id, name, step, badge, desc, order, active) {
-      this.statusAction = '{{ url('/admin/master-data/statuses') }}/' + id;
+      this.statusAction = '{{ portal_route('admin.master.statuses.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.statusName = name; this.statusStep = step; this.statusBadge = badge; this.statusDesc = desc || ''; this.statusOrder = order; this.statusActive = active; this.statusModal = true;
     },
     openStockStatusEdit(id, name, minQty, maxQty, badge, order, active) {
-      this.stockStatusAction = '{{ url('/admin/master-data/stock-statuses') }}/' + id;
+      this.stockStatusAction = '{{ portal_route('admin.master.stock-statuses.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.stockStatusName = name; this.stockStatusMin = minQty; this.stockStatusMax = maxQty === null ? '' : maxQty; this.stockStatusBadge = badge; this.stockStatusOrder = order; this.stockStatusActive = active; this.stockStatusModal = true;
     },
     openPmAdd() {
-      this.pmEdit = false; this.pmAction = '{{ route('admin.master.payment-methods.store') }}';
+      this.pmEdit = false; this.pmAction = '{{ portal_route('admin.master.payment-methods.store') }}';
       this.pmCode = ''; this.pmName = ''; this.pmChannel = 'cashier'; this.pmActive = true; this.pmModal = true;
     },
     openPmEdit(id, code, name, channel, active) {
-      this.pmEdit = true; this.pmAction = '{{ url('/admin/master-data/payment-methods') }}/' + id;
+      this.pmEdit = true; this.pmAction = '{{ portal_route('admin.master.payment-methods.update', ['id' => '__id__']) }}'.replace('__id__', id);
       this.pmCode = code; this.pmName = name; this.pmChannel = channel; this.pmActive = active; this.pmModal = true;
     }
   }"
@@ -167,7 +167,7 @@
               <td class="px-6 py-3.5 text-right">
                 <div class="inline-flex gap-1.5">
                   <button type="button" @click="openCatEdit({{ $c->id }}, '{{ addslashes($c->name) }}', '{{ $c->type }}', '{{ addslashes($c->description ?? '') }}')" class="rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-300">Edit</button>
-                  <form action="{{ route('admin.master.categories.destroy', $c->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus kategori ini?')">
+                  <form action="{{ portal_route('admin.master.categories.destroy', $c->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus kategori ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 hover:bg-red-50 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -217,7 +217,7 @@
               <td class="px-6 py-3.5 text-right">
                 <div class="inline-flex gap-1.5">
                   <button type="button" @click="openAddonEdit({{ $a->id }}, '{{ addslashes($a->code) }}', '{{ addslashes($a->name) }}', {{ (int)$a->price }}, '{{ addslashes($a->description ?? '') }}', {{ $a->is_active ? 'true' : 'false' }})" class="rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-300">Edit</button>
-                  <form action="{{ route('admin.master.addons.destroy', $a->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus add-on ini?')">
+                  <form action="{{ portal_route('admin.master.addons.destroy', $a->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus add-on ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -267,7 +267,7 @@
               <td class="px-6 py-3.5 text-right">
                 <div class="inline-flex gap-1.5">
                   <button type="button" @click="openBranchEdit({{ $b->id }}, '{{ addslashes($b->code) }}', '{{ addslashes($b->name) }}', '{{ addslashes($b->address ?? '') }}', '{{ addslashes($b->phone ?? '') }}', {{ $b->is_active ? 'true' : 'false' }})" class="rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-300">Edit</button>
-                  <form action="{{ route('admin.master.branches.destroy', $b->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus cabang ini?')">
+                  <form action="{{ portal_route('admin.master.branches.destroy', $b->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus cabang ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -500,7 +500,7 @@
               <td class="px-6 py-3.5 text-right">
                 <div class="inline-flex gap-1.5">
                   <button type="button" @click="openPmEdit({{ $pm->id }}, '{{ addslashes($pm->code) }}', '{{ addslashes($pm->name) }}', '{{ $pm->channel }}', {{ $pm->is_active ? 'true' : 'false' }})" class="rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-300">Edit</button>
-                  <form action="{{ route('admin.master.payment-methods.destroy', $pm->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus metode pembayaran ini?')">
+                  <form action="{{ portal_route('admin.master.payment-methods.destroy', $pm->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus metode pembayaran ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -536,7 +536,7 @@
                 <td class="px-6 py-3 font-medium text-gray-800 dark:text-gray-200">{{ $ls->name }}</td>
                 <td class="px-6 py-3 text-gray-500 dark:text-gray-400">{{ $ls->description ?? '-' }}</td>
                 <td class="px-6 py-3 text-right">
-                  <form action="{{ route('admin.master.lead-sources.destroy', $ls->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus lead source ini?')">
+                  <form action="{{ portal_route('admin.master.lead-sources.destroy', $ls->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus lead source ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -569,7 +569,7 @@
                 <td class="px-6 py-3 font-medium text-gray-800 dark:text-gray-200">{{ $sym->name }}</td>
                 <td class="px-6 py-3 text-gray-500 dark:text-gray-400">{{ $sym->description ?? '-' }}</td>
                 <td class="px-6 py-3 text-right">
-                  <form action="{{ route('admin.master.symptoms.destroy', $sym->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus gejala ini?')">
+                  <form action="{{ portal_route('admin.master.symptoms.destroy', $sym->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus gejala ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -602,7 +602,7 @@
                 <td class="px-6 py-3 font-medium text-gray-800 dark:text-gray-200">{{ $flt->name }}</td>
                 <td class="px-6 py-3 text-gray-500 dark:text-gray-400">{{ $flt->description ?? '-' }}</td>
                 <td class="px-6 py-3 text-right">
-                  <form action="{{ route('admin.master.faults.destroy', $flt->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus kategori kerusakan ini?')">
+                  <form action="{{ portal_route('admin.master.faults.destroy', $flt->id) }}" method="POST" onsubmit="return scConfirmSubmit(event, 'Hapus kategori kerusakan ini?')">
                     @csrf @method('DELETE')
                     <button type="submit" class="rounded-lg border border-red-200 px-2.5 py-1 text-[11px] font-semibold text-red-600 dark:border-red-900/40 dark:text-red-400">Hapus</button>
                   </form>
@@ -888,7 +888,7 @@
     <div @click.outside="lookupModal = false" class="w-full max-w-md rounded-2xl bg-white p-6 shadow-theme-lg dark:bg-gray-900">
       <h3 class="text-base font-bold text-gray-900 dark:text-white">Tambah Referensi Master Data</h3>
       <form
-        :action="lookupGroup === 'lead_source' ? '{{ route('admin.master.lead-sources.store') }}' : (lookupGroup === 'symptom_category' ? '{{ route('admin.master.symptoms.store') }}' : '{{ route('admin.master.faults.store') }}')"
+        :action="lookupGroup === 'lead_source' ? '{{ portal_route('admin.master.lead-sources.store') }}' : (lookupGroup === 'symptom_category' ? '{{ portal_route('admin.master.symptoms.store') }}' : '{{ portal_route('admin.master.faults.store') }}')"
         method="POST"
         class="mt-4 space-y-3 text-xs"
       >

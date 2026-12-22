@@ -21,10 +21,10 @@ class InvoiceController extends Controller
                 })
                 ->first();
         } else {
-            $ticket = ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'invoice.payments'])
-                ->where('ticket_no', 'SC-2026-9042')
-                ->first() ?? ServiceOrder::with(['customer', 'technician', 'diagnostic', 'items.sparepart', 'invoice.warranty', 'invoice.payments'])->latest()->first();
+            return redirect(portal_route('user.panel'));
         }
+
+        abort_unless($ticket, 404);
 
         return view('invoice', compact('ticket'));
     }
